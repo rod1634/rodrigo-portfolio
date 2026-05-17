@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="void">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Noah — Multi-agent routing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root[data-theme="void"] {
+      --bg:            transparent;
+      --surface:       #0E0E0E;
+      --surface-2:     #161616;
+      --text-primary:  #F0F0F0;
+      --text-secondary:#8A8A8A;
+      --text-tertiary: #5A5A5A;
+      --border:        #242424;
+      --border-strong: #2F2F2F;
+      --accent:        #7CA7FF;
+      --accent-soft:   rgba(124,167,255,0.10);
+      --customer:      #6B6B6B;
+    }
+    :root[data-theme="paper"] {
+      --bg:            transparent;
+      --surface:       #FAFAF9;
+      --surface-2:     #F2F0EA;
+      --text-primary:  #14140F;
+      --text-secondary:#6B6860;
+      --text-tertiary: #A6A39B;
+      --border:        #DDD9D1;
+      --border-strong: #C5C0B5;
+      --accent:        #1D4ED8;
+      --accent-soft:   rgba(29,78,216,0.07);
+      --customer:      #8B8780;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 720px; height: 405px; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      overflow: hidden;
+      padding: 26px 32px 22px;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-tertiary);
+      margin-bottom: 4px;
+    }
+    .subtitle {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      margin-bottom: 22px;
+      max-width: 540px;
+    }
+
+    .stage {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 26px;
+      min-height: 0;
+    }
+
+    /* Chat column */
+    .chat {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 10px;
+      min-height: 0;
+    }
+    .bubble {
+      max-width: 88%;
+      padding: 11px 14px;
+      border-radius: 14px;
+      font-size: 13px;
+      line-height: 1.5;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.45s cubic-bezier(0.22,1,0.36,1), transform 0.45s cubic-bezier(0.22,1,0.36,1);
+    }
+    .bubble.show { opacity: 1; transform: translateY(0); }
+    .bubble-meta {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: 4px;
+    }
+    .bubble-text { color: var(--text-primary); }
+    .bubble.customer {
+      align-self: flex-start;
+      border-bottom-left-radius: 4px;
+      background: var(--surface-2);
+    }
+    .bubble.customer .bubble-text { color: var(--text-primary); }
+    .bubble.agent {
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+      border-color: var(--border-strong);
+    }
+
+    .route {
+      align-self: center;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .route.show { opacity: 1; }
+    .route-line {
+      width: 18px;
+      height: 1px;
+      background: var(--accent);
+      opacity: 0.5;
+    }
+    .route-chip {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+      white-space: nowrap;
+    }
+
+    /* Side column */
+    .side {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-height: 0;
+    }
+    .panel {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      padding: 12px 13px;
+    }
+    .panel-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .panel-label .live-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .panel.active .panel-label .live-dot { opacity: 1; }
+
+    .specialists { display: flex; flex-direction: column; gap: 5px; }
+    .specialist {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      transition: all 0.35s ease;
+      border: 1px solid transparent;
+    }
+    .specialist .marker {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--text-tertiary);
+      opacity: 0.6;
+      transition: all 0.35s ease;
+    }
+    .specialist.active {
+      color: var(--text-primary);
+      background: var(--accent-soft);
+      border-color: color-mix(in srgb, var(--accent) 22%, transparent);
+    }
+    .specialist.active .marker {
+      background: var(--accent);
+      opacity: 1;
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    /* Device panel — only shows during technical scenarios */
+    .device {
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      pointer-events: none;
+    }
+    .device.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .device-rows { display: flex; flex-direction: column; gap: 4px; }
+    .device-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-family: 'DM Mono', monospace;
+      font-size: 10.5px;
+    }
+    .device-row .k { color: var(--text-tertiary); letter-spacing: 0.04em; }
+    .device-row .v { color: var(--text-primary); }
+  </style>
+</head>
+<body>
+  <div class="eyebrow">Multi-agent routing</div>
+  <div class="subtitle">A supervisor classifies every inbound message and routes to a specialist. For technical issues, the specialist queries the device directly — no triage step.</div>
+
+  <div class="stage">
+    <div class="chat">
+      <div class="bubble customer" id="bubble-customer">
+        <div class="bubble-meta">Customer</div>
+        <div class="bubble-text" id="customer-text">My calls keep dropping</div>
+      </div>
+
+      <div class="route" id="route">
+        <span class="route-line"></span>
+        <span class="route-chip" id="route-chip">→ Technical specialist</span>
+        <span class="route-line"></span>
+      </div>
+
+      <div class="bubble agent" id="bubble-agent">
+        <div class="bubble-meta">Noah</div>
+        <div class="bubble-text" id="agent-text">Your line is searching for signal — strength is -78 dBm in your area. Try toggling airplane mode for 10s.</div>
+      </div>
+    </div>
+
+    <div class="side">
+      <div class="panel" id="panel-specialists">
+        <div class="panel-label">Specialists <span class="live-dot"></span></div>
+        <div class="specialists">
+          <div class="specialist" data-id="billing"><span class="marker"></span>Billing</div>
+          <div class="specialist" data-id="service"><span class="marker"></span>Service requests</div>
+          <div class="specialist" data-id="technical"><span class="marker"></span>Technical issues</div>
+          <div class="specialist" data-id="escalation"><span class="marker"></span>Escalation</div>
+        </div>
+      </div>
+
+      <div class="panel device" id="device">
+        <div class="panel-label">Device query <span class="live-dot" style="opacity:1"></span></div>
+        <div class="device-rows">
+          <div class="device-row"><span class="k">signal</span><span class="v" id="dev-signal">-78 dBm</span></div>
+          <div class="device-row"><span class="k">state</span><span class="v" id="dev-state">searching</span></div>
+          <div class="device-row"><span class="k">cell</span><span class="v" id="dev-cell">LTE B28</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const theme = params.get('theme');
+    if (theme === 'paper' || theme === 'void') {
+      document.documentElement.setAttribute('data-theme', theme);
+    }
+
+    const scenarios = [
+      {
+        customer: "My calls keep dropping",
+        route: "technical",
+        chip: "→ Technical specialist",
+        agent: "Your line is searching for signal — strength is -78 dBm. Try toggling airplane mode for 10s.",
+        device: { signal: "-78 dBm", state: "searching", cell: "LTE B28" }
+      },
+      {
+        customer: "Can I see my balance?",
+        route: "billing",
+        chip: "→ Billing specialist",
+        agent: "Your current balance is $14.50, with $9.00 of data left this cycle. Renews on the 14th."
+      },
+      {
+        customer: "I want to activate a new SIM",
+        route: "service",
+        chip: "→ Service specialist",
+        agent: "Sure — I'll walk you through it. What's the ICCID on the back of the new SIM card?"
+      },
+      {
+        customer: "How do I cancel my plan?",
+        route: "escalation",
+        chip: "→ Escalation · Human",
+        agent: "Cancellation goes to a human agent. I've flagged your conversation — someone will reach out within 2 hours."
+      },
+      {
+        customer: "I have no service at home",
+        route: "technical",
+        chip: "→ Technical specialist",
+        agent: "I checked your line — it's registered but on a weak cell (-91 dBm). Move closer to a window and I'll re-check.",
+        device: { signal: "-91 dBm", state: "registered", cell: "LTE B7" }
+      },
+    ];
+
+    const els = {
+      customer: document.getElementById('customer-text'),
+      agent: document.getElementById('agent-text'),
+      chip: document.getElementById('route-chip'),
+      bubbleC: document.getElementById('bubble-customer'),
+      bubbleA: document.getElementById('bubble-agent'),
+      route: document.getElementById('route'),
+      device: document.getElementById('device'),
+      panelSpec: document.getElementById('panel-specialists'),
+      specialists: document.querySelectorAll('.specialist'),
+      devSignal: document.getElementById('dev-signal'),
+      devState: document.getElementById('dev-state'),
+      devCell: document.getElementById('dev-cell'),
+    };
+
+    function clearShow() {
+      els.bubbleC.classList.remove('show');
+      els.bubbleA.classList.remove('show');
+      els.route.classList.remove('show');
+      els.device.classList.remove('show');
+      els.panelSpec.classList.remove('active');
+      els.specialists.forEach(s => s.classList.remove('active'));
+    }
+
+    async function play(scn) {
+      // Update content while hidden
+      els.customer.textContent = scn.customer;
+      els.chip.textContent = scn.chip;
+      els.agent.textContent = scn.agent;
+      if (scn.device) {
+        els.devSignal.textContent = scn.device.signal;
+        els.devState.textContent = scn.device.state;
+        els.devCell.textContent = scn.device.cell;
+      }
+
+      // Step 1: customer
+      await sleep(120);
+      els.bubbleC.classList.add('show');
+
+      // Step 2: route + specialist highlight
+      await sleep(900);
+      els.route.classList.add('show');
+      els.panelSpec.classList.add('active');
+      els.specialists.forEach(s => {
+        s.classList.toggle('active', s.dataset.id === scn.route);
+      });
+
+      // Step 3: device query for technical
+      if (scn.route === 'technical') {
+        await sleep(450);
+        els.device.classList.add('show');
+      }
+
+      // Step 4: agent reply
+      await sleep(scn.route === 'technical' ? 700 : 600);
+      els.bubbleA.classList.add('show');
+
+      // Hold
+      await sleep(2800);
+
+      // Fade out
+      clearShow();
+      await sleep(550);
+    }
+
+    function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+    let i = 0;
+    async function loop() {
+      while (true) {
+        await play(scenarios[i % scenarios.length]);
+        i++;
+      }
+    }
+    loop();
+  </script>
+</body>
+</html>

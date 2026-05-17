@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="void">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vera — Macro rebalance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root[data-theme="void"] {
+      --bg:            transparent;
+      --surface:       #0E0E0E;
+      --surface-2:     #161616;
+      --text-primary:  #F0F0F0;
+      --text-secondary:#8A8A8A;
+      --text-tertiary: #5A5A5A;
+      --border:        #242424;
+      --border-strong: #2F2F2F;
+      --accent:        #7CA7FF;
+      --accent-soft:   rgba(124,167,255,0.10);
+      --warn:          #E5A158;
+      --warn-soft:     rgba(229,161,88,0.12);
+      --neutral:       #555555;
+    }
+    :root[data-theme="paper"] {
+      --bg:            transparent;
+      --surface:       #FAFAF9;
+      --surface-2:     #F2F0EA;
+      --text-primary:  #14140F;
+      --text-secondary:#6B6860;
+      --text-tertiary: #A6A39B;
+      --border:        #DDD9D1;
+      --border-strong: #C5C0B5;
+      --accent:        #1D4ED8;
+      --accent-soft:   rgba(29,78,216,0.08);
+      --warn:          #B45309;
+      --warn-soft:     rgba(180,83,9,0.10);
+      --neutral:       #BBB8B0;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 720px; height: 405px; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      overflow: hidden;
+      padding: 26px 32px 22px;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      margin-bottom: 22px;
+    }
+    .eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-tertiary);
+      margin-bottom: 4px;
+    }
+    .subtitle {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      max-width: 460px;
+    }
+
+    /* State chip */
+    .state-chip {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      background: var(--surface);
+      transition: all 0.5s ease;
+    }
+    .state-chip .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--text-tertiary);
+      transition: background 0.5s ease;
+    }
+    .state-chip.deviation {
+      color: var(--warn);
+      border-color: color-mix(in srgb, var(--warn) 30%, transparent);
+      background: var(--warn-soft);
+    }
+    .state-chip.deviation .dot { background: var(--warn); }
+    .state-chip.adjusted {
+      color: var(--accent);
+      border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+      background: var(--accent-soft);
+    }
+    .state-chip.adjusted .dot { background: var(--accent); }
+
+    /* Bars */
+    .bars {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      justify-content: center;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 70px 1fr 56px;
+      align-items: center;
+      gap: 14px;
+    }
+    .macro-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+    }
+    .total {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      color: var(--text-primary);
+      text-align: right;
+      transition: color 0.5s ease;
+    }
+    .total.over { color: var(--warn); }
+    .total.match { color: var(--accent); }
+    .total .unit {
+      font-size: 9px;
+      color: var(--text-tertiary);
+      margin-left: 1px;
+    }
+
+    .bar-track {
+      position: relative;
+      height: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      display: flex;
+      height: 100%;
+      align-items: stretch;
+    }
+    .seg {
+      height: 100%;
+      transition: width 0.85s cubic-bezier(0.22,1,0.36,1),
+                  background 0.5s ease,
+                  border-color 0.5s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'DM Mono', monospace;
+      font-size: 9.5px;
+      color: var(--text-primary);
+      border-right: 1px solid var(--surface);
+      position: relative;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .seg:last-child { border-right: none; }
+    .seg.breakfast { background: color-mix(in srgb, var(--neutral) 35%, var(--surface-2)); color: var(--text-secondary); }
+    .seg.lunch     { background: color-mix(in srgb, var(--neutral) 50%, var(--surface-2)); }
+    .seg.dinner    { background: color-mix(in srgb, var(--neutral) 35%, var(--surface-2)); color: var(--text-secondary); }
+
+    .seg.lunch.deviation {
+      background: var(--warn-soft);
+      color: var(--warn);
+      border-right-color: color-mix(in srgb, var(--warn) 30%, transparent);
+    }
+    .seg.dinner.adjusted {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Target tick line */
+    .target-tick {
+      position: absolute;
+      top: -3px;
+      bottom: -3px;
+      width: 1px;
+      background: var(--border-strong);
+      transition: background 0.5s ease;
+    }
+    .target-tick::after {
+      content: "Target";
+      position: absolute;
+      bottom: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'DM Mono', monospace;
+      font-size: 8px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+    }
+    .row:not(:last-child) .target-tick::after { display: none; }
+
+    /* Legend */
+    .legend {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'DM Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+    }
+    .legend-item .swatch {
+      width: 12px;
+      height: 8px;
+      border-radius: 2px;
+    }
+    .legend-item .swatch.breakfast { background: color-mix(in srgb, var(--neutral) 35%, var(--surface-2)); border: 1px solid var(--border); }
+    .legend-item .swatch.lunch     { background: color-mix(in srgb, var(--neutral) 50%, var(--surface-2)); }
+    .legend-item .swatch.dinner    { background: color-mix(in srgb, var(--neutral) 35%, var(--surface-2)); }
+  </style>
+</head>
+<body>
+  <div class="head">
+    <div>
+      <div class="eyebrow">Daily macro rebalance</div>
+      <div class="subtitle">Pizza at lunch breaks the plan. The agent recomputes dinner — protein-first — to close the day on target.</div>
+    </div>
+    <div class="state-chip" id="state-chip">
+      <span class="dot"></span>
+      <span id="state-label">Planned</span>
+    </div>
+  </div>
+
+  <div class="bars">
+    <!-- Protein -->
+    <div class="row">
+      <div class="macro-label">Protein</div>
+      <div class="bar-track">
+        <div class="bar-fill">
+          <div class="seg breakfast" id="p-b">40g</div>
+          <div class="seg lunch" id="p-l">55g</div>
+          <div class="seg dinner" id="p-d">65g</div>
+        </div>
+        <div class="target-tick" style="left: 360px;"></div>
+      </div>
+      <div class="total" id="p-total">160<span class="unit">g</span></div>
+    </div>
+
+    <!-- Carbs -->
+    <div class="row">
+      <div class="macro-label">Carbs</div>
+      <div class="bar-track">
+        <div class="bar-fill">
+          <div class="seg breakfast" id="c-b">60g</div>
+          <div class="seg lunch" id="c-l">75g</div>
+          <div class="seg dinner" id="c-d">105g</div>
+        </div>
+        <div class="target-tick" style="left: 360px;"></div>
+      </div>
+      <div class="total" id="c-total">240<span class="unit">g</span></div>
+    </div>
+
+    <!-- Fat -->
+    <div class="row">
+      <div class="macro-label">Fat</div>
+      <div class="bar-track">
+        <div class="bar-fill">
+          <div class="seg breakfast" id="f-b">18g</div>
+          <div class="seg lunch" id="f-l">22g</div>
+          <div class="seg dinner" id="f-d">30g</div>
+        </div>
+        <div class="target-tick" style="left: 360px;"></div>
+      </div>
+      <div class="total" id="f-total">70<span class="unit">g</span></div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><span class="swatch breakfast"></span>Breakfast</div>
+    <div class="legend-item"><span class="swatch lunch"></span>Lunch</div>
+    <div class="legend-item"><span class="swatch dinner"></span>Dinner</div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const theme = params.get('theme');
+    if (theme === 'paper' || theme === 'void') {
+      document.documentElement.setAttribute('data-theme', theme);
+    }
+
+    // Target grams per macro
+    const TARGET = { p: 160, c: 240, f: 70 };
+    // Pixel scale per macro so target = 360px on the track
+    const PX_AT_TARGET = 360;
+    const scale = {
+      p: PX_AT_TARGET / TARGET.p,   // 2.25 px/g
+      c: PX_AT_TARGET / TARGET.c,   // 1.5 px/g
+      f: PX_AT_TARGET / TARGET.f,   // ~5.14 px/g
+    };
+
+    const STATES = {
+      planned: {
+        label: "Planned",
+        klass: "",
+        meals: {
+          breakfast: { p: 40, c: 60, f: 18 },
+          lunch:     { p: 55, c: 75, f: 22 },
+          dinner:    { p: 65, c: 105, f: 30 },
+        }
+      },
+      deviation: {
+        label: "Pizza at lunch",
+        klass: "deviation",
+        meals: {
+          breakfast: { p: 40, c: 60, f: 18 },
+          lunch:     { p: 28, c: 95, f: 38 },
+          dinner:    { p: 65, c: 105, f: 30 },
+        }
+      },
+      adjusted: {
+        label: "Dinner recomputed",
+        klass: "adjusted",
+        meals: {
+          breakfast: { p: 40, c: 60, f: 18 },
+          lunch:     { p: 28, c: 95, f: 38 },
+          dinner:    { p: 92, c: 85, f: 14 },
+        }
+      },
+    };
+
+    const els = {
+      p: { b: id('p-b'), l: id('p-l'), d: id('p-d'), total: id('p-total') },
+      c: { b: id('c-b'), l: id('c-l'), d: id('c-d'), total: id('c-total') },
+      f: { b: id('f-b'), l: id('f-l'), d: id('f-d'), total: id('f-total') },
+      chip:  id('state-chip'),
+      label: id('state-label'),
+      lunches:  document.querySelectorAll('.seg.lunch'),
+      dinners:  document.querySelectorAll('.seg.dinner'),
+    };
+    function id(x) { return document.getElementById(x); }
+
+    function apply(state) {
+      const s = STATES[state];
+      ['p','c','f'].forEach(k => {
+        const b = s.meals.breakfast[k];
+        const l = s.meals.lunch[k];
+        const d = s.meals.dinner[k];
+        els[k].b.style.width = (b * scale[k]) + 'px';
+        els[k].l.style.width = (l * scale[k]) + 'px';
+        els[k].d.style.width = (d * scale[k]) + 'px';
+        els[k].b.textContent = b + 'g';
+        els[k].l.textContent = l + 'g';
+        els[k].d.textContent = d + 'g';
+        const total = b + l + d;
+        els[k].total.firstChild.data = total;
+        els[k].total.classList.remove('over','match');
+        if (total > TARGET[k] + 1) els[k].total.classList.add('over');
+        else if (state === 'adjusted') els[k].total.classList.add('match');
+      });
+      // chip
+      els.chip.classList.remove('deviation','adjusted');
+      if (s.klass) els.chip.classList.add(s.klass);
+      els.label.textContent = s.label;
+      // segment tinting
+      els.lunches.forEach(el => el.classList.toggle('deviation', state !== 'planned'));
+      els.dinners.forEach(el => el.classList.toggle('adjusted', state === 'adjusted'));
+    }
+
+    // Initial paint with sizes set
+    apply('planned');
+
+    const sequence = ['planned', 'deviation', 'adjusted'];
+    const holds   = { planned: 2400, deviation: 2200, adjusted: 3000 };
+    let i = 0;
+    async function loop() {
+      while (true) {
+        const s = sequence[i % sequence.length];
+        apply(s);
+        await new Promise(r => setTimeout(r, holds[s]));
+        i++;
+      }
+    }
+    setTimeout(loop, 600);
+  </script>
+</body>
+</html>

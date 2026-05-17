@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="void">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Redii — Two-sided marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root[data-theme="void"] {
+      --bg:            transparent;
+      --surface:       #0E0E0E;
+      --surface-2:     #161616;
+      --text-primary:  #F0F0F0;
+      --text-secondary:#8A8A8A;
+      --text-tertiary: #5A5A5A;
+      --border:        #242424;
+      --border-strong: #2F2F2F;
+      --accent:        #7CA7FF;
+      --accent-soft:   rgba(124,167,255,0.10);
+      --good:          #6FCF97;
+    }
+    :root[data-theme="paper"] {
+      --bg:            transparent;
+      --surface:       #FAFAF9;
+      --surface-2:     #F2F0EA;
+      --text-primary:  #14140F;
+      --text-secondary:#6B6860;
+      --text-tertiary: #A6A39B;
+      --border:        #DDD9D1;
+      --border-strong: #C5C0B5;
+      --accent:        #1D4ED8;
+      --accent-soft:   rgba(29,78,216,0.08);
+      --good:          #2E7D5B;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 720px; height: 405px; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      overflow: hidden;
+      padding: 26px 32px 22px;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-tertiary);
+      margin-bottom: 4px;
+    }
+    .subtitle {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      margin-bottom: 18px;
+      max-width: 540px;
+    }
+
+    .flow {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: stretch;
+      justify-content: center;
+    }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      padding: 12px 16px;
+      display: grid;
+      grid-template-columns: 78px 1fr auto;
+      align-items: center;
+      gap: 16px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.45s cubic-bezier(0.22,1,0.36,1),
+                  transform 0.45s cubic-bezier(0.22,1,0.36,1),
+                  border-color 0.45s ease;
+    }
+    .card.show { opacity: 1; transform: translateY(0); }
+    .card.owner.show { border-color: var(--border-strong); }
+    .card.mechanic.show {
+      border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+      background: linear-gradient(180deg, var(--surface) 0%, var(--accent-soft) 220%);
+    }
+
+    .role {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .role-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+    }
+    .role-name {
+      font-size: 12.5px;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .content {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+    .content .primary {
+      font-size: 13px;
+      color: var(--text-primary);
+      font-weight: 500;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .content .secondary {
+      font-family: 'DM Mono', monospace;
+      font-size: 10.5px;
+      color: var(--text-secondary);
+      letter-spacing: 0.03em;
+    }
+
+    .meta {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      color: var(--text-tertiary);
+      text-align: right;
+      white-space: nowrap;
+    }
+    .meta .stamp { color: var(--text-secondary); }
+
+    /* Triage chip between cards */
+    .triage {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 16px;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    .triage.show { opacity: 1; transform: translateY(0); }
+    .triage-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+      position: relative;
+    }
+    .triage-line::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: -1px;
+      height: 3px;
+      width: 0;
+      background: var(--accent);
+      transition: width 0.7s ease;
+    }
+    .triage.show .triage-line::after { width: 100%; }
+    .triage-chip {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 999px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .triage-chip .pulse {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    /* Side indicator */
+    .side-tag {
+      position: absolute;
+      right: 14px;
+      top: 8px;
+      font-family: 'DM Mono', monospace;
+      font-size: 8.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      opacity: 0.7;
+    }
+    .card { position: relative; }
+
+    /* Caption */
+    .caption {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'DM Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+    }
+    .caption .legend { display: flex; gap: 14px; }
+    .caption .legend span::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      margin-right: 5px;
+      vertical-align: 0px;
+    }
+    .caption .legend .side-a::before { background: var(--text-secondary); }
+    .caption .legend .side-b::before { background: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="eyebrow">Two-sided marketplace</div>
+  <div class="subtitle">Owners on one side, verified mechanics on the other. An internal triage layer routes each job to the right mechanic — the two sides never coordinate directly.</div>
+
+  <div class="flow">
+    <!-- Owner side -->
+    <div class="card owner" id="card-owner">
+      <span class="side-tag">Side A</span>
+      <div class="role">
+        <div class="role-tag">Owner</div>
+        <div class="role-name" id="owner-name">María L.</div>
+      </div>
+      <div class="content">
+        <div class="primary" id="owner-issue">Brake noise on right wheel</div>
+        <div class="secondary" id="owner-vehicle">2018 Chevrolet Aveo · Blue · Caracas</div>
+      </div>
+      <div class="meta">
+        <div class="stamp" id="owner-time">14:22</div>
+        <div>Booked</div>
+      </div>
+    </div>
+
+    <!-- Triage between -->
+    <div class="triage" id="triage">
+      <div class="triage-line"></div>
+      <div class="triage-chip">
+        <span class="pulse"></span>
+        <span id="triage-text">Internal triage · 3km · 4.9★</span>
+      </div>
+      <div class="triage-line"></div>
+    </div>
+
+    <!-- Mechanic side -->
+    <div class="card mechanic" id="card-mechanic">
+      <span class="side-tag">Side B</span>
+      <div class="role">
+        <div class="role-tag">Mechanic</div>
+        <div class="role-name" id="mech-name">Carlos R.</div>
+      </div>
+      <div class="content">
+        <div class="primary" id="mech-action">Accepted · diagnostic in 40 min</div>
+        <div class="secondary" id="mech-detail">$40 · home visit · brake inspection</div>
+      </div>
+      <div class="meta">
+        <div class="stamp" id="mech-time">14:24</div>
+        <div style="color: var(--good);">Verified</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="caption">
+    <span>Lifecycle of a job</span>
+    <div class="legend">
+      <span class="side-a">Side A · Owner</span>
+      <span class="side-b">Side B · Mechanic</span>
+    </div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const theme = params.get('theme');
+    if (theme === 'paper' || theme === 'void') {
+      document.documentElement.setAttribute('data-theme', theme);
+    }
+
+    const scenarios = [
+      {
+        ownerName: "María L.",
+        issue: "Brake noise on right wheel",
+        vehicle: "2018 Chevrolet Aveo · Blue · Caracas",
+        ownerTime: "14:22",
+        triage: "Routed · 3km · 4.9★ verified",
+        mechName: "Carlos R.",
+        action: "Accepted · diagnostic in 40 min",
+        detail: "$40 · home visit · brake inspection",
+        mechTime: "14:24",
+      },
+      {
+        ownerName: "Andrés P.",
+        issue: "Engine won't start",
+        vehicle: "2017 Toyota Corolla · Silver · Valencia",
+        ownerTime: "09:10",
+        triage: "Routed · 6km · 4.8★ verified",
+        mechName: "Daniel M.",
+        action: "Accepted · arrival in 1 hour",
+        detail: "$30 · home diagnostic · battery + starter",
+        mechTime: "09:13",
+      },
+      {
+        ownerName: "Lucía F.",
+        issue: "AC not cooling",
+        vehicle: "2020 Ford Fiesta · White · Maracay",
+        ownerTime: "17:42",
+        triage: "Routed · 4km · 5.0★ verified",
+        mechName: "Andrés C.",
+        action: "Accepted · Saturday 10:00 AM",
+        detail: "$50 · workshop · AC system inspection",
+        mechTime: "17:44",
+      },
+    ];
+
+    const els = {
+      ownerCard: id('card-owner'),
+      mechCard:  id('card-mechanic'),
+      triage:    id('triage'),
+      ownerName: id('owner-name'),
+      issue:     id('owner-issue'),
+      vehicle:   id('owner-vehicle'),
+      ownerTime: id('owner-time'),
+      triageTxt: id('triage-text'),
+      mechName:  id('mech-name'),
+      action:    id('mech-action'),
+      detail:    id('mech-detail'),
+      mechTime:  id('mech-time'),
+    };
+    function id(x) { return document.getElementById(x); }
+    function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+    async function play(s) {
+      // Reset
+      els.ownerCard.classList.remove('show');
+      els.triage.classList.remove('show');
+      els.mechCard.classList.remove('show');
+      await sleep(500);
+
+      // Inject content
+      els.ownerName.textContent = s.ownerName;
+      els.issue.textContent = s.issue;
+      els.vehicle.textContent = s.vehicle;
+      els.ownerTime.textContent = s.ownerTime;
+      els.triageTxt.textContent = s.triage;
+      els.mechName.textContent = s.mechName;
+      els.action.textContent = s.action;
+      els.detail.textContent = s.detail;
+      els.mechTime.textContent = s.mechTime;
+
+      // Reveal sequence
+      await sleep(150);
+      els.ownerCard.classList.add('show');
+      await sleep(700);
+      els.triage.classList.add('show');
+      await sleep(900);
+      els.mechCard.classList.add('show');
+      await sleep(3000);
+    }
+
+    let i = 0;
+    async function loop() {
+      while (true) {
+        await play(scenarios[i % scenarios.length]);
+        i++;
+      }
+    }
+    loop();
+  </script>
+</body>
+</html>

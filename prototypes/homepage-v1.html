@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rodrigo Alvarez Dal Mas — Portfolio Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Mono:wght@400;500&family=Cormorant+Garamond:wght@600;700&family=DM+Serif+Display&family=Fraunces:opsz,wght@9..144,700;9..144,800;9..144,900&family=Instrument+Serif:ital@0;1&family=Playfair+Display:wght@700;800;900&family=IM+Fell+English&display=swap" rel="stylesheet">
+
+  <style>
+    /* ─── PROTOTYPE CONTROLS ─── */
+    .proto-controls {
+      position: fixed;
+      top: 70px;
+      right: 20px;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: rgba(14,14,14,0.95);
+      border: 1px solid #2a2a2a;
+      border-radius: 12px;
+      padding: 14px 12px;
+      backdrop-filter: blur(16px);
+      min-width: 130px;
+    }
+    .ctrl-group { display: flex; flex-direction: column; gap: 6px; }
+    .ctrl-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      color: #444;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    /* color swatches */
+    .theme-swatches { display: flex; gap: 5px; }
+    .theme-btn {
+      width: 24px; height: 24px;
+      border-radius: 5px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .theme-btn.active { border-color: #fff; transform: scale(1.12); }
+    .theme-btn:hover:not(.active) { transform: scale(1.06); }
+    .t1 { background: #090909; box-shadow: inset 0 0 0 1px #333; }
+    .t2 { background: #08101E; box-shadow: inset 0 0 0 1px #1C2D42; }
+    .t3 { background: #F5F3EE; box-shadow: inset 0 0 0 1px #ccc; }
+    /* font buttons */
+    .font-options { display: flex; flex-direction: column; gap: 4px; }
+    .font-btn {
+      font-size: 11px;
+      color: #555;
+      background: none;
+      border: 1px solid #222;
+      border-radius: 5px;
+      padding: 5px 8px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .font-btn.active {
+      color: #f0f0f0;
+      border-color: #555;
+      background: #1a1a1a;
+    }
+    .font-btn:hover:not(.active) { color: #999; border-color: #333; }
+
+    /* ─── CSS VARIABLES: THEME 1 — VOID (pure dark) ─── */
+    :root {
+      --bg: #090909;
+      --bg-surface: #111111;
+      --bg-elevated: #181818;
+      --border: #1E1E1E;
+      --border-hover: #303030;
+      --text-primary: #F0F0F0;
+      --text-secondary: #888888;
+      --text-tertiary: #444444;
+      --grid-color: #141414;
+
+      --live: #22C55E;
+      --live-bg: rgba(34, 197, 94, 0.07);
+      --live-border: rgba(34, 197, 94, 0.18);
+
+      --review: #F59E0B;
+      --review-bg: rgba(245, 158, 11, 0.07);
+      --review-border: rgba(245, 158, 11, 0.18);
+
+      --building: #60A5FA;
+      --building-bg: rgba(96, 165, 250, 0.07);
+      --building-border: rgba(96, 165, 250, 0.18);
+
+      --font-display: 'Syne', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --font-mono: 'DM Mono', monospace;
+    }
+
+    /* THEME 2 — SLATE (dark navy) */
+    [data-theme="slate"] {
+      --bg: #08101E;
+      --bg-surface: #0F1929;
+      --bg-elevated: #162035;
+      --border: #1C2D42;
+      --border-hover: #2A4060;
+      --text-primary: #E8EFF8;
+      --text-secondary: #7A97B8;
+      --text-tertiary: #3A5470;
+      --grid-color: #0D1825;
+    }
+
+    /* THEME 3 — PAPER (light) */
+    [data-theme="paper"] {
+      --bg: #F5F3EE;
+      --bg-surface: #EEECE7;
+      --bg-elevated: #E6E4DE;
+      --border: #D8D5CD;
+      --border-hover: #BFBCB4;
+      --text-primary: #111111;
+      --text-secondary: #666660;
+      --text-tertiary: #AAAAAA;
+      --grid-color: #ECEAE5;
+
+      --live: #16A34A;
+      --live-bg: rgba(22, 163, 74, 0.08);
+      --live-border: rgba(22, 163, 74, 0.2);
+
+      --review: #D97706;
+      --review-bg: rgba(217, 119, 6, 0.08);
+      --review-border: rgba(217, 119, 6, 0.2);
+
+      --building: #2563EB;
+      --building-bg: rgba(37, 99, 235, 0.08);
+      --building-border: rgba(37, 99, 235, 0.2);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-weight: 400;
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    /* subtle grid texture */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--grid-color) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+      background-size: 56px 56px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 32px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(9, 9, 9, 0.75);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    [data-theme="paper"] nav {
+      background: rgba(245, 243, 238, 0.85);
+    }
+
+    .nav-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 32px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text-primary);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+      transition: color 0.15s;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .lang-toggle {
+      display: flex;
+      gap: 2px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 3px;
+    }
+
+    .lang-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px 9px;
+      border-radius: 5px;
+      transition: all 0.15s;
+      letter-spacing: 0.04em;
+    }
+
+    .lang-btn.active {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+
+    .nav-contact {
+      font-size: 13px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .nav-contact:hover { color: var(--text-primary); }
+
+    /* ─── HERO ─── */
+    .hero {
+      padding: 148px 0 88px;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-tertiary);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: var(--text-tertiary);
+      display: block;
+    }
+
+    h1.hero-name {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.8rem, 6.5vw, 5.6rem);
+      line-height: 1.0;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      margin-bottom: 22px;
+    }
+
+    .hero-descriptor {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(1rem, 2.2vw, 1.35rem);
+      color: var(--text-secondary);
+      margin-bottom: 44px;
+      letter-spacing: -0.01em;
+      max-width: 480px;
+    }
+
+    .hero-descriptor strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--bg);
+      background: var(--text-primary);
+      border: 1px solid transparent;
+      padding: 10px 20px;
+      border-radius: 7px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-primary:hover { opacity: 0.82; }
+
+    .btn-ghost {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      background: transparent;
+      border: 1px solid var(--border);
+      padding: 10px 20px;
+      border-radius: 7px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-ghost:hover {
+      color: var(--text-primary);
+      border-color: var(--border-hover);
+    }
+
+    /* ─── SECTION LABEL ─── */
+    .section-header {
+      padding: 56px 0 28px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-tertiary);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .section-rule {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    hr.divider {
+      border: none;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ─── PROJECT GRID ─── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 56px;
+    }
+
+    .project-card {
+      background: var(--bg);
+      padding: 26px 24px 24px;
+      cursor: pointer;
+      transition: background 0.15s;
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      position: relative;
+    }
+
+    .project-card:hover { background: var(--bg-surface); }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 18px;
+    }
+
+    .card-icon {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg-surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+    }
+
+    .status-badge {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 20px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    .badge-live    { color: var(--live);     background: var(--live-bg);     border: 1px solid var(--live-border); }
+    .badge-review  { color: var(--review);   background: var(--review-bg);   border: 1px solid var(--review-border); }
+    .badge-building{ color: var(--building); background: var(--building-bg); border: 1px solid var(--building-border); }
+
+    .card-name {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      margin-bottom: 3px;
+    }
+
+    .card-meta {
+      font-size: 11px;
+      color: var(--text-tertiary);
+      font-family: var(--font-mono);
+      margin-bottom: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      flex: 1;
+      margin-bottom: 18px;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-tertiary);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      padding: 3px 7px;
+      border-radius: 4px;
+      letter-spacing: 0.02em;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .project-card:hover .tag {
+      border-color: var(--border-hover);
+      color: var(--text-secondary);
+    }
+
+    /* ─── ABOUT ─── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 80px;
+      padding-bottom: 72px;
+    }
+
+    .about-text {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+
+    .about-text p + p { margin-top: 14px; }
+    .about-text strong { color: var(--text-primary); font-weight: 500; }
+
+    .stack-section {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .stack-group { display: flex; flex-direction: column; gap: 8px; }
+
+    .stack-group-label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--text-tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .tags-row { display: flex; flex-wrap: wrap; gap: 5px; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-copy {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-tertiary);
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .cv-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cv-label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--text-tertiary);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .cv-link {
+      font-size: 12px;
+      font-family: var(--font-body);
+      color: var(--text-secondary);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 5px;
+      transition: all 0.15s;
+    }
+
+    .cv-link:hover {
+      color: var(--text-primary);
+      border-color: var(--border-hover);
+    }
+
+    .footer-sep {
+      width: 1px;
+      height: 16px;
+      background: var(--border);
+    }
+
+    .footer-ext {
+      font-size: 12px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .footer-ext:hover { color: var(--text-primary); }
+
+    /* ─── AI AGENT FAB ─── */
+    .ai-fab {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hover);
+      border-radius: 100px;
+      padding: 11px 18px 11px 13px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.35);
+    }
+
+    .ai-fab:hover {
+      border-color: var(--text-tertiary);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 40px rgba(0,0,0,0.4);
+    }
+
+    .ai-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--live);
+      animation: pulse 2.2s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+
+    .ai-fab-label {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    /* ─── AI MODAL ─── */
+    .ai-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: 400;
+      display: none;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding: 28px;
+    }
+
+    .ai-overlay.open { display: flex; }
+
+    .ai-panel {
+      width: 360px;
+      height: 500px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hover);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 28px 80px rgba(0,0,0,0.55);
+      animation: slideUp 0.2s ease;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .ai-panel-header {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ai-panel-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .ai-panel-close {
+      background: none;
+      border: none;
+      color: var(--text-tertiary);
+      cursor: pointer;
+      font-size: 18px;
+      line-height: 1;
+      padding: 2px 4px;
+      border-radius: 4px;
+      transition: color 0.15s, background 0.15s;
+    }
+
+    .ai-panel-close:hover {
+      color: var(--text-primary);
+      background: var(--bg-elevated);
+    }
+
+    .ai-messages {
+      flex: 1;
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ai-msg {
+      max-width: 82%;
+      padding: 9px 13px;
+      border-radius: 11px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .ai-msg.from-bot {
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      align-self: flex-start;
+      border-bottom-left-radius: 3px;
+    }
+
+    .ai-msg.from-user {
+      background: var(--text-primary);
+      color: var(--bg);
+      align-self: flex-end;
+      border-bottom-right-radius: 3px;
+    }
+
+    .ai-input-row {
+      padding: 12px 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+    }
+
+    .ai-input {
+      flex: 1;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 9px 12px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .ai-input::placeholder { color: var(--text-tertiary); }
+    .ai-input:focus { border-color: var(--border-hover); }
+
+    .ai-send {
+      width: 36px;
+      height: 36px;
+      background: var(--text-primary);
+      border: none;
+      border-radius: 7px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: opacity 0.15s;
+    }
+
+    .ai-send:hover { opacity: 0.8; }
+
+    /* ─── ENTRANCE ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-eyebrow  { animation: fadeUp 0.5s ease 0.05s both; }
+    h1.hero-name   { animation: fadeUp 0.55s ease 0.15s both; }
+    .hero-descriptor { animation: fadeUp 0.55s ease 0.25s both; }
+    .hero-ctas     { animation: fadeUp 0.5s ease 0.35s both; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 800px) {
+      .container { padding: 0 20px; }
+      .nav-inner  { padding: 0 20px; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .footer-inner { flex-direction: column; gap: 16px; align-items: flex-start; }
+      .theme-switcher { display: none; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- PROTOTYPE CONTROLS -->
+  <div class="proto-controls">
+    <div class="ctrl-group">
+      <div class="ctrl-label">Color</div>
+      <div class="theme-swatches">
+        <button class="theme-btn t1 active" onclick="setTheme('', this)" title="Void"></button>
+        <button class="theme-btn t2" onclick="setTheme('slate', this)" title="Slate"></button>
+        <button class="theme-btn t3" onclick="setTheme('paper', this)" title="Paper"></button>
+      </div>
+    </div>
+    <div class="ctrl-group">
+      <div class="ctrl-label">Name font</div>
+      <div class="font-options">
+        <button class="font-btn" onclick="setFont('Syne', this)">Syne <span style="color:#444">— current</span></button>
+        <button class="font-btn active" onclick="setFont('Cormorant Garamond', this)">Cormorant</button>
+        <button class="font-btn" onclick="setFont('Fraunces', this)">Fraunces</button>
+        <button class="font-btn" onclick="setFont('DM Serif Display', this)">DM Serif</button>
+        <button class="font-btn" onclick="setFont('Playfair Display', this)">Playfair</button>
+        <button class="font-btn" onclick="setFont('Instrument Serif', this)">Instrument</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">Rodrigo Alvarez</a>
+      <div class="nav-right">
+        <div class="lang-toggle">
+          <button class="lang-btn active" onclick="setLang('en', this)">EN</button>
+          <button class="lang-btn" onclick="setLang('es', this)">ES</button>
+        </div>
+        <a href="mailto:rodrigoalvarezdalmas@gmail.com" class="nav-contact">Get in touch</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <div class="container">
+
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-eyebrow">Product Manager</div>
+        <h1 class="hero-name">Rodrigo<br>Alvarez Dal Mas</h1>
+        <p class="hero-descriptor"><strong>Multi-agent AI systems.</strong><br>Scope to production.</p>
+        <div class="hero-ctas">
+          <a href="#work" class="btn-primary">
+            See my work
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#" class="btn-ghost">
+            Download CV
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2v6M3 6l3 3 3-3M2 10h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </section>
+
+    </div>
+
+    <hr class="divider">
+
+    <!-- PROJECTS -->
+    <div class="container" id="work">
+      <div class="section-header">
+        <span class="section-label">Work</span>
+        <div class="section-rule"></div>
+      </div>
+
+      <div class="projects-grid">
+
+        <!-- Noah -->
+        <a class="project-card" href="#">
+          <div class="card-top">
+            <div class="card-icon">🤖</div>
+            <span class="status-badge badge-live">Live</span>
+          </div>
+          <div class="card-name">Noah</div>
+          <div class="card-meta">Alcancía LLC · 2024–present</div>
+          <div class="card-desc">First AI customer support agent for the telecom industry in Venezuela. Zero to production in ~4 months with no prior playbook.</div>
+          <div class="card-tags">
+            <span class="tag">LangGraph</span>
+            <span class="tag">Multi-agent</span>
+            <span class="tag">Python</span>
+            <span class="tag">RAG</span>
+          </div>
+        </a>
+
+        <!-- Vera -->
+        <a class="project-card" href="#">
+          <div class="card-top">
+            <div class="card-icon">🥗</div>
+            <span class="status-badge badge-review">App Store Review</span>
+          </div>
+          <div class="card-name">Vera</div>
+          <div class="card-meta">Personal project · 2024</div>
+          <div class="card-desc">Full-stack AI nutrition coaching app. Personalized meal guidance powered by an AI coaching layer, built and deployed end to end.</div>
+          <div class="card-tags">
+            <span class="tag">Next.js</span>
+            <span class="tag">Vercel</span>
+            <span class="tag">AI API</span>
+            <span class="tag">Full-stack</span>
+          </div>
+        </a>
+
+        <!-- Redii -->
+        <a class="project-card" href="#">
+          <div class="card-top">
+            <div class="card-icon">🔧</div>
+            <span class="status-badge badge-building">Building</span>
+          </div>
+          <div class="card-name">Redii</div>
+          <div class="card-meta">Personal project · 2025</div>
+          <div class="card-desc">AI-powered platform for automotive mechanics. Intelligent diagnostics and service management built for the workshop floor.</div>
+          <div class="card-tags">
+            <span class="tag">Next.js</span>
+            <span class="tag">Agents</span>
+            <span class="tag">TypeScript</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- ABOUT -->
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">About</span>
+        <div class="section-rule"></div>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-text">
+          <p>I'm a Product Manager with the engineering depth to own the full build cycle — from the first scope decision to the last deployment. My domain is <strong>multi-agent AI systems</strong>: I define what to build, architect how it works, and ship it to production.</p>
+          <p>I've led end-to-end delivery on conversational AI, nutrition platforms, and analytics tools — writing prompts, designing agent flows, and handling Vercel deployments. I pick up new contexts fast and work without hand-holding.</p>
+          <p>Industrial Engineering background. <strong>English C2</strong>, Spanish native. Open to early-stage AI startups.</p>
+        </div>
+
+        <div class="stack-section">
+          <div class="stack-group">
+            <div class="stack-group-label">AI & Agents</div>
+            <div class="tags-row">
+              <span class="tag">LangGraph</span>
+              <span class="tag">LangChain</span>
+              <span class="tag">Prompt Eng.</span>
+              <span class="tag">Multi-agent</span>
+              <span class="tag">RAG pipelines</span>
+            </div>
+          </div>
+          <div class="stack-group">
+            <div class="stack-group-label">Technical</div>
+            <div class="tags-row">
+              <span class="tag">Next.js</span>
+              <span class="tag">TypeScript</span>
+              <span class="tag">SQL</span>
+              <span class="tag">Python</span>
+              <span class="tag">Vercel / CI-CD</span>
+            </div>
+          </div>
+          <div class="stack-group">
+            <div class="stack-group-label">Product</div>
+            <div class="tags-row">
+              <span class="tag">Product Strategy</span>
+              <span class="tag">Roadmapping</span>
+              <span class="tag">UX/UI</span>
+              <span class="tag">Stakeholder Mgmt</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner" id="contact">
+        <div class="footer-copy">Engineered by Rodrigo Alvarez Dal Mas · 2026</div>
+        <div class="footer-links">
+          <div class="cv-group">
+            <span class="cv-label">CV</span>
+            <a href="#" class="cv-link">EN</a>
+            <a href="#" class="cv-link">ES</a>
+          </div>
+          <div class="footer-sep"></div>
+          <a href="mailto:rodrigoalvarezdalmas@gmail.com" class="footer-ext">Email</a>
+          <a href="#" class="footer-ext">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- AI AGENT FAB -->
+  <button class="ai-fab" onclick="openAI()">
+    <span class="ai-dot"></span>
+    <span class="ai-fab-label">Ask about me</span>
+  </button>
+
+  <!-- AI PANEL -->
+  <div class="ai-overlay" id="aiOverlay">
+    <div class="ai-panel">
+      <div class="ai-panel-header">
+        <div class="ai-panel-title">
+          <span class="ai-dot"></span>
+          Ask Rodrigo's agent
+        </div>
+        <button class="ai-panel-close" onclick="closeAI()">×</button>
+      </div>
+      <div class="ai-messages" id="aiMessages">
+        <div class="ai-msg from-bot">Hi. I'm Rodrigo's agent — ask me anything about his background, projects, or whether he's the right fit for your role.</div>
+      </div>
+      <div class="ai-input-row">
+        <input class="ai-input" id="aiInput" type="text" placeholder="What has he shipped?" onkeydown="if(event.key==='Enter') sendAI()">
+        <button class="ai-send" onclick="sendAI()">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M12.5 7L1.5 1.5l2 5.5-2 5.5L12.5 7z" fill="#090909"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      setFont('Cormorant Garamond', document.querySelector('.font-btn:nth-child(2)'));
+    });
+
+    // Font switcher
+    const fontConfigs = {
+      'Syne':              { weight: '800', spacing: '-0.025em' },
+      'Cormorant Garamond':{ weight: '700', spacing: '-0.03em'  },
+      'Fraunces':          { weight: '800', spacing: '-0.03em'  },
+      'DM Serif Display':  { weight: '400', spacing: '-0.02em'  },
+      'Playfair Display':  { weight: '800', spacing: '-0.025em' },
+      'Instrument Serif':  { weight: '400', spacing: '-0.01em'  },
+    };
+
+    function setFont(family, btn) {
+      const cfg = fontConfigs[family];
+      const h1 = document.querySelector('h1.hero-name');
+      h1.style.fontFamily = `'${family}', serif`;
+      h1.style.fontWeight  = cfg.weight;
+      h1.style.letterSpacing = cfg.spacing;
+      document.querySelectorAll('.font-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    // Theme switcher
+    function setTheme(theme, btn) {
+      document.body.setAttribute('data-theme', theme);
+      document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    // Language toggle
+    function setLang(lang, btn) {
+      btn.closest('.lang-toggle').querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    // AI panel
+    function openAI() {
+      document.getElementById('aiOverlay').classList.add('open');
+      setTimeout(() => document.getElementById('aiInput').focus(), 100);
+    }
+
+    function closeAI() {
+      document.getElementById('aiOverlay').classList.remove('open');
+    }
+
+    document.getElementById('aiOverlay').addEventListener('click', function(e) {
+      if (e.target === this) closeAI();
+    });
+
+    function sendAI() {
+      const input = document.getElementById('aiInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const feed = document.getElementById('aiMessages');
+
+      const userMsg = document.createElement('div');
+      userMsg.className = 'ai-msg from-user';
+      userMsg.textContent = text;
+      feed.appendChild(userMsg);
+      input.value = '';
+      feed.scrollTop = feed.scrollHeight;
+
+      setTimeout(() => {
+        const botMsg = document.createElement('div');
+        botMsg.className = 'ai-msg from-bot';
+        botMsg.textContent = 'This is a live agent — once connected to the API, I\'ll answer anything about Rodrigo\'s work, background, and fit for your team.';
+        feed.appendChild(botMsg);
+        feed.scrollTop = feed.scrollHeight;
+      }, 700);
+    }
+  </script>
+
+</body>
+</html>

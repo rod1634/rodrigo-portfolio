@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Page — Layout Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* ─── TOKENS ─── */
+    :root {
+      --bg:          #FAFAF9;
+      --bg-surface:  #F2F0EC;
+      --bg-elevated: #E9E7E2;
+      --border:      #DDD9D1;
+      --border-hover:#C5C0B5;
+      --text-primary:   #111111;
+      --text-secondary: #6B6860;
+      --text-tertiary:  #AAA79F;
+      --live:            #16A34A;
+      --live-bg:         rgba(22,163,74,.08);
+      --live-border:     rgba(22,163,74,.22);
+    }
+    [data-theme="void"] {
+      --bg:          #090909;
+      --bg-surface:  #111111;
+      --bg-elevated: #181818;
+      --border:      #1E1E1E;
+      --border-hover:#303030;
+      --text-primary:   #F0F0F0;
+      --text-secondary: #888888;
+      --text-tertiary:  #444444;
+      --live:            #22C55E;
+      --live-bg:         rgba(34,197,94,.07);
+      --live-border:     rgba(34,197,94,.18);
+    }
+
+    /* ─── RESET ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-font-smoothing: antialiased; }
+    body {
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 400;
+      transition: background .2s, color .2s;
+      padding-bottom: 120px;
+    }
+
+    /* ─── CONTROLS (prototype only) ─── */
+    .controls {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: rgba(14,14,14,.95);
+      border: 1px solid #2a2a2a;
+      border-radius: 12px;
+      padding: 14px 12px;
+      min-width: 150px;
+    }
+    .ctrl-group { display: flex; flex-direction: column; gap: 5px; }
+    .ctrl-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      color: #444;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .ctrl-btn {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: #555;
+      background: none;
+      border: 1px solid #222;
+      border-radius: 5px;
+      padding: 5px 8px;
+      cursor: pointer;
+      text-align: left;
+      transition: all .15s;
+    }
+    .ctrl-btn.active { color: #f0f0f0; border-color: #555; background: #1a1a1a; }
+    .ctrl-btn:hover:not(.active) { color: #999; border-color: #333; }
+    .swatch-row { display: flex; gap: 5px; }
+    .swatch {
+      width: 24px; height: 24px;
+      border-radius: 5px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .swatch.active { border-color: #fff; transform: scale(1.1); }
+    .swatch-paper { background: #FAFAF9; box-shadow: inset 0 0 0 1px #ccc; }
+    .swatch-void  { background: #090909; box-shadow: inset 0 0 0 1px #333; }
+
+    /* ─── NAV BAR ─── */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      padding: 0 32px;
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+    }
+    [data-theme="paper"] .nav { background: rgba(250,250,249,.88); backdrop-filter: blur(14px); }
+    [data-theme="void"]  .nav { background: rgba(9,9,9,.88); backdrop-filter: blur(14px); }
+    .nav-logo { font-family: 'DM Mono', monospace; font-size: 13px; color: var(--text-primary); text-decoration: none; }
+    .nav-back {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--text-tertiary);
+      text-decoration: none;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      transition: color .15s;
+    }
+    .nav-back:hover { color: var(--text-secondary); }
+    .nav-back svg { width: 12px; height: 12px; }
+
+    /* ─── LAYOUT WRAPPER ─── */
+    .layout { display: none; padding-top: 56px; }
+    .layout.active { display: block; }
+
+    /* ══════════════════════════════════════════════
+       LAYOUT A — MAGAZINE
+       Full-width image → two-column content
+    ══════════════════════════════════════════════ */
+    .la-image {
+      width: 100%;
+      aspect-ratio: 21/9;
+      display: flex;
+      align-items: flex-end;
+      padding: 24px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+    .la-image-bg {
+      position: absolute;
+      inset: 0;
+      background: var(--bg-surface);
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+    .la-image-label {
+      position: relative;
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      color: var(--text-tertiary);
+      text-transform: uppercase;
+      letter-spacing: .1em;
+    }
+
+    .la-body {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 56px 32px;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    /* Sidebar */
+    .la-sidebar {
+      position: sticky;
+      top: 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .la-sidebar-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 2.4rem;
+      line-height: 1;
+      letter-spacing: -.025em;
+      color: var(--text-primary);
+    }
+    .la-sidebar-meta {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--text-tertiary);
+      letter-spacing: .04em;
+    }
+    .la-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      padding: 4px 10px;
+      border-radius: 20px;
+      color: var(--live);
+      background: var(--live-bg);
+      border: 1px solid var(--live-border);
+      width: fit-content;
+    }
+    .la-badge-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--live);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+    .la-sidebar-section { display: flex; flex-direction: column; gap: 8px; }
+    .la-sidebar-section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--text-tertiary);
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      color: var(--text-tertiary);
+      background: var(--bg-surface);
+    }
+    .la-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 7px;
+      transition: all .15s;
+      width: fit-content;
+    }
+    .la-link:hover { color: var(--text-primary); border-color: var(--border-hover); }
+
+    /* Main content */
+    .la-content { display: flex; flex-direction: column; gap: 40px; }
+    .la-section { display: flex; flex-direction: column; gap: 12px; }
+    .la-section-eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--text-tertiary);
+    }
+    .la-section h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 1.5rem;
+      letter-spacing: -.02em;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+    .la-section p {
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--text-secondary);
+    }
+    .la-section p strong {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+    .la-decisions { display: flex; flex-direction: column; gap: 16px; margin-top: 4px; }
+    .la-decision {
+      padding: 16px 20px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+    }
+    .la-decision-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+    .la-decision-body {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+    .la-divider {
+      height: 1px;
+      background: var(--border);
+    }
+    .la-inline-image {
+      width: 100%;
+      aspect-ratio: 16/7;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: flex-end;
+      padding: 12px 16px;
+      background: var(--bg-surface);
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .la-inline-image span {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      color: var(--text-tertiary);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+
+    /* ══════════════════════════════════════════════
+       LAYOUT B — EDITORIAL
+       Single column, centered, magazine-width
+    ══════════════════════════════════════════════ */
+    .lb-wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 56px 32px;
+    }
+    .lb-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--text-tertiary);
+      text-decoration: none;
+      margin-bottom: 48px;
+      transition: color .15s;
+    }
+    .lb-back:hover { color: var(--text-secondary); }
+    .lb-back svg { width: 12px; height: 12px; }
+    .lb-header { display: flex; flex-direction: column; gap: 14px; margin-bottom: 40px; }
+    .lb-eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--text-tertiary);
+    }
+    .lb-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      line-height: 1;
+      letter-spacing: -.03em;
+      color: var(--text-primary);
+    }
+    .lb-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      padding: 4px 10px;
+      border-radius: 20px;
+      color: var(--live);
+      background: var(--live-bg);
+      border: 1px solid var(--live-border);
+      width: fit-content;
+    }
+    .lb-lede {
+      font-size: 17px;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      border-left: 2px solid var(--border);
+      padding-left: 20px;
+      margin-bottom: 36px;
+    }
+    .lb-cover {
+      width: 100%;
+      aspect-ratio: 16/9;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 48px;
+      display: flex;
+      align-items: flex-end;
+      padding: 12px 16px;
+      background: var(--bg-surface);
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .lb-cover span {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      color: var(--text-tertiary);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+    .lb-body { display: flex; flex-direction: column; gap: 36px; }
+    .lb-section { display: flex; flex-direction: column; gap: 10px; }
+    .lb-section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--text-tertiary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .lb-section-label::before {
+      content: '';
+      width: 16px;
+      height: 1px;
+      background: var(--text-tertiary);
+    }
+    .lb-section p {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--text-secondary);
+    }
+    .lb-section p strong { color: var(--text-primary); font-weight: 500; }
+    .lb-decisions { display: flex; flex-direction: column; gap: 1px; margin-top: 4px; }
+    .lb-decision {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .lb-decision:first-child { border-top: 1px solid var(--border); }
+    .lb-decision-num {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      color: var(--text-tertiary);
+      margin-bottom: 4px;
+    }
+    .lb-decision-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+    .lb-decision-body {
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+    }
+    .lb-inline-image {
+      width: 100%;
+      aspect-ratio: 16/7;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: flex-end;
+      padding: 10px 14px;
+      background: var(--bg-surface);
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 40px 40px;
+      margin: 4px 0;
+    }
+    .lb-inline-image span {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      color: var(--text-tertiary);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+    .lb-footer {
+      margin-top: 48px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .lb-footer-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--text-tertiary);
+    }
+    .lb-footer-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .lb-live-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 7px;
+      transition: all .15s;
+      width: fit-content;
+      margin-top: 8px;
+    }
+    .lb-live-link:hover { color: var(--text-primary); border-color: var(--border-hover); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      .la-body { grid-template-columns: 1fr; gap: 40px; }
+      .la-sidebar { position: static; }
+      .controls { top: auto; bottom: 16px; right: 16px; flex-direction: row; min-width: unset; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CONTROLS -->
+  <div class="controls">
+    <div class="ctrl-group">
+      <div class="ctrl-label">Theme</div>
+      <div class="swatch-row">
+        <button class="swatch swatch-paper active" onclick="setTheme('paper',this)" title="Paper"></button>
+        <button class="swatch swatch-void"  onclick="setTheme('void',this)"  title="Void"></button>
+      </div>
+    </div>
+    <div class="ctrl-group">
+      <div class="ctrl-label">Layout</div>
+      <button class="ctrl-btn" onclick="setLayout('a',this)" id="btn-a">A — Magazine</button>
+      <button class="ctrl-btn active" onclick="setLayout('b',this)" id="btn-b">B — Editorial</button>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <a href="#" class="nav-logo">RA</a>
+    <a href="#" class="nav-back">
+      <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6H4M4 6l2.5-2.5M4 6l2.5 2.5"/></svg>
+      Back
+    </a>
+  </nav>
+
+  <!-- ══ LAYOUT A — MAGAZINE ══ -->
+  <div class="layout" id="layout-a">
+    <!-- Full-width image -->
+    <div class="la-image">
+      <div class="la-image-bg"></div>
+      <span class="la-image-label">Noah — project cover photo</span>
+    </div>
+
+    <div class="la-body">
+      <!-- Sidebar -->
+      <aside class="la-sidebar">
+        <h1 class="la-sidebar-title">Noah</h1>
+        <p class="la-sidebar-meta">Alcancía LLC · 2024–present</p>
+        <div class="la-badge">
+          <span class="la-badge-dot"></span>
+          Live
+        </div>
+
+        <div class="la-sidebar-section">
+          <div class="la-sidebar-section-label">Stack</div>
+          <div class="tags">
+            <span class="tag">LangGraph</span>
+            <span class="tag">Multi-agent</span>
+            <span class="tag">Python</span>
+            <span class="tag">RAG</span>
+            <span class="tag">LangChain</span>
+          </div>
+        </div>
+
+        <div class="la-sidebar-section">
+          <div class="la-sidebar-section-label">Role</div>
+          <div class="tags">
+            <span class="tag">Scope definition</span>
+            <span class="tag">Architecture</span>
+            <span class="tag">Prompt eng.</span>
+            <span class="tag">Deployment</span>
+          </div>
+        </div>
+
+        <a href="#" class="la-link">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M7 3l3 3-3 3"/></svg>
+          View live agent
+        </a>
+      </aside>
+
+      <!-- Content -->
+      <div class="la-content">
+        <div class="la-section">
+          <div class="la-section-eyebrow">The problem</div>
+          <p>Telecom customer support in Venezuela ran entirely on human agents. Billing inquiries, service requests, network complaints — all handled manually, at scale, with no AI layer. No playbook existed for what this could look like.</p>
+          <p>The brief was intentionally open: <strong>build something that works in production.</strong> Not a pilot, not a prototype. A system that real customers interact with, that the support team depends on.</p>
+        </div>
+
+        <div class="la-divider"></div>
+
+        <div class="la-section">
+          <div class="la-section-eyebrow">What I built</div>
+          <p>A multi-agent conversational AI system deployed on WhatsApp. A supervisor agent receives every inbound message and routes it to a specialized sub-agent — billing, service requests, technical issues, or escalation. Each sub-agent has its own context window and toolset. The supervisor handles ambiguity and session continuity.</p>
+        </div>
+
+        <div class="la-inline-image">
+          <span>Agent architecture diagram — placeholder</span>
+        </div>
+
+        <div class="la-section">
+          <div class="la-section-eyebrow">Key decisions</div>
+          <div class="la-decisions">
+            <div class="la-decision">
+              <div class="la-decision-title">Hub-and-spoke over linear chain</div>
+              <div class="la-decision-body">Inbound queries were too variable to route deterministically through a linear pipeline. A supervisor model that classifies intent and dispatches to specialists gave us the flexibility to add sub-agents without restructuring the whole system.</div>
+            </div>
+            <div class="la-decision">
+              <div class="la-decision-title">Scope what the agent should not handle</div>
+              <div class="la-decision-body">The clearest product decision was defining the refusal boundary. I scoped out edge cases that would generate liability — legal disputes, account terminations, payment processing — and routed them directly to human agents. This drove a meaningful reduction in escalation rate.</div>
+            </div>
+            <div class="la-decision">
+              <div class="la-decision-title">Persistent state and memory across sessions</div>
+              <div class="la-decision-body">Using LangGraph's native state management, each conversation maintains context across messages. Returning users don't re-explain their issue. The agent remembers prior interactions within a session window.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="la-divider"></div>
+
+        <div class="la-section">
+          <div class="la-section-eyebrow">Outcome</div>
+          <p>First AI customer support agent deployed in the Venezuelan telecom vertical. Zero to production in <strong>~4 months</strong> with no prior playbook, no external consultants, and no pre-built vendor solution. The agent handles live customer interactions in production today.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══ LAYOUT B — EDITORIAL ══ -->
+  <div class="layout active" id="layout-b">
+    <div class="lb-wrap">
+
+      <a href="#" class="lb-back">
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6H4M4 6l2.5-2.5M4 6l2.5 2.5"/></svg>
+        All projects
+      </a>
+
+      <div class="lb-header">
+        <div class="lb-eyebrow">Alcancía LLC · 2024–present</div>
+        <h1 class="lb-title">Noah</h1>
+        <div class="lb-badge">
+          <span style="width:6px;height:6px;border-radius:50%;background:var(--live);animation:pulse 2s ease-in-out infinite;display:inline-block;"></span>
+          Live
+        </div>
+      </div>
+
+      <p class="lb-lede">First AI customer support agent for the telecom industry in Venezuela. Zero to production in ~4 months with no prior playbook — I owned the full build cycle.</p>
+
+      <div class="lb-cover">
+        <span>Noah — project cover photo</span>
+      </div>
+
+      <div class="lb-body">
+
+        <div class="lb-section">
+          <div class="lb-section-label">The problem</div>
+          <p>Telecom customer support in Venezuela ran entirely on human agents. Billing inquiries, service requests, network complaints — all handled manually, at scale, with no AI layer. No playbook existed for what this could look like. The brief was open: <strong>build something that works in production</strong>, not a pilot.</p>
+        </div>
+
+        <div class="lb-section">
+          <div class="lb-section-label">What I built</div>
+          <p>A multi-agent conversational AI system deployed on WhatsApp. A supervisor agent classifies every inbound message and routes it to a specialized sub-agent — billing, service requests, technical issues, or escalation. Each sub-agent has its own context window and toolset. The supervisor handles ambiguity and cross-turn continuity.</p>
+        </div>
+
+        <div class="lb-inline-image">
+          <span>Agent architecture diagram — placeholder</span>
+        </div>
+
+        <div class="lb-section">
+          <div class="lb-section-label">Key decisions</div>
+          <div class="lb-decisions">
+            <div class="lb-decision">
+              <div class="lb-decision-num">01</div>
+              <div class="lb-decision-title">Hub-and-spoke over linear chain</div>
+              <div class="lb-decision-body">Inbound queries were too variable to route deterministically through a linear pipeline. A supervisor model that classifies intent and dispatches to specialists gave flexibility to add sub-agents without restructuring the whole system.</div>
+            </div>
+            <div class="lb-decision">
+              <div class="lb-decision-num">02</div>
+              <div class="lb-decision-title">Define what the agent should not handle</div>
+              <div class="lb-decision-body">The most important product decision was the refusal boundary. I scoped out edge cases that generate liability — legal disputes, account terminations, payment disputes — and routed them directly to human agents. This drove a meaningful reduction in escalation rate.</div>
+            </div>
+            <div class="lb-decision">
+              <div class="lb-decision-num">03</div>
+              <div class="lb-decision-title">Persistent state across sessions</div>
+              <div class="lb-decision-body">Using LangGraph's native state management, each conversation maintains context across messages. The agent remembers prior interactions within a session window — returning users don't re-explain their issue.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lb-section">
+          <div class="lb-section-label">Outcome</div>
+          <p>First AI customer support agent deployed in the Venezuelan telecom vertical. Zero to production in <strong>~4 months</strong> — no prior playbook, no external consultants, no pre-built vendor solution. The agent handles live customer interactions today.</p>
+        </div>
+
+      </div>
+
+      <div class="lb-footer">
+        <div class="lb-footer-label">Stack</div>
+        <div class="lb-footer-tags">
+          <span class="tag">LangGraph</span>
+          <span class="tag">Multi-agent</span>
+          <span class="tag">Python</span>
+          <span class="tag">RAG</span>
+          <span class="tag">LangChain</span>
+          <span class="tag">Prompt Engineering</span>
+        </div>
+        <a href="#" class="lb-live-link">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M7 3l3 3-3 3"/></svg>
+          View live agent
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+
+  <script>
+    function setTheme(t, btn) {
+      document.documentElement.setAttribute('data-theme', t)
+      document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'))
+      btn.classList.add('active')
+    }
+
+    function setLayout(l, btn) {
+      document.querySelectorAll('.layout').forEach(el => el.classList.remove('active'))
+      document.getElementById('layout-' + l).classList.add('active')
+      document.querySelectorAll('.ctrl-btn').forEach(b => b.classList.remove('active'))
+      btn.classList.add('active')
+    }
+  </script>
+</body>
+</html>

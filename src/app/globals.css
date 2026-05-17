@@ -1,26 +1,132 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* ─── THEME INLINE (Tailwind v4 token layer) ─── */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-cormorant);
+  --font-sans:    var(--font-dm-sans);
+  --font-mono:    var(--font-dm-mono);
+
+  --color-bg:            var(--bg);
+  --color-bg-surface:    var(--bg-surface);
+  --color-bg-elevated:   var(--bg-elevated);
+  --color-border:        var(--border);
+  --color-border-hover:  var(--border-hover);
+  --color-text-primary:  var(--text-primary);
+  --color-text-secondary:var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+  --color-live:          var(--live);
+  --color-review:        var(--review);
+  --color-building:      var(--building);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ─── PAPER THEME (light, default) ─── */
+:root {
+  --bg:          #FAFAF9;
+  --bg-surface:  #F2F0EC;
+  --bg-elevated: #E9E7E2;
+  --border:      #DDD9D1;
+  --border-hover:#C5C0B5;
+  --text-primary:   #111111;
+  --text-secondary: #6B6860;
+  --text-tertiary:  #AAA79F;
+
+  --live:            #16A34A;
+  --live-bg:         rgba(22, 163, 74, 0.08);
+  --live-border:     rgba(22, 163, 74, 0.22);
+  --review:          #B45309;
+  --review-bg:       rgba(180, 83, 9, 0.07);
+  --review-border:   rgba(180, 83, 9, 0.2);
+  --building:        #1D4ED8;
+  --building-bg:     rgba(29, 78, 216, 0.07);
+  --building-border: rgba(29, 78, 216, 0.2);
+
+  /* shadcn */
+  --background:             var(--bg);
+  --foreground:             var(--text-primary);
+  --muted:                  var(--bg-surface);
+  --muted-foreground:       var(--text-secondary);
+  --input:                  var(--border);
+  --ring:                   var(--text-tertiary);
+  --primary:                var(--text-primary);
+  --primary-foreground:     var(--bg);
+  --secondary:              var(--bg-surface);
+  --secondary-foreground:   var(--text-primary);
+}
+
+/* ─── VOID THEME (dark) ─── */
+.dark {
+  --bg:          #090909;
+  --bg-surface:  #111111;
+  --bg-elevated: #181818;
+  --border:      #1E1E1E;
+  --border-hover:#303030;
+  --text-primary:   #F0F0F0;
+  --text-secondary: #888888;
+  --text-tertiary:  #444444;
+
+  --live:            #22C55E;
+  --live-bg:         rgba(34, 197, 94, 0.07);
+  --live-border:     rgba(34, 197, 94, 0.18);
+  --review:          #F59E0B;
+  --review-bg:       rgba(245, 158, 11, 0.07);
+  --review-border:   rgba(245, 158, 11, 0.18);
+  --building:        #60A5FA;
+  --building-bg:     rgba(96, 165, 250, 0.07);
+  --building-border: rgba(96, 165, 250, 0.18);
+
+  /* shadcn */
+  --background:             var(--bg);
+  --foreground:             var(--text-primary);
+  --muted:                  var(--bg-surface);
+  --muted-foreground:       var(--text-secondary);
+  --input:                  var(--border);
+  --ring:                   var(--text-tertiary);
+  --primary:                var(--text-primary);
+  --primary-foreground:     var(--bg);
+  --secondary:              var(--bg-surface);
+  --secondary-foreground:   var(--text-primary);
+}
+
+/* ─── BASE ─── */
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--font-sans), sans-serif;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  /* No focus ring on mouse click; subtle ring on keyboard nav */
+  *:focus { outline: none; }
+  *:focus-visible {
+    outline: 1px solid var(--border-hover);
+    outline-offset: 2px;
+    border-radius: 4px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ─── STATUS BADGE CLASSES ─── */
+.badge-live {
+  color: var(--live);
+  background: var(--live-bg);
+  border: 1px solid var(--live-border);
+}
+.badge-review {
+  color: var(--review);
+  background: var(--review-bg);
+  border: 1px solid var(--review-border);
+}
+.badge-building {
+  color: var(--building);
+  background: var(--building-bg);
+  border: 1px solid var(--building-border);
 }

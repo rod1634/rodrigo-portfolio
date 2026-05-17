@@ -1,0 +1,280 @@
+{
+  "nav": {
+    "about": "About",
+    "contact": "Get in touch"
+  },
+  "footer": {
+    "engineered": "Engineered by Rodrigo Alvarez Dal Mas · 2026",
+    "cv": "CV",
+    "cvEn": "EN",
+    "cvEs": "ES",
+    "email": "Email",
+    "linkedin": "LinkedIn"
+  },
+  "hero": {
+    "eyebrow": "AI Product Engineer",
+    "descriptor": "Multi-agent systems,",
+    "descriptorSub": "end to end.",
+    "currentlyLabel": "Currently",
+    "currently": "AI Engineer building production agentic systems for US clients — under wraps until launch.",
+    "ctaWork": "See my work",
+    "ctaCv": "Download CV",
+    "askAgent": "Or ask my AI agent"
+  },
+  "projects": {
+    "sectionLabel": "Work",
+    "askAgentAboutWork": "Curious? Ask my AI agent about any of these",
+    "askAgent": "Ask about this",
+    "askAgentPrefill": "Tell me about {project}.",
+    "noah": {
+      "name": "Noah",
+      "meta": "Alcancía LLC · 2024–2025",
+      "description": "AI customer support agent built for telecom MVNOs. First deployed with a small MVNO in Mexico — zero to production in ~4 months with no prior playbook.",
+      "status": "Live",
+      "lede": "AI customer support agent built for telecom MVNOs. First deployed with a small MVNO in Mexico — zero to production in ~4 months, no prior playbook. I owned the full build cycle.",
+      "sections": {
+        "problem": {
+          "label": "The problem",
+          "body": "Customer support across small telecom MVNOs ran entirely on human agents — billing inquiries, service requests, network complaints, all handled manually with no AI layer. No playbook existed for what this could look like. The brief was open: build something that works in production, not a pilot."
+        },
+        "build": {
+          "label": "What I built",
+          "body": "A multi-agent conversational AI system deployed on messaging. A supervisor agent classifies every inbound message and routes it to a specialized sub-agent — billing, service requests, technical issues, or escalation. Each sub-agent has its own context window and toolset. For technical issues, the agent communicates directly with the customer's phone to pull live diagnostics — line state, connection health, hardware identifiers — instead of asking the customer to read them out."
+        },
+        "outcome": {
+          "label": "Outcome",
+          "body": "AI customer support agent deployed in production with a Mexican MVNO. Zero to production in ~4 months — no prior playbook, no external consultants, no pre-built vendor solution. The agent handles live customer interactions today."
+        }
+      },
+      "decisions": {
+        "label": "Key decisions",
+        "items": [
+          {
+            "title": "Hub-and-spoke over linear chain",
+            "body": "Inbound queries were too variable to route deterministically through a linear pipeline. A supervisor model that classifies intent and dispatches to specialists gave flexibility to add sub-agents without restructuring the whole system."
+          },
+          {
+            "title": "Define what the agent should not handle",
+            "body": "The most important product decision was the refusal boundary. I scoped out edge cases that generate liability — legal disputes, account terminations, payment disputes — and routed them directly to human agents. This drove a meaningful reduction in escalation rate."
+          },
+          {
+            "title": "Persistent state across sessions",
+            "body": "Using LangGraph's native state management, each conversation maintains context across messages. The agent remembers prior interactions within a session window — returning users don't re-explain their issue."
+          },
+          {
+            "title": "Direct device interrogation for technical issues",
+            "body": "Rather than asking the customer to describe their network state, the agent pulls diagnostics from the device itself — signal strength, connection state, hardware identifiers. The customer talks to the agent in plain language; the agent talks to the phone in protocol. The triage step disappears."
+          }
+        ]
+      }
+    },
+    "vera": {
+      "name": "Vera",
+      "meta": "Personal project · 2026",
+      "description": "A 24/7 AI nutritionist for iOS. Multi-agent LangGraph system that rebalances macros around real life — pizza nights, skipped meals, all of it.",
+      "status": "App Store Review",
+      "lede": "A 24/7 AI nutritionist that behaves like a human coach with perfect macro memory. Multi-agent LangGraph system, native SwiftUI iOS app — currently in App Store review.",
+      "sections": {
+        "problem": {
+          "label": "The problem",
+          "body": "Traditional nutrition apps fail because they're rigid. They give users a meal plan, the user breaks it on day three (\"I went out for pizza\"), and the whole structure collapses into guilt and abandonment. The market is full of calorie trackers that punish deviation and meal-plan apps that assume robotic compliance. The real need: software that absorbs the chaos of real life — a late lunch, a birthday cake, a skipped breakfast — and intelligently recalibrates the rest of the day around it."
+        },
+        "build": {
+          "label": "What I built",
+          "body": "A multi-agent LangGraph system coordinated through a state machine, with specialized agents for planning, safety, and conversation. A multi-step tool chain turns a vague request into precise grams: identify the open meal slot, generate a recipe, fit ingredients to the macro target, validate, propose the meal to the user. Hono.js backend, Prisma + Supabase Postgres, native SwiftUI iOS app with SSE-streamed chat. Macro data sourced from public nutrition databases."
+        },
+        "outcome": {
+          "label": "Outcome",
+          "body": "In App Store review for the iOS launch. Web surface is stable; the agent pipeline runs against real macro data in production. Built iOS-first because the chat surface is the product, and full control over keyboard, voice input, and the recording bar matters where users feel the product most."
+        }
+      },
+      "decisions": {
+        "label": "Key decisions",
+        "items": [
+          {
+            "title": "LangGraph over chain-of-prompts",
+            "body": "The meal-fitting loop genuinely needs state and conditional branching — a single mega-prompt couldn't reliably hit macro targets within tolerance. The agent works because it can deterministically iterate, not because it gets the answer right on the first shot."
+          },
+          {
+            "title": "Tool-based agents, not freeform",
+            "body": "Purpose-built tools constrain the model to legible operations — search food, log consumption, fit recipe. The agent can't hallucinate a database write. Tools are the difference between a chatbot and a system you can trust with someone's nutrition."
+          },
+          {
+            "title": "Native iOS over cross-platform",
+            "body": "The chat surface is the product. Full control over keyboard behavior, voice input, and the WhatsApp-style recording bar with live waveform mattered. Cross-platform tradeoffs would have shown up exactly where users feel the product most."
+          }
+        ]
+      }
+    },
+    "redii": {
+      "name": "Redii",
+      "meta": "Personal project · 2025",
+      "description": "Two-sided marketplace for Venezuelan vehicle owners and verified mechanics. Standardizes trust, transparency, and workflow in a fragmented market.",
+      "status": "Building",
+      "lede": "Two-sided marketplace connecting Venezuelan vehicle owners with verified mechanics. Web + mobile, single Next.js backend, RLS-first authorization, currently in active development.",
+      "sections": {
+        "problem": {
+          "label": "The problem",
+          "body": "Vehicle owners in Venezuela have no reliable way to find a trustworthy mechanic. The market is fragmented, informal, and opaque — no verified credentials, no price transparency, no service history, no guarantees, no accountability after the job is done. Mechanics with real skill have no digital footprint and depend on word of mouth."
+        },
+        "build": {
+          "label": "What I'm building",
+          "body": "A two-sided marketplace with a coordinator triage layer. Built as a Turborepo monorepo: Next.js 14 web app plus an Expo SDK 54 mobile app, sharing types and validation through five internal packages. Supabase RLS as the primary authorization boundary, Prisma for typed admin paths. Vehicle catalog with VIN decode proxied through a server route to keep the NHTSA API key off the client. Upstash Redis-backed rate limiting and Zod input validation are codified as endpoint templates."
+        },
+        "outcome": {
+          "label": "Current status",
+          "body": "In active development. Core auth, marketplace, and booking flows are implemented; the coordinator role and PRO subscription tier are next. Built deliberately for the Venezuelan/LATAM context — currency, vehicle make weighting, Spanish-first UX."
+        }
+      },
+      "decisions": {
+        "label": "Key decisions",
+        "items": [
+          {
+            "title": "Single backend for web and mobile",
+            "body": "The Next.js app is both the frontend and the API. Mobile never touches Supabase write paths directly — it goes through the same routes the web uses. One source of truth for every endpoint, no parallel logic to maintain."
+          },
+          {
+            "title": "Dual auth without two codepaths",
+            "body": "A single createClient() helper auto-detects Authorization: Bearer (mobile JWT) vs cookies (browser session) and creates the right Supabase client. All 39 API routes use it. No per-endpoint branching, no separate auth pipeline."
+          },
+          {
+            "title": "RLS-first data access",
+            "body": "Supabase Row-Level Security is the primary authorization boundary. The JWT identifies the user the same way whether it came from a cookie or a bearer header — policies just work across surfaces. Application code can't accidentally leak data the policy says is forbidden."
+          }
+        ]
+      }
+    }
+  },
+  "projectPage": {
+    "back": "All projects",
+    "stack": "Stack",
+    "viewLive": "View live",
+    "askAgentPrompt": "Want to go deeper on {project}?",
+    "askAgentLabel": "Ask my agent",
+    "askAgentMessage": "I have a question about {project}."
+  },
+  "about": {
+    "sectionLabel": "About",
+    "bio1": "I'm an AI Product Engineer — I define what to build, architect how it works, and ship it to production. My domain is multi-agent AI systems, and my unfair advantage is owning the full cycle from scope to deployment without handoffs.",
+    "bio2": "I've shipped conversational AI for telecom, full-stack nutrition coaching apps, commercial analytics tools, and prototype demos. I write the prompts, design the agent flows, handle the Vercel deployments, and stay close to the metric that matters.",
+    "bio3": "Industrial Engineering background from UCAB. Self-taught AI builder trained through Maven, Coursera, and Google's professional certificates. I work without hand-holding and pick up new contexts fast.",
+    "stackLabels": {
+      "ai": "AI & Agents",
+      "technical": "Technical",
+      "product": "Product"
+    }
+  },
+  "aboutPage": {
+    "pageTitle": "About",
+    "back": "Home",
+    "currentlyLabel": "Currently",
+    "openToLabel": "Open to",
+    "openTo": "AI-native startups and founder teams. Roles where the AI is the product.",
+    "buildingTowardLabel": "Building toward",
+    "buildingToward": "Using AI to quietly improve people's lives — products I define, build, and ship on my own.",
+    "languagesLabel": "Languages",
+    "languages": {
+      "english": "English · C2 (EF Certified)",
+      "spanish": "Spanish · Native",
+      "italian": "Italian · Conversational"
+    },
+    "educationLabel": "Education",
+    "education": "B.Sc. Industrial Engineering · Universidad Católica Andrés Bello (UCAB) · Caracas",
+    "skillsLabel": "Skills",
+    "skills": {
+      "aiAgents": {
+        "name": "AI Agents",
+        "level": 5,
+        "detail": "Autonomous agents with planning, reasoning, RAG, APIs. Hub-and-spoke architectures. Human-in-the-loop and maker-checker oversight."
+      },
+      "agenticEng": {
+        "name": "Agentic Engineering",
+        "level": 5,
+        "detail": "Building production AI systems with Claude Code (and custom skills to enhance agentic workflows), Cursor, and Windsurf. LangChain-based multi-agent architectures. Engineering discipline applied to agentic development."
+      },
+      "promptEng": {
+        "name": "Prompt Engineering",
+        "level": 5,
+        "detail": "System instructions, Chain-of-Thought, agent guardrails. Iteration loops in Cursor, v0, Lovable."
+      },
+      "automation": {
+        "name": "AI Automation",
+        "level": 5,
+        "detail": "n8n and Cassidy for visual agent orchestration. Hybrid pipelines combining LLMs with APIs, webhooks, databases."
+      },
+      "productStrategy": {
+        "name": "Product Strategy",
+        "level": 5,
+        "detail": "Vision, ICP, positioning, success frameworks. Roadmaps and prioritization aligned with business outcomes."
+      },
+      "dataAnalysis": {
+        "name": "Data Analysis",
+        "level": 5,
+        "detail": "SQL, Python. Retention, churn, funnels, MRR/ARR. Dashboards to align cross-functional stakeholders."
+      },
+      "uxui": {
+        "name": "UX / UI",
+        "level": 4,
+        "detail": "Figma — wireframes to refined flows. Vibecoding for rapid prototype validation."
+      }
+    },
+    "certsLabel": "Certifications",
+    "certs": {
+      "maven1": "Master Market-Ready Agentic AI Workflows · Maven",
+      "maven2": "How to Scale a Business with AI & Agentic Workflows — Foundations · Maven",
+      "coursera": "Data Analysis Professional Certificate · Coursera",
+      "googleUx": "Professional UX Certificate · Google"
+    },
+    "recommendationsLabel": "Recommendations",
+    "recommendations": {
+      "jcp": {
+        "quote": "Rodrigo is a self-taught AI builder with the notable capacity to explain complex technological solutions clearly and convincingly.",
+        "name": "Juan Claudio Pagés",
+        "role": "Co-Founder, Alcancía LLC",
+        "letter": "/letters/jcp.pdf"
+      },
+      "luis": {
+        "quote": "Rodrigo's ability to maintain a positive attitude and keep team morale high under pressure was key — even in the most challenging moments.",
+        "name": "Luis Fermin",
+        "role": "Head of Banking Ops, Seis",
+        "letter": "/letters/luis.pdf"
+      }
+    },
+    "readLetter": "Read full letter",
+    "experimentsLabel": "Experiments",
+    "experimentsIntro": "Smaller things I've built — to learn, to win contracts, to test ideas.",
+    "experiments": {
+      "farmatodo": {
+        "name": "Farmatodo — Commercial Demo",
+        "description": "Demo built using agentic engineering principles as part of a recruitment process for Farmatodo, one of Venezuela's largest pharmacy chains.",
+        "linkLabel": "Open demo"
+      },
+      "veraSite": {
+        "name": "Vera — Promotional Site",
+        "description": "Marketing landing page for the Vera nutrition coaching app, built and deployed alongside the main product.",
+        "linkLabel": "Visit site"
+      }
+    }
+  },
+  "agent": {
+    "fabLabel": "Ask my AI agent",
+    "panelTitle": "Rodrigo's AI agent",
+    "placeholder": "What brings you here?",
+    "greeting": "Hi — I'm Rodrigo speaking through an AI agent. What brings you here?",
+    "intro": "I can answer questions about my work and background, pull up specific projects, share my CV, or help you reach out — just ask in plain language.",
+    "privacyLabel": "Privacy",
+    "privacyText": "Conversations are logged so Rodrigo can review what visitors ask. Don't share anything you wouldn't want him to read.",
+    "newConversation": "New conversation",
+    "actions": {
+      "openProject": "Open {project} case study",
+      "downloadCvEn": "Download CV (English)",
+      "downloadCvEs": "Download CV (Spanish)",
+      "sendEmail": "Open email",
+      "openLinkedin": "LinkedIn"
+    },
+    "errorReply": "Something went wrong. Try again in a moment, or email me at rodrigoalvarezdalmas@gmail.com."
+  },
+  "theme": {
+    "toggleLabel": "Toggle theme"
+  }
+}
