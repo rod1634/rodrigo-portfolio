@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Section Tinting — Full Home Flow (Option B applied)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ─── THEMES ─── */
+    :root {
+      --bg:           #FAFAF9;
+      --bg-surface:   #F2F0EC;
+      --bg-elevated:  #E9E7E2;
+      --border:       #DDD9D1;
+      --border-hover: #C5C0B5;
+      --text-primary:   #111111;
+      --text-secondary: #6B6860;
+      --text-tertiary:  #AAA79F;
+      --live: #16A34A;
+
+      /* soft per-section accents (paper) */
+      --tint-work:    #F1ECDF;   /* warm parchment */
+      --tint-about:   #ECEEE6;   /* sage paper     */
+      --tint-quote:   #F1E8E4;   /* blush paper    */
+
+      --accent-work:  #8A6B2C;   /* ochre   */
+      --accent-about: #4F6B47;   /* sage    */
+      --accent-quote: #9A5544;   /* terracotta */
+    }
+    .dark {
+      --bg:           #090909;
+      --bg-surface:   #111111;
+      --bg-elevated:  #181818;
+      --border:       #1E1E1E;
+      --border-hover: #303030;
+      --text-primary:   #F0F0F0;
+      --text-secondary: #888888;
+      --text-tertiary:  #444444;
+      --live: #22C55E;
+
+      --tint-work:    #14110B;
+      --tint-about:   #0D1110;
+      --tint-quote:   #15100E;
+
+      --accent-work:  #C8A766;
+      --accent-about: #8FA486;
+      --accent-quote: #C28B7B;
+    }
+
+    /* ─── BASE ─── */
+    * { box-sizing: border-box; }
+    html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: 'DM Sans', sans-serif;
+      transition: background .25s ease, color .25s ease;
+    }
+    .font-display { font-family: 'Cormorant Garamond', serif; }
+    .font-mono { font-family: 'DM Mono', monospace; }
+
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
+    @media (min-width: 768px) { .container { padding: 0 32px; } }
+    .container-narrow { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+    @media (min-width: 768px) { .container-narrow { padding: 0 32px; } }
+
+    /* ─── PROTO CONTROLS ─── */
+    .controls {
+      position: fixed; top: 16px; right: 16px; z-index: 100;
+      display: flex; gap: 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 999px; padding: 6px;
+      backdrop-filter: blur(12px);
+    }
+    .controls button {
+      background: transparent; border: 0;
+      font-family: 'DM Mono', monospace;
+      font-size: 10px; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--text-tertiary);
+      padding: 6px 12px; border-radius: 999px; cursor: pointer;
+      transition: all .15s ease;
+    }
+    .controls button:hover { color: var(--text-primary); }
+    .controls button.active {
+      background: var(--text-primary);
+      color: var(--bg);
+    }
+
+    /* ═════════════════════════════════════════════════ */
+    /* ───  HERO                                      ─── */
+    /* ═════════════════════════════════════════════════ */
+    .hero {
+      padding: 140px 0 110px;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 56px 56px;
+      pointer-events: none;
+    }
+    .hero .container { position: relative; }
+    .hero .eyebrow {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--text-tertiary); margin-bottom: 28px;
+    }
+    .hero .eyebrow::before {
+      content: ""; width: 24px; height: 1px; background: var(--text-tertiary);
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700; letter-spacing: -.03em; line-height: .95;
+      font-size: clamp(3rem, 7.5vw, 6.5rem);
+      margin: 0 0 22px;
+    }
+    .hero .lede {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      line-height: 1.5; color: var(--text-secondary);
+      max-width: 440px; margin: 0 0 36px;
+    }
+    .hero .lede strong { color: var(--text-primary); font-weight: 500; }
+    .hero .ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero .ctas .primary {
+      background: var(--text-primary); color: var(--bg);
+      padding: 10px 18px; border-radius: 8px;
+      font-size: 13px; font-weight: 500; border: 0;
+      cursor: pointer;
+    }
+    .hero .ctas .ghost {
+      background: transparent; color: var(--text-secondary);
+      padding: 10px 18px; border-radius: 8px;
+      font-size: 13px; border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    /* ═════════════════════════════════════════════════ */
+    /* ───  SECTION HEADER — "OPTION B" REUSABLE      ─── */
+    /* ═════════════════════════════════════════════════ */
+    .section-header {
+      width: 100%;
+      padding: 42px 0 46px;
+      margin-bottom: 60px;
+      position: relative; overflow: hidden;
+      border-top: 1px solid var(--section-border, var(--border));
+      border-bottom: 1px solid var(--section-border, var(--border));
+      background: var(--section-tint, var(--bg-surface));
+    }
+    .section-header::before {
+      content: ""; position: absolute; inset: 0;
+      background-image: radial-gradient(
+        circle at 88% 50%,
+        color-mix(in srgb, var(--section-accent, var(--text-tertiary)) 12%, transparent) 0,
+        transparent 55%
+      );
+      pointer-events: none;
+    }
+    .section-header .container {
+      position: relative;
+      display: flex; align-items: baseline; justify-content: space-between;
+      gap: 24px; flex-wrap: wrap;
+    }
+    .section-header .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: 'DM Mono', monospace;
+      font-size: 10px; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--section-accent, var(--text-tertiary));
+      margin-bottom: 14px;
+    }
+    .section-header .eyebrow::before {
+      content: ""; width: 18px; height: 1px;
+      background: var(--section-accent, var(--text-tertiary));
+    }
+    .section-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600; font-style: italic;
+      font-size: clamp(2.6rem, 6vw, 4.6rem);
+      letter-spacing: -.02em; line-height: 1;
+      color: var(--text-primary); margin: 0;
+    }
+    .section-header .side {
+      max-width: 280px;
+      font-size: 12.5px; line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    /* per-section variables — the only thing each section overrides */
+    .sec-work    { --section-tint: var(--tint-work);   --section-accent: var(--accent-work);
+                   --section-border: color-mix(in srgb, var(--accent-work) 18%, var(--border)); }
+    .sec-about   { --section-tint: var(--tint-about);  --section-accent: var(--accent-about);
+                   --section-border: color-mix(in srgb, var(--accent-about) 18%, var(--border)); }
+    .sec-quote   { --section-tint: var(--tint-quote);  --section-accent: var(--accent-quote);
+                   --section-border: color-mix(in srgb, var(--accent-quote) 18%, var(--border)); }
+
+    /* ═════════════════════════════════════════════════ */
+    /* ───  WORK GRID                                 ─── */
+    /* ═════════════════════════════════════════════════ */
+    .project-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 100px;
+    }
+    @media (min-width: 768px) {
+      .project-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .project-card {
+      background: var(--bg);
+      padding: 22px 22px 24px;
+      display: flex; flex-direction: column; gap: 14px;
+      transition: background .2s ease;
+      min-height: 280px;
+    }
+    .project-card:hover { background: var(--bg-surface); }
+    .project-card .thumb {
+      aspect-ratio: 16/10;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      position: relative; overflow: hidden;
+    }
+    .project-card .thumb::after {
+      content: ""; position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 30% 30%, var(--bg-elevated) 0, transparent 40%),
+        radial-gradient(circle at 70% 70%, var(--bg-elevated) 0, transparent 40%);
+      opacity: .6;
+    }
+    .project-card .meta {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: 'DM Mono', monospace;
+      font-size: 10px; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--text-tertiary);
+    }
+    .project-card .badge {
+      padding: 2px 7px; border-radius: 999px;
+      background: color-mix(in srgb, var(--live) 10%, transparent);
+      color: var(--live);
+      border: 1px solid color-mix(in srgb, var(--live) 25%, transparent);
+    }
+    .project-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700; font-size: 22px; letter-spacing: -.01em;
+      margin: 0; color: var(--text-primary); line-height: 1.1;
+    }
+    .project-card p {
+      font-size: 13px; color: var(--text-secondary); margin: 0;
+      line-height: 1.55;
+    }
+
+    /* ═════════════════════════════════════════════════ */
+    /* ───  ABOUT BODY                                ─── */
+    /* ═════════════════════════════════════════════════ */
+    .about-grid {
+      display: grid; grid-template-columns: 1fr;
+      gap: 48px; padding-bottom: 100px;
+    }
+    @media (min-width: 768px) {
+      .about-grid { grid-template-columns: 1fr 1fr; gap: 80px; }
+    }
+    .about-grid p {
+      font-size: 15px; line-height: 1.75; color: var(--text-secondary);
+      margin: 0 0 16px;
+    }
+    .stack-group {
+      display: flex; flex-direction: column; gap: 8px;
+      margin-bottom: 24px;
+    }
+    .stack-group .label {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--text-tertiary);
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      padding: 2px 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-tertiary);
+      border-radius: 4px;
+    }
+
+    /* ═════════════════════════════════════════════════ */
+    /* ───  TESTIMONIAL BODY                          ─── */
+    /* ═════════════════════════════════════════════════ */
+    .quote-body {
+      padding: 20px 0 110px;
+      text-align: center;
+    }
+    .quote-body blockquote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic; font-weight: 500;
+      font-size: clamp(1.4rem, 2.6vw, 1.85rem);
+      line-height: 1.45; color: var(--text-primary);
+      max-width: 620px; margin: 0 auto;
+    }
+    .quote-body .author {
+      margin-top: 28px; display: flex; flex-direction: column;
+      align-items: center; gap: 4px;
+    }
+    .quote-body .author .name {
+      font-size: 13px; font-weight: 500; color: var(--text-primary);
+    }
+    .quote-body .author .role {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px; color: var(--text-tertiary);
+    }
+    .quote-body .more {
+      display: inline-flex; align-items: center; gap: 6px;
+      margin-top: 26px;
+      font-family: 'DM Mono', monospace;
+      font-size: 10px; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--text-tertiary);
+      text-decoration: none;
+    }
+    .quote-body .more:hover { color: var(--text-primary); }
+
+    /* ═════════════════════════════════════════════════ */
+    /* ───  FOOTER (stays neutral on purpose)         ─── */
+    /* ═════════════════════════════════════════════════ */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 60px 0;
+      background: var(--bg);
+    }
+    .footer .container {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 24px; flex-wrap: wrap;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px; color: var(--text-tertiary);
+      letter-spacing: .1em; text-transform: uppercase;
+    }
+
+    /* ═════════════════════════════════════════════════ */
+    /* ───  PROTO MAP (left rail)                     ─── */
+    /* ═════════════════════════════════════════════════ */
+    .map {
+      position: fixed; left: 16px; top: 50%;
+      transform: translateY(-50%);
+      z-index: 100;
+      display: flex; flex-direction: column; gap: 4px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px;
+      font-family: 'DM Mono', monospace;
+      font-size: 9px; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--text-tertiary);
+      max-width: 160px;
+    }
+    .map .item { display: flex; align-items: center; gap: 8px; padding: 4px 6px; }
+    .map .swatch { width: 10px; height: 10px; border-radius: 3px; border: 1px solid var(--border); }
+    .map .item.work    .swatch { background: var(--tint-work);  border-color: var(--accent-work); }
+    .map .item.about   .swatch { background: var(--tint-about); border-color: var(--accent-about); }
+    .map .item.quote   .swatch { background: var(--tint-quote); border-color: var(--accent-quote); }
+    .map .item.hero    .swatch,
+    .map .item.footer  .swatch { background: var(--bg); }
+    @media (max-width: 820px) { .map { display: none; } }
+
+    /* ═════════════════════════════════════════════════ */
+    /* ───  WHERE-ELSE NOTES                          ─── */
+    /* ═════════════════════════════════════════════════ */
+    .notes {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      padding: 70px 0;
+    }
+    .notes h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600; font-style: italic;
+      font-size: 32px; margin: 0 0 28px;
+    }
+    .notes ul {
+      list-style: none; padding: 0; margin: 0;
+      display: grid; gap: 18px;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 768px) { .notes ul { grid-template-columns: repeat(2, 1fr); } }
+    .notes li {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 22px;
+    }
+    .notes li .where {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--text-tertiary);
+      display: block; margin-bottom: 8px;
+    }
+    .notes li h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600; font-size: 19px; margin: 0 0 8px;
+    }
+    .notes li p {
+      font-size: 13.5px; color: var(--text-secondary); line-height: 1.6;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Controls -->
+  <div class="controls">
+    <button id="theme-paper" class="active">Paper</button>
+    <button id="theme-void">Void</button>
+  </div>
+
+  <!-- Page map (sectioning preview) -->
+  <aside class="map">
+    <div class="item hero">    <span class="swatch"></span> Hero — neutral</div>
+    <div class="item work">    <span class="swatch"></span> Work — ochre</div>
+    <div class="item about">   <span class="swatch"></span> About — sage</div>
+    <div class="item quote">   <span class="swatch"></span> Quote — blush</div>
+    <div class="item footer">  <span class="swatch"></span> Footer — neutral</div>
+  </aside>
+
+  <!-- ═══════════════ HERO ═══════════════ -->
+  <section class="hero">
+    <div class="container">
+      <div class="eyebrow">Portfolio · 2026</div>
+      <h1>Rodrigo<br/>Alvarez Dal Mas</h1>
+      <p class="lede">
+        <strong>Product engineer building at the seam of design, code and AI.</strong><br/>
+        Shipping small, sharp tools that quietly do a lot.
+      </p>
+      <div class="ctas">
+        <button class="primary">See the work →</button>
+        <button class="ghost">Download CV ↓</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ WORK ═══════════════ -->
+  <section class="sec-work">
+    <header class="section-header">
+      <div class="container">
+        <div>
+          <div class="eyebrow">§ 01 — Selected Work</div>
+          <h2>Work</h2>
+        </div>
+        <p class="side">A handful of products shipped between 2024 and 2026 — voice, AI, and the quiet kind of UI.</p>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="project-grid">
+        <article class="project-card">
+          <div class="thumb"></div>
+          <div class="meta"><span>Vera</span><span class="badge">Live</span></div>
+          <h3>Vera</h3>
+          <p>Voice-first journaling app with ambient memory.</p>
+        </article>
+        <article class="project-card">
+          <div class="thumb"></div>
+          <div class="meta"><span>Redii</span><span class="badge">Live</span></div>
+          <h3>Redii</h3>
+          <p>Pre-built UI components for AI-generated apps.</p>
+        </article>
+        <article class="project-card">
+          <div class="thumb"></div>
+          <div class="meta"><span>Noah</span><span class="badge">Live</span></div>
+          <h3>Noah</h3>
+          <p>Conversational onboarding for fintech products.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ ABOUT ═══════════════ -->
+  <section class="sec-about">
+    <header class="section-header">
+      <div class="container">
+        <div>
+          <div class="eyebrow">§ 02 — Background</div>
+          <h2>About</h2>
+        </div>
+        <p class="side">Ten years across product, engineering and design — currently most interested in the gap between AI and craft.</p>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="about-grid">
+        <div>
+          <p>I'm a product engineer who started in design, drifted into code, and never quite chose. Most of my work lives at the intersection — small interfaces with strong opinions, built end-to-end.</p>
+          <p>For the last few years that's meant LLM-shaped products: agents, prompt systems, RAG pipelines, the patient infrastructure that turns "demo" into "shipped."</p>
+          <p>Based in Berlin, working remotely, occasionally in person if there's good espresso.</p>
+        </div>
+
+        <div>
+          <div class="stack-group">
+            <span class="label">AI</span>
+            <div class="tags">
+              <span class="tag">LangGraph</span><span class="tag">LangChain</span>
+              <span class="tag">Prompt Eng.</span><span class="tag">Multi-agent</span>
+              <span class="tag">RAG</span>
+            </div>
+          </div>
+          <div class="stack-group">
+            <span class="label">Technical</span>
+            <div class="tags">
+              <span class="tag">Next.js</span><span class="tag">TypeScript</span>
+              <span class="tag">SQL</span><span class="tag">Python</span>
+              <span class="tag">Vercel / CI-CD</span>
+            </div>
+          </div>
+          <div class="stack-group">
+            <span class="label">Product</span>
+            <div class="tags">
+              <span class="tag">Product Strategy</span><span class="tag">Roadmapping</span>
+              <span class="tag">UX/UI</span><span class="tag">Stakeholder Mgmt</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ TESTIMONIAL ═══════════════ -->
+  <section class="sec-quote">
+    <header class="section-header">
+      <div class="container">
+        <div>
+          <div class="eyebrow">§ 03 — Recommendations</div>
+          <h2>What people say</h2>
+        </div>
+      </div>
+    </header>
+
+    <div class="container-narrow">
+      <div class="quote-body">
+        <blockquote>
+          &ldquo;Rodrigo brings rare combination of strategic product thinking and hands-on execution. He sees the whole picture and ships the details — the kind of person you want on the hard problems.&rdquo;
+        </blockquote>
+        <div class="author">
+          <span class="name">— Juan Carlos P.</span>
+          <span class="role">Head of Product, Acme</span>
+        </div>
+        <a class="more" href="#">More recommendations →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <footer class="footer">
+    <div class="container">
+      <span>© 2026 — Rodrigo Alvarez Dal Mas</span>
+      <span>Berlin · Available Q3</span>
+    </div>
+  </footer>
+
+  <!-- ═══════════════ WHERE ELSE TO USE THIS ═══════════════ -->
+  <section class="notes">
+    <div class="container">
+      <h2>Where else to apply this</h2>
+      <ul>
+        <li>
+          <span class="where">Home</span>
+          <h3>Work · About · Recommendations</h3>
+          <p>Shown above. Each section gets its own tint + accent so they read as distinct chapters, not one long scroll. Hero and footer stay neutral so the page has a clear start and end.</p>
+        </li>
+        <li>
+          <span class="where">/about page</span>
+          <h3>Experience · Recommendations · Now</h3>
+          <p>Same recipe: one tinted header per sub-section. Reuse accents from home (Work = ochre for "Experience," Recommendations stays blush, "Now" can be a fourth — soft slate/blue).</p>
+        </li>
+        <li>
+          <span class="where">/projects/[slug]</span>
+          <h3>Context · Problem · Approach · Outcome</h3>
+          <p>Project case-studies have the strongest chapter-break need — readers scroll long-form. One section header per phase, accent inherited from the project's own brand tone.</p>
+        </li>
+        <li>
+          <span class="where">Contact / CTA</span>
+          <h3>Skip it</h3>
+          <p>The footer and any "let's talk" CTA should stay neutral. Tinting them would dilute the chapter pattern and make the page feel themed instead of edited.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <script>
+    const paper = document.getElementById('theme-paper');
+    const voidBtn = document.getElementById('theme-void');
+    paper.addEventListener('click', () => {
+      document.documentElement.classList.remove('dark');
+      paper.classList.add('active'); voidBtn.classList.remove('active');
+    });
+    voidBtn.addEventListener('click', () => {
+      document.documentElement.classList.add('dark');
+      voidBtn.classList.add('active'); paper.classList.remove('active');
+    });
+  </script>
+</body>
+</html>

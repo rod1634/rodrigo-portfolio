@@ -2,8 +2,11 @@ import { getTranslations } from "next-intl/server"
 import Image from "next/image"
 import { ArrowLeft, ArrowUpRight, Download } from "lucide-react"
 import { experiments } from "@/lib/experiments"
+import { SectionHeader } from "@/components/home/section-header"
 
 type Props = { locale: string }
+
+const NARROW = "max-w-[760px] mx-auto px-6 md:px-8"
 
 export async function AboutPage({ locale }: Props) {
   const t = await getTranslations("aboutPage")
@@ -24,171 +27,166 @@ export async function AboutPage({ locale }: Props) {
   >
 
   return (
-    <div className="max-w-[760px] mx-auto px-6 md:px-8 pt-28 md:pt-32 pb-32">
-      {/* Back */}
-      <a
-        href={`/${locale}`}
-        className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.1em] mb-12 transition-colors hover:text-[var(--text-secondary)]"
-        style={{ color: "var(--text-tertiary)" }}
-      >
-        <ArrowLeft size={12} />
-        {t("back")}
-      </a>
-
-      {/* Header — photo + page title */}
-      <header className="flex flex-col md:flex-row md:items-end gap-8 mb-12">
-        <div
-          className="relative overflow-hidden rounded-xl border flex-shrink-0"
-          style={{ borderColor: "var(--border)", width: 180, height: 180 }}
+    <div>
+      {/* ─── Profile chapter — no band, sits below the page title ─── */}
+      <div className={`${NARROW} pt-28 md:pt-32 pb-16`}>
+        <a
+          href={`/${locale}`}
+          className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.1em] mb-12 transition-colors hover:text-[var(--text-secondary)]"
+          style={{ color: "var(--text-tertiary)" }}
         >
-          <Image
-            src="/me.jpg"
-            alt="Rodrigo Alvarez Dal Mas"
-            fill
-            className="object-cover"
-            sizes="180px"
-            priority
-          />
-        </div>
-        <div className="flex flex-col gap-3 flex-1">
-          <p
-            className="font-mono text-[10px] uppercase tracking-[0.12em]"
-            style={{ color: "var(--text-tertiary)" }}
+          <ArrowLeft size={12} />
+          {t("back")}
+        </a>
+
+        <header className="flex flex-col md:flex-row md:items-end gap-8 mb-12">
+          <div
+            className="relative overflow-hidden rounded-xl border flex-shrink-0"
+            style={{ borderColor: "var(--border)", width: 180, height: 180 }}
           >
-            {t("pageTitle")}
-          </p>
-          <h1
-            className="leading-[1] tracking-[-0.03em]"
-            style={{
-              fontFamily: "var(--font-display)",
-              fontWeight: 700,
-              fontSize: "clamp(2.2rem, 4.5vw, 3.4rem)",
-              color: "var(--text-primary)",
-            }}
-          >
-            Rodrigo
-            <br />
-            Alvarez Dal Mas
-          </h1>
-        </div>
-      </header>
-
-      {/* Bio */}
-      <section className="flex flex-col gap-4 mb-12">
-        <BioParagraph>{tAbout("bio1")}</BioParagraph>
-        <BioParagraph>{tAbout("bio2")}</BioParagraph>
-        <BioParagraph>{tAbout("bio3")}</BioParagraph>
-      </section>
-
-      {/* Status block: currently + building toward + open to */}
-      <section
-        className="grid grid-cols-1 gap-y-5 mb-14 pl-5 border-l-2"
-        style={{ borderColor: "var(--border)" }}
-      >
-        <StatusRow
-          label={t("currentlyLabel")}
-          value={tHero("currently")}
-          showDot
-        />
-        <StatusRow
-          label={t("buildingTowardLabel")}
-          value={t("buildingToward")}
-        />
-        <StatusRow label={t("openToLabel")} value={t("openTo")} />
-      </section>
-
-      {/* Languages + Education */}
-      <section className="grid grid-cols-1 md:grid-cols-2 gap-10 mb-14">
-        <div className="flex flex-col gap-3">
-          <SectionLabel label={t("languagesLabel")} />
-          <ul className="flex flex-col gap-1.5">
-            <li
-              className="text-[14px]"
-              style={{ color: "var(--text-secondary)" }}
-            >
-              {t("languages.english")}
-            </li>
-            <li
-              className="text-[14px]"
-              style={{ color: "var(--text-secondary)" }}
-            >
-              {t("languages.spanish")}
-            </li>
-            <li
-              className="text-[14px]"
-              style={{ color: "var(--text-secondary)" }}
-            >
-              {t("languages.italian")}
-            </li>
-          </ul>
-        </div>
-        <div className="flex flex-col gap-3">
-          <SectionLabel label={t("educationLabel")} />
-          <p
-            className="text-[14px]"
-            style={{ color: "var(--text-secondary)" }}
-          >
-            {t("education")}
-          </p>
-        </div>
-      </section>
-
-      {/* Skills with proficiency dots */}
-      <section className="mb-14">
-        <SectionLabel label={t("skillsLabel")} />
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-6 mt-6">
-          {Object.entries(skills).map(([key, skill]) => (
-            <SkillRow
-              key={key}
-              name={skill.name}
-              level={skill.level}
-              detail={skill.detail}
+            <Image
+              src="/me.jpg"
+              alt="Rodrigo Alvarez Dal Mas"
+              fill
+              className="object-cover"
+              sizes="180px"
+              priority
             />
-          ))}
-        </div>
-      </section>
-
-      {/* Certifications */}
-      <section className="mb-14">
-        <SectionLabel label={t("certsLabel")} />
-        <ul className="flex flex-col mt-4">
-          {Object.entries(certs).map(([key, cert]) => (
-            <li
-              key={key}
-              className="py-3 border-b text-[14px]"
+          </div>
+          <div className="flex flex-col gap-3 flex-1">
+            <p
+              className="font-mono text-[10px] uppercase tracking-[0.12em]"
+              style={{ color: "var(--text-tertiary)" }}
+            >
+              {t("pageTitle")}
+            </p>
+            <h1
+              className="leading-[1] tracking-[-0.03em]"
               style={{
-                borderColor: "var(--border)",
-                color: "var(--text-secondary)",
+                fontFamily: "var(--font-display)",
+                fontWeight: 700,
+                fontSize: "clamp(2.2rem, 4.5vw, 3.4rem)",
+                color: "var(--text-primary)",
               }}
             >
-              {cert}
-            </li>
-          ))}
-        </ul>
-      </section>
+              Rodrigo
+              <br />
+              Alvarez Dal Mas
+            </h1>
+          </div>
+        </header>
 
-      {/* Recommendations */}
-      <section id="recommendations" className="mb-14 scroll-mt-[80px]">
-        <SectionLabel label={t("recommendationsLabel")} />
-        <div className="flex flex-col gap-10 mt-6">
-          {Object.entries(recommendations).map(([key, rec]) => (
-            <Recommendation
-              key={key}
-              quote={rec.quote}
-              name={rec.name}
-              role={rec.role}
-              letter={rec.letter}
-              readLetterLabel={t("readLetter")}
-            />
-          ))}
-        </div>
-      </section>
+        <section className="flex flex-col gap-4 mb-12">
+          <BioParagraph>{tAbout("bio1")}</BioParagraph>
+          <BioParagraph>{tAbout("bio2")}</BioParagraph>
+          <BioParagraph>{tAbout("bio3")}</BioParagraph>
+        </section>
 
-      {/* Experiments */}
-      <section>
-        <SectionLabel label={t("experimentsLabel")} />
+        <section
+          className="grid grid-cols-1 gap-y-5 pl-5 border-l-2"
+          style={{ borderColor: "var(--border)" }}
+        >
+          <StatusRow
+            label={t("currentlyLabel")}
+            value={tHero("currently")}
+            showDot
+          />
+          <StatusRow
+            label={t("buildingTowardLabel")}
+            value={t("buildingToward")}
+          />
+          <StatusRow label={t("openToLabel")} value={t("openTo")} />
+        </section>
+      </div>
+
+      {/* ─── Background chapter ─── */}
+      <SectionHeader
+        compact
+        accent="about"
+        eyebrow={t("chapters.backgroundEyebrow")}
+        title={t("chapters.backgroundTitle")}
+        containerClassName={NARROW}
+      />
+      <div className={`${NARROW} pt-12 pb-16`}>
+        <section className="grid grid-cols-1 md:grid-cols-2 gap-10 mb-14">
+          <div className="flex flex-col gap-3">
+            <SectionLabel label={t("languagesLabel")} />
+            <ul className="flex flex-col gap-1.5">
+              <li
+                className="text-[14px]"
+                style={{ color: "var(--text-secondary)" }}
+              >
+                {t("languages.english")}
+              </li>
+              <li
+                className="text-[14px]"
+                style={{ color: "var(--text-secondary)" }}
+              >
+                {t("languages.spanish")}
+              </li>
+              <li
+                className="text-[14px]"
+                style={{ color: "var(--text-secondary)" }}
+              >
+                {t("languages.italian")}
+              </li>
+            </ul>
+          </div>
+          <div className="flex flex-col gap-3">
+            <SectionLabel label={t("educationLabel")} />
+            <p
+              className="text-[14px]"
+              style={{ color: "var(--text-secondary)" }}
+            >
+              {t("education")}
+            </p>
+          </div>
+        </section>
+
+        <section className="mb-14">
+          <SectionLabel label={t("skillsLabel")} />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-6 mt-6">
+            {Object.entries(skills).map(([key, skill]) => (
+              <SkillRow
+                key={key}
+                name={skill.name}
+                level={skill.level}
+                detail={skill.detail}
+              />
+            ))}
+          </div>
+        </section>
+
+        <section>
+          <SectionLabel label={t("certsLabel")} />
+          <ul className="flex flex-col mt-4">
+            {Object.entries(certs).map(([key, cert]) => (
+              <li
+                key={key}
+                className="py-3 border-b text-[14px]"
+                style={{
+                  borderColor: "var(--border)",
+                  color: "var(--text-secondary)",
+                }}
+              >
+                {cert}
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+
+      {/* ─── Experiments chapter ─── */}
+      <SectionHeader
+        compact
+        accent="work"
+        eyebrow={t("chapters.experimentsEyebrow")}
+        title={t("chapters.experimentsTitle")}
+        containerClassName={NARROW}
+      />
+      <div className={`${NARROW} pt-12 pb-16`}>
         <p
-          className="text-[13px] mt-3 mb-6"
+          className="text-[13px] mb-6"
           style={{ color: "var(--text-tertiary)" }}
         >
           {t("experimentsIntro")}
@@ -237,7 +235,33 @@ export async function AboutPage({ locale }: Props) {
             )
           })}
         </div>
-      </section>
+      </div>
+
+      {/* ─── Recommendations chapter ─── */}
+      <SectionHeader
+        compact
+        accent="quote"
+        eyebrow={t("chapters.recommendationsEyebrow")}
+        title={t("chapters.recommendationsTitle")}
+        containerClassName={NARROW}
+      />
+      <div
+        id="recommendations"
+        className={`${NARROW} pt-12 pb-32 scroll-mt-[80px]`}
+      >
+        <div className="flex flex-col gap-10">
+          {Object.entries(recommendations).map(([key, rec]) => (
+            <Recommendation
+              key={key}
+              quote={rec.quote}
+              name={rec.name}
+              role={rec.role}
+              letter={rec.letter}
+              readLetterLabel={t("readLetter")}
+            />
+          ))}
+        </div>
+      </div>
     </div>
   )
 }
@@ -404,4 +428,3 @@ function Recommendation({
     </div>
   )
 }
-

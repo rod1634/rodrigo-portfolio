@@ -23,6 +23,9 @@
   },
   "projects": {
     "sectionLabel": "Work",
+    "sectionEyebrow": "§ 01 — Selected Work",
+    "sectionTitle": "Work",
+    "sectionAside": "A handful of products shipped between 2024 and 2026 — AI agents, voice, and the quiet kind of UI.",
     "askAgentAboutWork": "Curious? Ask my AI agent about any of these",
     "askAgent": "Ask about this",
     "askAgentPrefill": "Tell me about {project}.",
@@ -155,6 +158,9 @@
   },
   "about": {
     "sectionLabel": "About",
+    "sectionEyebrow": "§ 02 — Background",
+    "sectionTitle": "About",
+    "sectionAside": "Three years building across product, engineering and AI — currently most interested in the gap between AI and craft.",
     "bio1": "I'm an AI Product Engineer — I define what to build, architect how it works, and ship it to production. My domain is multi-agent AI systems, and my unfair advantage is owning the full cycle from scope to deployment without handoffs.",
     "bio2": "I've shipped conversational AI for telecom, full-stack nutrition coaching apps, commercial analytics tools, and prototype demos. I write the prompts, design the agent flows, handle the Vercel deployments, and stay close to the metric that matters.",
     "bio3": "Industrial Engineering background from UCAB. Self-taught AI builder trained through Maven, Coursera, and Google's professional certificates. I work without hand-holding and pick up new contexts fast.",
@@ -167,6 +173,14 @@
   "aboutPage": {
     "pageTitle": "About",
     "back": "Home",
+    "chapters": {
+      "backgroundEyebrow": "§ 02 — Background",
+      "backgroundTitle": "Background",
+      "experimentsEyebrow": "§ 03 — Experiments",
+      "experimentsTitle": "Experiments",
+      "recommendationsEyebrow": "§ 04 — Recommendations",
+      "recommendationsTitle": "What people say"
+    },
     "currentlyLabel": "Currently",
     "openToLabel": "Open to",
     "openTo": "AI-native startups and founder teams. Roles where the AI is the product.",
@@ -276,5 +290,10 @@
   },
   "theme": {
     "toggleLabel": "Toggle theme"
+  },
+  "testimonial": {
+    "sectionEyebrow": "§ 03 — Recommendations",
+    "sectionTitle": "What people say",
+    "more": "More recommendations"
   }
 }

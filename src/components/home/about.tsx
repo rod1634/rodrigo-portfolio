@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server"
+import { SectionHeader } from "./section-header"
 
 const aiTags = ["LangGraph", "LangChain", "Prompt Eng.", "Multi-agent", "RAG"]
 const techTags = ["Next.js", "TypeScript", "SQL", "Python", "Vercel / CI-CD"]
@@ -24,21 +25,14 @@ export async function About() {
 
   return (
     <section>
-      <div style={{ borderTop: "1px solid var(--border)" }} />
+      <SectionHeader
+        accent="about"
+        eyebrow={t("sectionEyebrow")}
+        title={t("sectionTitle")}
+        side={t("sectionAside")}
+      />
 
-      <div className="max-w-[1060px] mx-auto px-6 md:px-8">
-        {/* Section label */}
-        <div className="flex items-center gap-4 py-12">
-          <span
-            className="font-mono text-[10px] uppercase tracking-[0.12em] whitespace-nowrap"
-            style={{ color: "var(--text-tertiary)" }}
-          >
-            {t("sectionLabel")}
-          </span>
-          <div className="flex-1 h-px" style={{ background: "var(--border)" }} />
-        </div>
-
-        {/* Grid */}
+      <div className="max-w-[1060px] mx-auto px-6 md:px-8 pt-14">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 pb-24">
           {/* Bio */}
           <div className="flex flex-col gap-4">

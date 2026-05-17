@@ -1,10 +1,12 @@
 import { getTranslations } from "next-intl/server"
 import { ArrowRight } from "lucide-react"
+import { SectionHeader } from "./section-header"
 
 type Props = { locale: string }
 
 export async function Testimonial({ locale }: Props) {
   const t = await getTranslations("aboutPage")
+  const tSection = await getTranslations("testimonial")
   const rec = t.raw("recommendations.jcp") as {
     quote: string
     name: string
@@ -13,9 +15,13 @@ export async function Testimonial({ locale }: Props) {
 
   return (
     <section>
-      <div style={{ borderTop: "1px solid var(--border)" }} />
+      <SectionHeader
+        accent="quote"
+        eyebrow={tSection("sectionEyebrow")}
+        title={tSection("sectionTitle")}
+      />
 
-      <div className="max-w-[760px] mx-auto px-6 md:px-8 py-24 md:py-28 flex flex-col items-center text-center">
+      <div className="max-w-[760px] mx-auto px-6 md:px-8 pt-16 pb-24 md:pb-28 flex flex-col items-center text-center">
         <blockquote
           className="text-[18px] md:text-[20px] leading-[1.65] max-w-[620px]"
           style={{

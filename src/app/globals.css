@@ -40,6 +40,14 @@
   --building-bg:     rgba(29, 78, 216, 0.07);
   --building-border: rgba(29, 78, 216, 0.2);
 
+  /* per-section soft tints + accents (paper) */
+  --tint-work:    #F1ECDF;
+  --tint-about:   #ECEEE6;
+  --tint-quote:   #F1E8E4;
+  --accent-work:  #8A6B2C;
+  --accent-about: #4F6B47;
+  --accent-quote: #9A5544;
+
   /* shadcn */
   --background:             var(--bg);
   --foreground:             var(--text-primary);
@@ -73,6 +81,14 @@
   --building:        #60A5FA;
   --building-bg:     rgba(96, 165, 250, 0.07);
   --building-border: rgba(96, 165, 250, 0.18);
+
+  /* per-section soft tints + accents (void) */
+  --tint-work:    #14110B;
+  --tint-about:   #0D1110;
+  --tint-quote:   #15100E;
+  --accent-work:  #C8A766;
+  --accent-about: #8FA486;
+  --accent-quote: #C28B7B;
 
   /* shadcn */
   --background:             var(--bg);
@@ -112,6 +128,97 @@
     outline-offset: 2px;
     border-radius: 4px;
   }
+}
+
+/* ─── SECTION HEADER (per-section chapter band) ─── */
+.section-header {
+  width: 100%;
+  padding: 42px 0 46px;
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid var(--section-border, var(--border));
+  border-bottom: 1px solid var(--section-border, var(--border));
+  background: var(--section-tint, var(--bg-surface));
+}
+.section-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    circle at 88% 50%,
+    color-mix(in srgb, var(--section-accent, var(--text-tertiary)) 12%, transparent) 0,
+    transparent 55%
+  );
+  pointer-events: none;
+}
+.section-header__inner {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.section-header__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--section-accent, var(--text-tertiary));
+  margin-bottom: 14px;
+}
+.section-header__eyebrow::before {
+  content: "";
+  width: 18px;
+  height: 1px;
+  background: var(--section-accent, var(--text-tertiary));
+}
+.section-header__title {
+  font-family: var(--font-display), serif;
+  font-weight: 600;
+  font-style: italic;
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--text-primary);
+  margin: 0;
+}
+.section-header__side {
+  max-width: 280px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+/* Compact variant — narrow columns (e.g. /about page) */
+.section-header--compact {
+  padding: 24px 0 26px;
+}
+.section-header--compact .section-header__title {
+  font-size: clamp(1.6rem, 3.4vw, 2.1rem);
+}
+.section-header--compact .section-header__eyebrow {
+  margin-bottom: 8px;
+  font-size: 9.5px;
+}
+
+.sec-work {
+  --section-tint: var(--tint-work);
+  --section-accent: var(--accent-work);
+  --section-border: color-mix(in srgb, var(--accent-work) 18%, var(--border));
+}
+.sec-about {
+  --section-tint: var(--tint-about);
+  --section-accent: var(--accent-about);
+  --section-border: color-mix(in srgb, var(--accent-about) 18%, var(--border));
+}
+.sec-quote {
+  --section-tint: var(--tint-quote);
+  --section-accent: var(--accent-quote);
+  --section-border: color-mix(in srgb, var(--accent-quote) 18%, var(--border));
 }
 
 /* ─── STATUS BADGE CLASSES ─── */
