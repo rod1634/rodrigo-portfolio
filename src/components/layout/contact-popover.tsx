@@ -1,7 +1,7 @@
 "use client"
 
 import { useTranslations } from "next-intl"
-import { Mail, ArrowUpRight } from "lucide-react"
+import { Mail, ArrowUpRight, Github } from "lucide-react"
 import {
   Popover,
   PopoverContent,
@@ -101,6 +101,29 @@ export function ContactPopover({ variant = "nav", onSelect }: Props) {
           <span className="flex items-center gap-2.5">
             <LinkedinIcon size={14} />
             <span className="text-[13px]">LinkedIn</span>
+          </span>
+          <ArrowUpRight
+            size={12}
+            style={{ color: "var(--text-tertiary)" }}
+          />
+        </a>
+        <a
+          href="https://github.com/rod1634"
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={onSelect}
+          className="flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg transition-colors"
+          style={{ color: "var(--text-primary)" }}
+          onMouseEnter={(e) =>
+            (e.currentTarget.style.background = "var(--bg-surface)")
+          }
+          onMouseLeave={(e) =>
+            (e.currentTarget.style.background = "transparent")
+          }
+        >
+          <span className="flex items-center gap-2.5">
+            <Github size={14} style={{ color: "var(--text-secondary)" }} />
+            <span className="text-[13px]">GitHub</span>
           </span>
           <ArrowUpRight
             size={12}

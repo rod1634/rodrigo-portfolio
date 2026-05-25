@@ -1,7 +1,7 @@
 "use client"
 
 import { useTranslations } from "next-intl"
-import { Mail } from "lucide-react"
+import { Mail, Github } from "lucide-react"
 
 function LinkedinIcon({ size = 16 }: { size?: number }) {
   return (
@@ -104,6 +104,18 @@ export function Footer() {
             onMouseLeave={e => (e.currentTarget.style.color = "var(--text-secondary)")}
           >
             <LinkedinIcon size={16} />
+          </a>
+          <a
+            href="https://github.com/rod1634"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={t("github")}
+            className="p-2 rounded-md transition-colors"
+            style={{ color: "var(--text-secondary)" }}
+            onMouseEnter={e => (e.currentTarget.style.color = "var(--text-primary)")}
+            onMouseLeave={e => (e.currentTarget.style.color = "var(--text-secondary)")}
+          >
+            <Github size={16} />
           </a>
         </div>
       </div>
