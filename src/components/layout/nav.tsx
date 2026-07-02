@@ -7,6 +7,7 @@ import { useEffect, useState } from "react"
 import { Moon, Sun, Menu } from "lucide-react"
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
 import { ContactPopover } from "./contact-popover"
+import { TrackedLink } from "@/components/analytics/tracked-link"
 import { cn } from "@/lib/utils"
 
 type NavProps = {
@@ -115,20 +116,24 @@ export function Nav({ locale }: NavProps) {
               <ContactPopover variant="drawer" onSelect={() => setOpen(false)} />
               <div className="mt-auto">
                 <div className="flex gap-3">
-                  <a
+                  <TrackedLink
+                    event="cv_downloaded"
+                    eventData={{ lang: "en", source: "nav" }}
                     href="/cv-en.pdf"
                     className="text-[12px] px-3 py-1.5 rounded-md border transition-colors"
                     style={{ color: "var(--text-secondary)", borderColor: "var(--border)" }}
                   >
                     {tFooter("cvEn")}
-                  </a>
-                  <a
+                  </TrackedLink>
+                  <TrackedLink
+                    event="cv_downloaded"
+                    eventData={{ lang: "es", source: "nav" }}
                     href="/cv-es.pdf"
                     className="text-[12px] px-3 py-1.5 rounded-md border transition-colors"
                     style={{ color: "var(--text-secondary)", borderColor: "var(--border)" }}
                   >
                     {tFooter("cvEs")}
-                  </a>
+                  </TrackedLink>
                 </div>
               </div>
             </SheetContent>

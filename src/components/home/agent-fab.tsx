@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect, useCallback } from "react"
 import { useTranslations, useLocale } from "next-intl"
+import { track } from "@vercel/analytics"
 import { Send, X, Info, ArrowUpRight, Download, Mail, RotateCcw } from "lucide-react"
 import {
   Sheet,
@@ -100,6 +101,7 @@ export function AgentFab() {
   useEffect(() => {
     function handleAskAgent(e: Event) {
       const detail = (e as CustomEvent<{ message?: string }>).detail
+      track("agent_opened", { source: "ask_about" })
       setOpen(true)
       if (detail?.message) {
         setInput(detail.message)
@@ -162,7 +164,10 @@ export function AgentFab() {
     <>
       {/* FAB */}
       <button
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          track("agent_opened", { source: "fab" })
+          setOpen(true)
+        }}
         className="fixed bottom-7 right-7 z-40 flex items-center gap-2.5 rounded-full px-4 py-3 border transition-all duration-200 hover:-translate-y-0.5"
         style={{
           background: "var(--bg-elevated)",
@@ -421,6 +426,7 @@ export function AgentFab() {
           href={isEs ? "/cv-es.pdf" : "/cv-en.pdf"}
           label={isEs ? t("actions.downloadCvEs") : t("actions.downloadCvEn")}
           download
+          onClick={() => track("cv_downloaded", { lang: isEs ? "es" : "en", source: "agent" })}
           icon={<Download size={12} />}
         />
       )
@@ -466,12 +472,14 @@ function ActionLink({
   icon,
   download,
   external,
+  onClick,
 }: {
   href: string
   label: string
   icon: React.ReactNode
   download?: boolean
   external?: boolean
+  onClick?: () => void
 }) {
   const extra: React.AnchorHTMLAttributes<HTMLAnchorElement> = {}
   if (download) extra.download = ""
@@ -483,6 +491,7 @@ function ActionLink({
     <a
       href={href}
       {...extra}
+      onClick={onClick}
       className="inline-flex items-center justify-between gap-3 px-3 py-2 rounded-md border text-[12px] transition-colors"
       style={{
         background: "var(--bg)",

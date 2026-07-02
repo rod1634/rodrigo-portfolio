@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server"
 import { ExternalLink } from "lucide-react"
 import { ProjectImage } from "./project-image"
 import { AskAgentLink } from "./ask-agent-link"
+import { TrackedLink } from "@/components/analytics/tracked-link"
 import { statusBadgeClass, type Project } from "@/lib/projects"
 import { cn } from "@/lib/utils"
 
@@ -23,7 +24,9 @@ export async function ProjectCard({ project, locale }: Props) {
       : tStatus("redii.status")
 
   return (
-    <a
+    <TrackedLink
+      event="project_opened"
+      eventData={{ slug: project.slug }}
       href={`/${locale}/${project.slug}`}
       className={cn(
         "group flex flex-col transition-colors duration-150",
@@ -127,6 +130,6 @@ export async function ProjectCard({ project, locale }: Props) {
           />
         </div>
       </div>
-    </a>
+    </TrackedLink>
   )
 }

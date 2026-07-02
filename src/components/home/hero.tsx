@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl"
 import { motion } from "framer-motion"
 import { ArrowRight, Download, Sparkles } from "lucide-react"
+import { TrackedLink } from "@/components/analytics/tracked-link"
 
 const fadeUp = {
   initial: { opacity: 0, y: 16 },
@@ -144,7 +145,9 @@ export function Hero() {
             {t("ctaWork")}
             <ArrowRight size={13} />
           </button>
-          <a
+          <TrackedLink
+            event="cv_downloaded"
+            eventData={{ lang: "en", source: "hero" }}
             href="/cv-en.pdf"
             download
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-[13px] border transition-all"
@@ -164,7 +167,7 @@ export function Hero() {
           >
             {t("ctaCv")}
             <Download size={13} />
-          </a>
+          </TrackedLink>
         </motion.div>
 
         {/* Ask my AI agent */}

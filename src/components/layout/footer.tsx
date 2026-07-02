@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl"
 import { Mail } from "lucide-react"
+import { TrackedLink } from "@/components/analytics/tracked-link"
 
 function LinkedinIcon({ size = 16 }: { size?: number }) {
   return (
@@ -58,7 +59,9 @@ export function Footer() {
             >
               {t("cv")}
             </span>
-            <a
+            <TrackedLink
+              event="cv_downloaded"
+              eventData={{ lang: "en", source: "footer" }}
               href="/cv-en.pdf"
               download
               className="text-[12px] px-2.5 py-1 rounded-md border transition-all"
@@ -73,8 +76,10 @@ export function Footer() {
               }}
             >
               {t("cvEn")}
-            </a>
-            <a
+            </TrackedLink>
+            <TrackedLink
+              event="cv_downloaded"
+              eventData={{ lang: "es", source: "footer" }}
               href="/cv-es.pdf"
               download
               className="text-[12px] px-2.5 py-1 rounded-md border transition-all"
@@ -89,7 +94,7 @@ export function Footer() {
               }}
             >
               {t("cvEs")}
-            </a>
+            </TrackedLink>
           </div>
 
           {/* Separator */}
