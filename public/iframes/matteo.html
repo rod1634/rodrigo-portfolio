@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="void">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matteo — Dream cycle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root[data-theme="void"] {
+      --bg:            transparent;
+      --surface:       #0E0E0E;
+      --surface-2:     #161616;
+      --text-primary:  #F0F0F0;
+      --text-secondary:#8A8A8A;
+      --text-tertiary: #5A5A5A;
+      --border:        #242424;
+      --border-strong: #2F2F2F;
+      --accent:        #7CA7FF;
+      --accent-soft:   rgba(124,167,255,0.10);
+      --warn:          #E5A158;
+      --warn-soft:     rgba(229,161,88,0.12);
+      --neutral:       #555555;
+    }
+    :root[data-theme="paper"] {
+      --bg:            transparent;
+      --surface:       #FAFAF9;
+      --surface-2:     #F2F0EA;
+      --text-primary:  #14140F;
+      --text-secondary:#6B6860;
+      --text-tertiary: #A6A39B;
+      --border:        #DDD9D1;
+      --border-strong: #C5C0B5;
+      --accent:        #1D4ED8;
+      --accent-soft:   rgba(29,78,216,0.08);
+      --warn:          #B45309;
+      --warn-soft:     rgba(180,83,9,0.10);
+      --neutral:       #BBB8B0;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 720px; height: 405px; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      overflow: hidden;
+      padding: 26px 32px 22px;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      margin-bottom: 20px;
+    }
+    .eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-tertiary);
+      margin-bottom: 4px;
+    }
+    .subtitle {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      max-width: 460px;
+    }
+
+    .state-chip {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      background: var(--surface);
+      transition: all 0.5s ease;
+    }
+    .state-chip .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--text-tertiary);
+      transition: background 0.5s ease;
+    }
+    .state-chip.active {
+      color: var(--accent);
+      border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+      background: var(--accent-soft);
+    }
+    .state-chip.active .dot { background: var(--accent); }
+
+    .graph-wrap {
+      flex: 1;
+      position: relative;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 32px 32px;
+      overflow: hidden;
+    }
+    svg { display: block; width: 100%; height: 100%; }
+
+    .edge {
+      stroke: var(--border-strong);
+      stroke-width: 1.4;
+      fill: none;
+    }
+    .edge-new {
+      stroke: var(--accent);
+      stroke-width: 1.6;
+      fill: none;
+      transition: stroke-dashoffset 1.1s cubic-bezier(0.22,1,0.36,1), opacity 0.4s ease;
+    }
+    .node {
+      fill: var(--surface-2);
+      stroke: var(--border-strong);
+      stroke-width: 1.2;
+      transition: fill 0.5s ease, stroke 0.5s ease, r 0.5s ease;
+    }
+    .node.active {
+      fill: var(--accent-soft);
+      stroke: var(--accent);
+    }
+    .node-pulse {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 1.2;
+      opacity: 0;
+      transform-origin: center;
+    }
+    .node-pulse.on {
+      animation: pulse 1.6s ease-out infinite;
+    }
+    @keyframes pulse {
+      0%   { r: 8; opacity: 0.55; }
+      100% { r: 20; opacity: 0; }
+    }
+
+    .citation {
+      margin-top: 14px;
+      padding: 11px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .citation.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .citation .quote {
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--text-primary);
+      font-style: italic;
+    }
+    .citation .link {
+      margin-top: 5px;
+      font-family: 'DM Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="head">
+    <div>
+      <div class="eyebrow">Dream cycle · while you slept</div>
+      <div class="subtitle">Matteo re-reads what you kept, follows the links, and surfaces a connection you didn't ask for.</div>
+    </div>
+    <div class="state-chip" id="state-chip">
+      <span class="dot"></span>
+      <span id="state-label">Reading</span>
+    </div>
+  </div>
+
+  <div class="graph-wrap">
+    <svg viewBox="0 0 656 190" preserveAspectRatio="xMidYMid meet">
+      <!-- static edges -->
+      <line class="edge" x1="60" y1="40" x2="160" y2="110" />
+      <line class="edge" x1="160" y1="110" x2="260" y2="50" />
+      <line class="edge" x1="260" y1="50" x2="430" y2="70" />
+      <line class="edge" x1="430" y1="70" x2="520" y2="130" />
+      <line class="edge" x1="520" y1="130" x2="600" y2="60" />
+      <line class="edge" x1="160" y1="110" x2="340" y2="140" />
+
+      <!-- new connection, hidden until surfaced -->
+      <line id="new-edge" class="edge-new" x1="340" y1="140" x2="600" y2="60" />
+
+      <!-- pulse rings -->
+      <circle id="pulse-a" class="node-pulse" cx="340" cy="140" r="8" />
+      <circle id="pulse-b" class="node-pulse" cx="600" cy="60" r="8" />
+
+      <!-- nodes -->
+      <circle class="node" cx="60" cy="40" r="6" />
+      <circle class="node" cx="160" cy="110" r="6" />
+      <circle class="node" cx="260" cy="50" r="6" />
+      <circle id="node-a" class="node" cx="340" cy="140" r="7" />
+      <circle class="node" cx="430" cy="70" r="6" />
+      <circle class="node" cx="520" cy="130" r="6" />
+      <circle id="node-b" class="node" cx="600" cy="60" r="7" />
+    </svg>
+  </div>
+
+  <div class="citation" id="citation">
+    <div class="quote">"This contradicts your Jan 12 note on pricing."</div>
+    <div class="link">→ connects Jan 12 memo · Mar 3 pricing note</div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const theme = params.get('theme');
+    if (theme === 'paper' || theme === 'void') {
+      document.documentElement.setAttribute('data-theme', theme);
+    }
+
+    const chip = document.getElementById('state-chip');
+    const label = document.getElementById('state-label');
+    const nodeA = document.getElementById('node-a');
+    const nodeB = document.getElementById('node-b');
+    const pulseA = document.getElementById('pulse-a');
+    const pulseB = document.getElementById('pulse-b');
+    const newEdge = document.getElementById('new-edge');
+    const citation = document.getElementById('citation');
+
+    const EDGE_LEN = Math.hypot(600 - 340, 60 - 140);
+    newEdge.style.strokeDasharray = EDGE_LEN;
+    newEdge.style.strokeDashoffset = EDGE_LEN;
+    newEdge.style.opacity = 0;
+
+    function reset() {
+      chip.classList.remove('active');
+      label.textContent = 'Reading';
+      nodeA.classList.remove('active');
+      nodeB.classList.remove('active');
+      pulseA.classList.remove('on');
+      pulseB.classList.remove('on');
+      newEdge.style.opacity = 0;
+      newEdge.style.strokeDashoffset = EDGE_LEN;
+      citation.classList.remove('show');
+    }
+
+    function connecting() {
+      chip.classList.add('active');
+      label.textContent = 'Following the link';
+      nodeA.classList.add('active');
+      pulseA.classList.add('on');
+      newEdge.style.opacity = 1;
+    }
+
+    function surfaced() {
+      label.textContent = 'Connection surfaced';
+      nodeB.classList.add('active');
+      pulseB.classList.add('on');
+      newEdge.style.strokeDashoffset = 0;
+      citation.classList.add('show');
+    }
+
+    const sequence = [reset, connecting, surfaced];
+    const holds = [1800, 1400, 3200];
+    let i = 0;
+    async function loop() {
+      while (true) {
+        sequence[i % sequence.length]();
+        await new Promise((r) => setTimeout(r, holds[i % holds.length]));
+        i++;
+      }
+    }
+    setTimeout(loop, 500);
+  </script>
+</body>
+</html>

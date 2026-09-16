@@ -1,9 +1,9 @@
-import { Bot, Leaf, Wrench } from "lucide-react"
+import { Bot, Leaf, Wrench, Brain, Landmark } from "lucide-react"
 
 export type ProjectStatus = "live" | "review" | "building"
 
 export type Project = {
-  slug: "noah" | "vera" | "redii"
+  slug: "matteo" | "noah" | "vera" | "ledger" | "redii"
   status: ProjectStatus
   tags: string[]
   icon: typeof Bot
@@ -13,6 +13,15 @@ export type Project = {
 }
 
 export const projects: Project[] = [
+  {
+    slug: "matteo",
+    status: "live",
+    icon: Brain,
+    tags: ["LangGraph", "Next.js", "Supabase", "Multi-agent", "TypeScript"],
+    liveUrl: undefined,
+    coverImage: undefined,
+    iframeSrc: "/iframes/matteo.html",
+  },
   {
     slug: "noah",
     status: "live",
@@ -24,12 +33,21 @@ export const projects: Project[] = [
   },
   {
     slug: "vera",
-    status: "review",
+    status: "live",
     icon: Leaf,
     tags: ["Next.js", "Vercel", "AI API", "Full-stack", "TypeScript"],
     coverImage: undefined,
     liveUrl: "https://vera-ai-coach.vercel.app/",
     iframeSrc: "/iframes/vera.html",
+  },
+  {
+    slug: "ledger",
+    status: "live",
+    icon: Landmark,
+    tags: ["MCP", "Next.js", "Supabase", "Hono", "TypeScript"],
+    liveUrl: undefined,
+    coverImage: undefined,
+    iframeSrc: "/iframes/ledger.html",
   },
   {
     slug: "redii",

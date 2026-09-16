@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="void">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ledger — Monthly cockpit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root[data-theme="void"] {
+      --bg:            transparent;
+      --surface:       #0E0E0E;
+      --surface-2:     #161616;
+      --text-primary:  #F0F0F0;
+      --text-secondary:#8A8A8A;
+      --text-tertiary: #5A5A5A;
+      --border:        #242424;
+      --border-strong: #2F2F2F;
+      --accent:        #7CA7FF;
+      --accent-soft:   rgba(124,167,255,0.10);
+      --warn:          #E5A158;
+      --warn-soft:     rgba(229,161,88,0.12);
+      --neutral:       #555555;
+    }
+    :root[data-theme="paper"] {
+      --bg:            transparent;
+      --surface:       #FAFAF9;
+      --surface-2:     #F2F0EA;
+      --text-primary:  #14140F;
+      --text-secondary:#6B6860;
+      --text-tertiary: #A6A39B;
+      --border:        #DDD9D1;
+      --border-strong: #C5C0B5;
+      --accent:        #1D4ED8;
+      --accent-soft:   rgba(29,78,216,0.08);
+      --warn:          #B45309;
+      --warn-soft:     rgba(180,83,9,0.10);
+      --neutral:       #BBB8B0;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 720px; height: 405px; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      overflow: hidden;
+      padding: 26px 32px 22px;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      margin-bottom: 18px;
+    }
+    .eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-tertiary);
+      margin-bottom: 4px;
+    }
+    .subtitle {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      max-width: 460px;
+    }
+
+    .state-chip {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      background: var(--surface);
+      transition: all 0.5s ease;
+    }
+    .state-chip .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--text-tertiary);
+      transition: background 0.5s ease;
+    }
+    .state-chip.reconciling {
+      color: var(--warn);
+      border-color: color-mix(in srgb, var(--warn) 30%, transparent);
+      background: var(--warn-soft);
+    }
+    .state-chip.reconciling .dot { background: var(--warn); }
+    .state-chip.reconciled {
+      color: var(--accent);
+      border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+      background: var(--accent-soft);
+    }
+    .state-chip.reconciled .dot { background: var(--accent); }
+
+    .stats {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .stat {
+      flex: 1;
+      padding: 11px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .stat-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: 6px;
+    }
+    .stat-value {
+      font-family: 'DM Mono', monospace;
+      font-size: 17px;
+      color: var(--text-primary);
+      transition: color 0.5s ease;
+    }
+    .stat-value .cents { font-size: 11px; color: var(--text-tertiary); }
+
+    .tx-list {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      justify-content: center;
+    }
+    .tx-row {
+      display: grid;
+      grid-template-columns: 10px 1fr auto 20px;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 12px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      transition: border-color 0.4s ease;
+    }
+    .tx-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+    .tx-name {
+      font-size: 12.5px;
+      color: var(--text-primary);
+    }
+    .tx-cat {
+      font-family: 'DM Mono', monospace;
+      font-size: 9.5px;
+      color: var(--text-tertiary);
+      margin-left: 6px;
+    }
+    .tx-amount {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .tx-check {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: scale(0.5);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      color: var(--accent);
+    }
+    .tx-row.done .tx-check {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .tx-row.pulsing {
+      border-color: color-mix(in srgb, var(--warn) 40%, transparent);
+    }
+  </style>
+</head>
+<body>
+  <div class="head">
+    <div>
+      <div class="eyebrow">Monthly cockpit</div>
+      <div class="subtitle">Auto-captured from bank email and Plaid. No manual entry, no neglect.</div>
+    </div>
+    <div class="state-chip" id="state-chip">
+      <span class="dot"></span>
+      <span id="state-label">Auto-captured</span>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-label">USD savings</div>
+      <div class="stat-value">$1,240<span class="cents">.00</span></div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">BNC float · por pagar</div>
+      <div class="stat-value" id="float-value">$318<span class="cents">.40</span></div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">This month</div>
+      <div class="stat-value">$612<span class="cents">.90</span></div>
+    </div>
+  </div>
+
+  <div class="tx-list" id="tx-list">
+    <div class="tx-row" data-row="0">
+      <span class="tx-dot" style="background: var(--accent);"></span>
+      <span class="tx-name">Automercado<span class="tx-cat">groceries</span></span>
+      <span class="tx-amount">-$42.10</span>
+      <span class="tx-check">✓</span>
+    </div>
+    <div class="tx-row" data-row="1">
+      <span class="tx-dot" style="background: var(--warn);"></span>
+      <span class="tx-name">BNC · consumo tarjeta<span class="tx-cat">card</span></span>
+      <span class="tx-amount">-$18.75</span>
+      <span class="tx-check">✓</span>
+    </div>
+    <div class="tx-row" data-row="2">
+      <span class="tx-dot" style="background: var(--neutral);"></span>
+      <span class="tx-name">Truist transfer<span class="tx-cat">savings</span></span>
+      <span class="tx-amount">+$300.00</span>
+      <span class="tx-check">✓</span>
+    </div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const theme = params.get('theme');
+    if (theme === 'paper' || theme === 'void') {
+      document.documentElement.setAttribute('data-theme', theme);
+    }
+
+    const chip = document.getElementById('state-chip');
+    const label = document.getElementById('state-label');
+    const rows = Array.from(document.querySelectorAll('.tx-row'));
+
+    function captured() {
+      chip.classList.remove('reconciling', 'reconciled');
+      label.textContent = 'Auto-captured';
+      rows.forEach((r) => r.classList.remove('done', 'pulsing'));
+    }
+
+    function reconciling() {
+      chip.classList.remove('reconciled');
+      chip.classList.add('reconciling');
+      label.textContent = 'Reconciling';
+      rows.forEach((r) => r.classList.add('pulsing'));
+    }
+
+    function reconciled() {
+      chip.classList.remove('reconciling');
+      chip.classList.add('reconciled');
+      label.textContent = 'Reconciled';
+      rows.forEach((r, i) => {
+        setTimeout(() => {
+          r.classList.remove('pulsing');
+          r.classList.add('done');
+        }, i * 140);
+      });
+    }
+
+    const sequence = [captured, reconciling, reconciled];
+    const holds = [1800, 1300, 3200];
+    let i = 0;
+    async function loop() {
+      while (true) {
+        sequence[i % sequence.length]();
+        await new Promise((r) => setTimeout(r, holds[i % holds.length]));
+        i++;
+      }
+    }
+    setTimeout(loop, 500);
+  </script>
+</body>
+</html>

@@ -30,6 +30,44 @@
     "askAgentAboutWork": "¿Curiosidad? Pregúntale a mi agente sobre cualquiera",
     "askAgent": "Pregúntame sobre esto",
     "askAgentPrefill": "Cuéntame sobre {project}.",
+    "matteo": {
+      "name": "Matteo",
+      "meta": "Proyecto personal · 2026",
+      "description": "Un segundo cerebro que piensa mientras duermes. Captura notas de voz y referencias, encuentra conexiones que no pediste y hace una pregunta a la vez para afilar tu pensamiento.",
+      "status": "En vivo",
+      "lede": "No es una app de notas — es un compañero. Matteo captura lo que recojo, lo relee cada noche y encuentra conexiones entre ideas escritas semanas aparte. En uso personal diario.",
+      "sections": {
+        "problem": {
+          "label": "El problema",
+          "body": "Toda herramienta de \"segundo cerebro\" promete IA que conoce tu espacio de trabajo, y luego entrega algo que en realidad no puede leerlo. La IA de Reflect, consciente del grafo de notas, tiene ~70% de precisión en citas. Notion AI no puede consultar sus propias bases de datos de forma confiable. Mem.ai quemó $40M en procesamiento silencioso en el que nadie confiaba. La promesa rota de la categoría es \"la IA conoce tus notas\" — y casi nunca es cierto."
+        },
+        "build": {
+          "label": "Lo que construí",
+          "body": "Un sistema multi-agente LangGraph construido sobre una regla tomada directamente de cómo Claude Code lee un repositorio: leer el documento real antes de citarlo, seguir enlaces como imports, citar el pasaje específico, no devolver nada en vez de adivinar. Un ciclo nocturno de Dream relee las notas de la semana, recorre el grafo de conexiones dos saltos de profundidad y propone enlaces que el usuario acepta o descarta — nunca reescribe en silencio lo que escribió. Next.js 15 y LangGraph JS en Vercel, Supabase Postgres con pgvector para los embeddings del cerebro, Claude para el razonamiento y un modelo más liviano para los workers de fondo."
+        },
+        "outcome": {
+          "label": "Resultado",
+          "body": "En uso personal diario como mi propio segundo cerebro. Cada captura — una nota de voz, un artículo recortado, una idea a medio formar — se vuelve una nota; cada noche el ciclo Dream encuentra qué las conecta. La superficie de chat, el grafo de conexiones y la cola de revisión aceptar/descartar están en vivo y en iteración activa."
+        }
+      },
+      "decisions": {
+        "label": "Decisiones clave",
+        "items": [
+          {
+            "title": "Disciplina sobre un catálogo de herramientas más grande",
+            "body": "El system prompt lleva la inteligencia, no la cantidad de herramientas — aproximadamente 80% prompt, 20% herramientas. Una herramienta encuentra, otra lee, otra propone una edición; ninguna hace todo. El prompt decide cuándo recuperar contexto antes de responder y cuándo rechazar en vez de especular, la misma forma que el propio set de herramientas de Claude Code."
+          },
+          {
+            "title": "Sugerencias, nunca ediciones silenciosas",
+            "body": "La salida autónoma de Matteo — una conexión encontrada, una memoria escrita por Dream, una edición en línea — siempre llega como una propuesta que el usuario acepta o descarta. Solo la salida genuinamente de bajo riesgo y reversible, como un autocompletado en línea, se salta ese filtro. El usuario lidera; Matteo propone."
+          },
+          {
+            "title": "Recorrido de grafo acotado sobre búsqueda global",
+            "body": "Encontrar conexiones recorre dos saltos desde el nodo de entrada, con una fuerza mínima de enlace, en vez de escanear todo el grafo. Los vecindarios locales muestran los pares no obvios que no se parecen en el embedding; el grafo global mayormente devuelve ruido."
+          }
+        ]
+      }
+    },
     "noah": {
       "name": "Noah",
       "meta": "Alcancía LLC · 2024–2025",
@@ -76,8 +114,8 @@
       "name": "Vera",
       "meta": "Proyecto personal · 2026",
       "description": "Un nutricionista IA 24/7 para iOS. Sistema multi-agente LangGraph que reequilibra macros alrededor de la vida real — noches de pizza, comidas saltadas, todo eso.",
-      "status": "Revisión App Store",
-      "lede": "Un nutricionista IA 24/7 que se comporta como un coach humano con memoria perfecta de macros. Sistema multi-agente LangGraph, app iOS nativa en SwiftUI — actualmente en revisión de App Store.",
+      "status": "En vivo",
+      "lede": "Un nutricionista IA 24/7 que se comporta como un coach humano con memoria perfecta de macros. Sistema multi-agente LangGraph, app iOS nativa en SwiftUI — en vivo en el App Store.",
       "sections": {
         "problem": {
           "label": "El problema",
@@ -89,7 +127,7 @@
         },
         "outcome": {
           "label": "Resultado",
-          "body": "En revisión de App Store para el lanzamiento en iOS. La capa web es estable; el pipeline del agente corre contra datos reales de macros en producción. Construido iOS primero porque la superficie de chat es el producto, y el control total sobre teclado, entrada de voz y barra de grabación importa donde los usuarios sienten el producto."
+          "body": "En vivo en el App Store. El pipeline del agente corre contra datos reales de macros en producción, y una capa de refuerzo basada en anillos — el anillo es el premio — ahora cierra el loop sobre el agente original de ajuste de comidas: micros enriquecidos con USDA, una tarjeta diaria de anillo foco y proyecciones de coaching fundamentadas."
         }
       },
       "decisions": {
@@ -106,6 +144,44 @@
           {
             "title": "iOS nativo sobre cross-platform",
             "body": "La superficie de chat es el producto. Control total sobre el comportamiento del teclado, entrada de voz y la barra de grabación tipo WhatsApp con waveform en vivo importaba. Los tradeoffs de cross-platform habrían aparecido justo donde los usuarios sienten el producto."
+          }
+        ]
+      }
+    },
+    "ledger": {
+      "name": "Ledger",
+      "meta": "Proyecto personal · 2026",
+      "description": "Un sistema de finanzas personales USD-first para una economía de tarjeta BNC. Auto-captura desde el correo del banco y Plaid, sigue el flotante en USD, y responde a través de un servidor MCP en vez de un formulario.",
+      "status": "En vivo",
+      "lede": "Tracker de finanzas personales construido alrededor de una realidad de moneda: el gasto ocurre en bolívares, la meta de ahorro es en USD. La auto-captura mata la friction de entrada manual que mató cada hoja de cálculo anterior; una interfaz MCP chat-first hace que \"registra esto\" sea tan rápido como escribir un mensaje.",
+      "sections": {
+        "problem": {
+          "label": "El problema",
+          "body": "Un sistema de finanzas previo — una hoja de cálculo compartida — murió como muere todo sistema de entrada manual: friction más abandono. Ningún agregador cubre cuentas bancarias venezolanas, así que el gasto con tarjeta BNC se tipea a mano o no se registra. Los dos trabajos reales eran más acotados que \"registrar cada dólar\": no exceder el límite de la tarjeta BNC, y enrutar el ingreso hacia ahorro en USD, vigilado mensualmente en vez de por total acumulado."
+        },
+        "build": {
+          "label": "Lo que construí",
+          "body": "Auto-captura desde dos direcciones: un cron de Gmail parsea los correos de transacciones BNC, Plaid sincroniza la cuenta bancaria del lado USD. Todo llega como movimientos multi-moneda con signo — doble entrada para transferencias, entrada simple para gasto — registrado al tipo de cambio de ese día, con idempotencia anclada a la referencia propia de cada fuente para que una re-ejecución nunca cuente dos veces. Una API en Hono es el único camino de escritura; un cockpit en Next.js y un servidor MCP son dos puertas de entrada al mismo motor, así que registrar una transacción funciona igual sea un tap en la UI o una frase escrita a Claude."
+        },
+        "outcome": {
+          "label": "Resultado",
+          "body": "En vivo y en uso diario. El servidor MCP se conecta directamente a Claude.ai por OAuth — sin headers, sin tokens manuales — así que las transacciones se registran y consultan por chat. Un digest diario envía por correo lo que quedó sin reconciliar; el cockpit muestra de un vistazo el flotante USD-si-se-paga-hoy, el gasto mensual y la tasa de ahorro."
+        }
+      },
+      "decisions": {
+        "label": "Decisiones clave",
+        "items": [
+          {
+            "title": "Un motor, dos puertas de entrada",
+            "body": "El cockpit web y el servidor MCP llaman a la misma API — nada escribe a la base de datos excepto el paquete core compartido. Traer una interfaz nueva, chat, cron o UI, nunca significa reimplementar la matemática del dinero."
+          },
+          {
+            "title": "Idempotencia sobre reconciliación manual",
+            "body": "Cada transacción capturada se ancla a una referencia externa estable — el message-id del correo fuente, el id de transacción del feed bancario. Una re-ejecución de cron o un retry de webhook salta el conflicto en vez de duplicar el registro. El sistema confía en la automatización porque el doble conteo es estructuralmente imposible, no solo improbable."
+          },
+          {
+            "title": "Gestionado mensualmente, no por total acumulado",
+            "body": "El número central del cockpit es el flotante USD-si-se-paga-hoy contra el límite de la tarjeta, recalculado al tipo de cambio más reciente. Un balance acumulado invita al abandono; un número mensual contra un límite duro es el que realmente se revisa."
           }
         ]
       }

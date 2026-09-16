@@ -15,13 +15,7 @@ export async function ProjectCard({ project, locale }: Props) {
   const t = await getTranslations(`projects.${project.slug}`)
   const tStatus = await getTranslations("projects")
   const Icon = project.icon
-
-  const statusLabel =
-    project.slug === "noah"
-      ? tStatus("noah.status")
-      : project.slug === "vera"
-      ? tStatus("vera.status")
-      : tStatus("redii.status")
+  const statusLabel = t("status")
 
   return (
     <TrackedLink

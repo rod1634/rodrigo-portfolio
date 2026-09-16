@@ -30,6 +30,44 @@
     "askAgentAboutWork": "Curious? Ask my AI agent about any of these",
     "askAgent": "Ask about this",
     "askAgentPrefill": "Tell me about {project}.",
+    "matteo": {
+      "name": "Matteo",
+      "meta": "Personal project · 2026",
+      "description": "A second brain that thinks while you sleep. Captures voice notes and references, finds connections you didn't ask for, and asks one question at a time to sharpen your thinking.",
+      "status": "Live",
+      "lede": "Not a notes app — a companion. Matteo captures what I collect, re-reads it every night, and surfaces connections between ideas written weeks apart. In daily personal use.",
+      "sections": {
+        "problem": {
+          "label": "The problem",
+          "body": "Every \"second brain\" tool promises AI that knows your workspace, then ships something that can't actually read it. Reflect's graph-aware AI hits roughly 70% citation accuracy. Notion AI can't reliably query its own databases. Mem.ai burned $40M on silent processing nobody trusted. The category's broken promise is \"the AI knows your notes\" — and it almost never does."
+        },
+        "build": {
+          "label": "What I built",
+          "body": "A LangGraph multi-agent system built on one rule borrowed directly from how Claude Code reads a codebase: read the actual document before citing it, follow links like imports, cite the specific passage, return nothing rather than guess. A nightly Dream cycle re-reads the week's notes, walks the connection graph two hops deep, and proposes links the user accepts or dismisses — it never silently rewrites what they wrote. Next.js 15 and LangGraph JS on Vercel, Supabase Postgres with pgvector for the brain's embeddings, Claude for reasoning and a lighter model for the background workers."
+        },
+        "outcome": {
+          "label": "Outcome",
+          "body": "In daily personal use as my own second brain. Every capture — a voice memo, a clipped article, a half-formed idea — becomes a note; every night the Dream cycle finds what connects them. The chat surface, the connection graph, and the accept/dismiss review queue are all live and in active iteration."
+        }
+      },
+      "decisions": {
+        "label": "Key decisions",
+        "items": [
+          {
+            "title": "Discipline over a bigger tool catalog",
+            "body": "The system prompt carries the intelligence, not the tool count — roughly 80% prompt, 20% tools. One tool finds, one reads, one proposes an edit; nothing does everything. The prompt decides when to retrieve before answering and when to refuse rather than speculate, the same shape as Claude Code's own toolset."
+          },
+          {
+            "title": "Suggestions, never silent edits",
+            "body": "Matteo's autonomous output — a surfaced connection, a Dream-written memory, an inline edit — always lands as a proposal the user accepts or dismisses. Only genuinely low-stakes, reversible output, like an inline autocomplete, skips the review gate. The user leads; Matteo proposes."
+          },
+          {
+            "title": "Bounded graph walk over global search",
+            "body": "Connection-finding walks two hops out from the entry node, with a minimum edge strength, instead of scanning the whole graph. Local neighborhoods surface the non-obvious pairs that don't embed alike; the global graph mostly returns noise."
+          }
+        ]
+      }
+    },
     "noah": {
       "name": "Noah",
       "meta": "Alcancía LLC · 2024–2025",
@@ -76,8 +114,8 @@
       "name": "Vera",
       "meta": "Personal project · 2026",
       "description": "A 24/7 AI nutritionist for iOS. Multi-agent LangGraph system that rebalances macros around real life — pizza nights, skipped meals, all of it.",
-      "status": "App Store Review",
-      "lede": "A 24/7 AI nutritionist that behaves like a human coach with perfect macro memory. Multi-agent LangGraph system, native SwiftUI iOS app — currently in App Store review.",
+      "status": "Live",
+      "lede": "A 24/7 AI nutritionist that behaves like a human coach with perfect macro memory. Multi-agent LangGraph system, native SwiftUI iOS app — live on the App Store.",
       "sections": {
         "problem": {
           "label": "The problem",
@@ -89,7 +127,7 @@
         },
         "outcome": {
           "label": "Outcome",
-          "body": "In App Store review for the iOS launch. Web surface is stable; the agent pipeline runs against real macro data in production. Built iOS-first because the chat surface is the product, and full control over keyboard, voice input, and the recording bar matters where users feel the product most."
+          "body": "Live on the App Store. The agent pipeline runs against real macro data in production, and a ring-based reinforcement layer — the ring is the reward — now closes the loop on top of the original meal-fitting agent: USDA-enriched micros, a daily focus-ring card, and grounded coaching projections."
         }
       },
       "decisions": {
@@ -106,6 +144,44 @@
           {
             "title": "Native iOS over cross-platform",
             "body": "The chat surface is the product. Full control over keyboard behavior, voice input, and the WhatsApp-style recording bar with live waveform mattered. Cross-platform tradeoffs would have shown up exactly where users feel the product most."
+          }
+        ]
+      }
+    },
+    "ledger": {
+      "name": "Ledger",
+      "meta": "Personal project · 2026",
+      "description": "A USD-first personal finance system for a BNC-card economy. Auto-captures from bank email and Plaid, tracks the float in USD, and talks back through an MCP server instead of a form.",
+      "status": "Live",
+      "lede": "Personal finance tracker built around one currency reality: spend happens in bolívares, savings target USD. Auto-capture kills the data-entry friction that killed every spreadsheet before it; a chat-first MCP interface makes \"log this\" as fast as typing a message.",
+      "sections": {
+        "problem": {
+          "label": "The problem",
+          "body": "A prior finance system — a shared spreadsheet — died the way every manual-entry system dies: friction plus neglect. No aggregator covers Venezuelan bank accounts, so BNC card spend either gets typed in by hand or goes untracked. The two real jobs were narrower than \"track every dollar\": don't blow through the BNC card limit, and route income toward USD savings, watched monthly rather than by lifetime total."
+        },
+        "build": {
+          "label": "What I built",
+          "body": "Auto-capture from two directions: a Gmail cron parses BNC transaction emails, Plaid syncs the USD-side bank account. Everything lands as signed, multi-currency movements — double-entry for transfers, single-entry for spend — booked at the FX rate for that day, with idempotency keyed to each source's own reference so a re-run never double-counts. A Hono API is the one write path; a Next.js cockpit and an MCP server are two front doors onto the same engine, so logging a transaction works identically whether it's a tap in the UI or a sentence typed to Claude."
+        },
+        "outcome": {
+          "label": "Outcome",
+          "body": "Live and in daily use. The MCP server connects directly to Claude.ai over OAuth — no headers, no manual tokens — so transactions get logged and queried by chat. A daily digest emails anything left unreconciled; the cockpit shows the USD-if-paid-today float, the monthly spend, and the savings rate at a glance."
+        }
+      },
+      "decisions": {
+        "label": "Key decisions",
+        "items": [
+          {
+            "title": "One engine, two front doors",
+            "body": "The web cockpit and the MCP server both call the same API — nothing writes to the database except the shared core package. Bringing a new interface online, chat, cron, or UI, never means re-implementing the money math."
+          },
+          {
+            "title": "Idempotency over manual reconciliation",
+            "body": "Every captured transaction is keyed to a stable external reference — the source email's message-id, the bank feed's transaction id. A cron re-run or a webhook retry skips the conflict instead of double-booking. The system trusts automation because double-counting is structurally impossible, not just unlikely."
+          },
+          {
+            "title": "Managed monthly, not by lifetime total",
+            "body": "The cockpit's central number is the USD-if-paid-today float against the card limit, recomputed at the latest FX rate. A lifetime running balance invites neglect; a monthly number against a hard limit is the one that actually gets checked."
           }
         ]
       }
