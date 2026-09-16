@@ -153,11 +153,11 @@
       "meta": "Proyecto personal · 2026",
       "description": "Un sistema de finanzas personales USD-first para una economía de tarjeta BNC. Auto-captura desde el correo del banco y Plaid, sigue el flotante en USD, y responde a través de un servidor MCP en vez de un formulario.",
       "status": "En vivo",
-      "lede": "Tracker de finanzas personales construido alrededor de una realidad de moneda: el gasto ocurre en bolívares, la meta de ahorro es en USD. La auto-captura mata la friction de entrada manual que mató cada hoja de cálculo anterior; una interfaz MCP chat-first hace que \"registra esto\" sea tan rápido como escribir un mensaje.",
+      "lede": "Tracker de finanzas personales construido alrededor de una realidad de moneda: el gasto ocurre en bolívares, la meta de ahorro es en USD. La auto-captura mata la fricción de entrada manual que mató cada hoja de cálculo anterior; una interfaz MCP chat-first hace que \"registra esto\" sea tan rápido como escribir un mensaje.",
       "sections": {
         "problem": {
           "label": "El problema",
-          "body": "Un sistema de finanzas previo — una hoja de cálculo compartida — murió como muere todo sistema de entrada manual: friction más abandono. Ningún agregador cubre cuentas bancarias venezolanas, así que el gasto con tarjeta BNC se tipea a mano o no se registra. Los dos trabajos reales eran más acotados que \"registrar cada dólar\": no exceder el límite de la tarjeta BNC, y enrutar el ingreso hacia ahorro en USD, vigilado mensualmente en vez de por total acumulado."
+          "body": "Un sistema de finanzas previo — una hoja de cálculo compartida — murió como muere todo sistema de entrada manual: fricción más abandono. Ningún agregador cubre cuentas bancarias venezolanas, así que el gasto con tarjeta BNC se tipea a mano o no se registra. Los dos trabajos reales eran más acotados que \"registrar cada dólar\": no exceder el límite de la tarjeta BNC, y enrutar el ingreso hacia ahorro en USD, vigilado mensualmente en vez de por total acumulado."
         },
         "build": {
           "label": "Lo que construí",
