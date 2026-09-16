@@ -1,7 +1,7 @@
 import { tool } from "@langchain/core/tools"
 import { z } from "zod"
 
-// These tools are "shape-only" — they don't run server-side logic.
+// These tools are "shape-only" - they don't run server-side logic.
 // The agent emits a tool_call describing an action; the API route returns
 // it to the client; the client renders an inline action button.
 // This pattern matches the "tool-as-UI-affordance" model used in
@@ -14,9 +14,11 @@ export const showProjectTool = tool(
   {
     name: "show_project",
     description:
-      'Surface a button that opens one of Rodrigo\'s project case studies. Use when the visitor asks about Noah, Vera, or Redii or wants to see the work. Pass slug as "noah", "vera", or "redii".',
+      'Surface a button that opens one of Rodrigo\'s project case studies. Use when the visitor asks about Matteo, Noah, Vera, Ledger, or Redii or wants to see the work. Pass slug as "matteo", "noah", "vera", "ledger", or "redii".',
     schema: z.object({
-      slug: z.enum(["noah", "vera", "redii"]).describe("The project slug"),
+      slug: z
+        .enum(["matteo", "noah", "vera", "ledger", "redii"])
+        .describe("The project slug"),
     }),
   }
 )
@@ -49,7 +51,7 @@ export const composeEmailTool = tool(
         .string()
         .max(2000)
         .describe(
-          "Email body — should give Rodrigo context on why this visitor is reaching out"
+          "Email body - should give Rodrigo context on why this visitor is reaching out"
         ),
     }),
   }

@@ -22,7 +22,7 @@ function LinkedinIcon({ size = 14 }: { size?: number }) {
   )
 }
 
-// lucide-react dropped brand glyphs, so we hand-roll the GitHub mark — same
+// lucide-react dropped brand glyphs, so we hand-roll the GitHub mark - same
 // approach as LinkedinIcon above.
 function GithubIcon({ size = 14 }: { size?: number }) {
   return (

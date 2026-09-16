@@ -17,16 +17,16 @@
     "descriptor": "Sistemas multi-agente,",
     "descriptorSub": "de extremo a extremo.",
     "currentlyLabel": "Actualmente",
-    "currently": "AI Engineer construyendo sistemas agentic en producción para clientes en EE.UU. — bajo NDA hasta el lanzamiento.",
+    "currently": "AI Engineer construyendo sistemas agentic en producción para clientes en EE.UU. - bajo NDA hasta el lanzamiento.",
     "ctaWork": "Ver mi trabajo",
     "ctaCv": "Descargar CV",
     "askAgent": "O pregúntale a mi agente"
   },
   "projects": {
     "sectionLabel": "Trabajo",
-    "sectionEyebrow": "§ 01 — Proyectos seleccionados",
+    "sectionEyebrow": "§ 01 - Proyectos seleccionados",
     "sectionTitle": "Trabajo",
-    "sectionAside": "Algunos productos enviados entre 2024 y 2026 — agentes de IA, voz y UI sin ruido.",
+    "sectionAside": "Algunos productos enviados entre 2024 y 2026 - agentes de IA, voz y UI sin ruido.",
     "askAgentAboutWork": "¿Curiosidad? Pregúntale a mi agente sobre cualquiera",
     "askAgent": "Pregúntame sobre esto",
     "askAgentPrefill": "Cuéntame sobre {project}.",
@@ -35,19 +35,19 @@
       "meta": "Proyecto personal · 2026",
       "description": "Un segundo cerebro que piensa mientras duermes. Captura notas de voz y referencias, encuentra conexiones que no pediste y hace una pregunta a la vez para afilar tu pensamiento.",
       "status": "En vivo",
-      "lede": "No es una app de notas — es un compañero. Matteo captura lo que recojo, lo relee cada noche y encuentra conexiones entre ideas escritas semanas aparte. En uso personal diario.",
+      "lede": "No es una app de notas - es un compañero. Matteo captura lo que recojo, lo relee cada noche y encuentra conexiones entre ideas escritas semanas aparte. En uso personal diario.",
       "sections": {
         "problem": {
           "label": "El problema",
-          "body": "Toda herramienta de \"segundo cerebro\" promete IA que conoce tu espacio de trabajo, y luego entrega algo que en realidad no puede leerlo. La IA de Reflect, consciente del grafo de notas, tiene ~70% de precisión en citas. Notion AI no puede consultar sus propias bases de datos de forma confiable. Mem.ai quemó $40M en procesamiento silencioso en el que nadie confiaba. La promesa rota de la categoría es \"la IA conoce tus notas\" — y casi nunca es cierto."
+          "body": "Toda herramienta de \"segundo cerebro\" promete IA que realmente conoce tus notas, y luego entrega algo en lo que no se puede confiar para leerlas. Sugerencias vagas de \"relacionado con tus otras notas\" y procesamiento silencioso en el que nadie confía son la norma. La necesidad real: un compañero que solo habla cuando tiene algo fundamentado que decir, y que nunca toca lo que escribiste sin preguntar antes."
         },
         "build": {
           "label": "Lo que construí",
-          "body": "Un sistema multi-agente LangGraph construido sobre una regla tomada directamente de cómo Claude Code lee un repositorio: leer el documento real antes de citarlo, seguir enlaces como imports, citar el pasaje específico, no devolver nada en vez de adivinar. Un ciclo nocturno de Dream relee las notas de la semana, recorre el grafo de conexiones dos saltos de profundidad y propone enlaces que el usuario acepta o descarta — nunca reescribe en silencio lo que escribió. Next.js 15 y LangGraph JS en Vercel, Supabase Postgres con pgvector para los embeddings del cerebro, Claude para el razonamiento y un modelo más liviano para los workers de fondo."
+          "body": "Cada captura se vuelve una nota viva que sigue funcionando mucho después de guardada. Cada noche, mientras duermo, Matteo relee en silencio lo que guardé, sigue las conexiones entre ideas y encuentra las que yo nunca pensaría en buscar, siempre como una sugerencia que apruebo, nunca una edición silenciosa. Un sistema de IA multi-agente con su propio grafo de conocimiento privado y buscable por debajo."
         },
         "outcome": {
           "label": "Resultado",
-          "body": "En uso personal diario como mi propio segundo cerebro. Cada captura — una nota de voz, un artículo recortado, una idea a medio formar — se vuelve una nota; cada noche el ciclo Dream encuentra qué las conecta. La superficie de chat, el grafo de conexiones y la cola de revisión aceptar/descartar están en vivo y en iteración activa."
+          "body": "En uso personal diario como mi propio segundo cerebro. Cada captura - una nota de voz, un artículo recortado, una idea a medio formar - se vuelve una nota; cada noche el ciclo Dream encuentra qué las conecta. La superficie de chat, el grafo de conexiones y la cola de revisión aceptar/descartar están en vivo y en iteración activa."
         }
       },
       "decisions": {
@@ -55,11 +55,11 @@
         "items": [
           {
             "title": "Disciplina sobre un catálogo de herramientas más grande",
-            "body": "El system prompt lleva la inteligencia, no la cantidad de herramientas — aproximadamente 80% prompt, 20% herramientas. Una herramienta encuentra, otra lee, otra propone una edición; ninguna hace todo. El prompt decide cuándo recuperar contexto antes de responder y cuándo rechazar en vez de especular, la misma forma que el propio set de herramientas de Claude Code."
+            "body": "El system prompt lleva la inteligencia, no la cantidad de herramientas - aproximadamente 80% prompt, 20% herramientas. Una herramienta encuentra, otra lee, otra propone una edición; ninguna hace todo. El prompt decide cuándo recuperar contexto antes de responder y cuándo rechazar en vez de especular."
           },
           {
             "title": "Sugerencias, nunca ediciones silenciosas",
-            "body": "La salida autónoma de Matteo — una conexión encontrada, una memoria escrita por Dream, una edición en línea — siempre llega como una propuesta que el usuario acepta o descarta. Solo la salida genuinamente de bajo riesgo y reversible, como un autocompletado en línea, se salta ese filtro. El usuario lidera; Matteo propone."
+            "body": "La salida autónoma de Matteo - una conexión encontrada, una memoria escrita por Dream, una edición en línea - siempre llega como una propuesta que el usuario acepta o descarta. Solo la salida genuinamente de bajo riesgo y reversible, como un autocompletado en línea, se salta ese filtro. El usuario lidera; Matteo propone."
           },
           {
             "title": "Recorrido de grafo acotado sobre búsqueda global",
@@ -71,21 +71,21 @@
     "noah": {
       "name": "Noah",
       "meta": "Alcancía LLC · 2024–2025",
-      "description": "Agente de soporte al cliente con IA construido para MVNOs telecom. Primer despliegue con un MVNO pequeño en México — de cero a producción en ~4 meses sin manual previo.",
+      "description": "Agente de soporte al cliente con IA construido para MVNOs telecom. Primer despliegue con un MVNO pequeño en México - de cero a producción en ~4 meses sin manual previo.",
       "status": "En vivo",
-      "lede": "Agente de soporte al cliente con IA construido para MVNOs telecom. Primer despliegue con un MVNO pequeño en México — de cero a producción en ~4 meses sin manual previo. Gestioné el ciclo de construcción completo.",
+      "lede": "Agente de soporte al cliente con IA construido para MVNOs telecom. Primer despliegue con un MVNO pequeño en México - de cero a producción en ~4 meses sin manual previo. Gestioné el ciclo de construcción completo.",
       "sections": {
         "problem": {
           "label": "El problema",
-          "body": "El soporte al cliente en MVNOs telecom pequeños funcionaba completamente con agentes humanos — consultas de facturación, solicitudes de servicio, quejas de red, todo manejado manualmente sin capa de IA. No existía manual sobre cómo debería verse esto. El encargo era abierto: construir algo que funcione en producción, no un piloto."
+          "body": "El soporte al cliente en MVNOs telecom pequeños funcionaba completamente con agentes humanos - consultas de facturación, solicitudes de servicio, quejas de red, todo manejado manualmente sin capa de IA. No existía manual sobre cómo debería verse esto. El encargo era abierto: construir algo que funcione en producción, no un piloto."
         },
         "build": {
           "label": "Lo que construí",
-          "body": "Un sistema conversacional de IA multi-agente desplegado en mensajería. Un agente supervisor clasifica cada mensaje entrante y lo enruta a un sub-agente especializado — facturación, solicitudes de servicio, problemas técnicos o escalación. Cada sub-agente tiene su propia ventana de contexto y conjunto de herramientas. Para problemas técnicos, el agente se comunica directamente con el teléfono del cliente para extraer diagnósticos en vivo — estado de línea, salud de conexión, identificadores de hardware — en vez de pedirle al cliente que los lea."
+          "body": "Un sistema conversacional de IA multi-agente desplegado en mensajería. Un agente supervisor clasifica cada mensaje entrante y lo enruta a un sub-agente especializado - facturación, solicitudes de servicio, problemas técnicos o escalación. Cada sub-agente tiene su propia ventana de contexto y conjunto de herramientas. Para problemas técnicos, el agente se comunica directamente con el teléfono del cliente para extraer diagnósticos en vivo - estado de línea, salud de conexión, identificadores de hardware - en vez de pedirle al cliente que los lea."
         },
         "outcome": {
           "label": "Resultado",
-          "body": "Agente de soporte al cliente con IA desplegado en producción con un MVNO mexicano. De cero a producción en ~4 meses — sin manual previo, sin consultores externos, sin solución de vendor prearmada. El agente maneja interacciones reales de clientes hoy."
+          "body": "Agente de soporte al cliente con IA desplegado en producción con un MVNO mexicano. De cero a producción en ~4 meses - sin manual previo, sin consultores externos, sin solución de vendor prearmada. El agente maneja interacciones reales de clientes hoy."
         }
       },
       "decisions": {
@@ -97,15 +97,15 @@
           },
           {
             "title": "Definir qué no debe manejar el agente",
-            "body": "La decisión de producto más importante fue el límite de rechazo. Saqué del alcance los casos extremos que generan responsabilidad — disputas legales, terminaciones de cuenta, disputas de pago — y los enruté directamente a agentes humanos. Esto generó una reducción significativa en la tasa de escalación."
+            "body": "La decisión de producto más importante fue el límite de rechazo. Saqué del alcance los casos extremos que generan responsabilidad - disputas legales, terminaciones de cuenta, disputas de pago - y los enruté directamente a agentes humanos. Esto generó una reducción significativa en la tasa de escalación."
           },
           {
             "title": "Estado persistente entre sesiones",
-            "body": "Usando la gestión nativa de estado de LangGraph, cada conversación mantiene contexto entre mensajes. El agente recuerda interacciones previas dentro de una ventana de sesión — los usuarios recurrentes no tienen que volver a explicar su problema."
+            "body": "Usando la gestión nativa de estado de LangGraph, cada conversación mantiene contexto entre mensajes. El agente recuerda interacciones previas dentro de una ventana de sesión - los usuarios recurrentes no tienen que volver a explicar su problema."
           },
           {
             "title": "Interrogación directa del dispositivo para problemas técnicos",
-            "body": "En vez de pedirle al cliente que describa el estado de su red, el agente extrae diagnósticos del dispositivo mismo — fuerza de señal, estado de conexión, identificadores de hardware. El cliente habla con el agente en lenguaje natural; el agente habla con el teléfono en protocolo. El paso de triage desaparece."
+            "body": "En vez de pedirle al cliente que describa el estado de su red, el agente extrae diagnósticos del dispositivo mismo - fuerza de señal, estado de conexión, identificadores de hardware. El cliente habla con el agente en lenguaje natural; el agente habla con el teléfono en protocolo. El paso de triage desaparece."
           }
         ]
       }
@@ -113,13 +113,13 @@
     "vera": {
       "name": "Vera",
       "meta": "Proyecto personal · 2026",
-      "description": "Un nutricionista IA 24/7 para iOS. Sistema multi-agente LangGraph que reequilibra macros alrededor de la vida real — noches de pizza, comidas saltadas, todo eso.",
+      "description": "Un nutricionista IA 24/7 para iOS. Sistema multi-agente LangGraph que reequilibra macros alrededor de la vida real - noches de pizza, comidas saltadas, todo eso.",
       "status": "En vivo",
-      "lede": "Un nutricionista IA 24/7 que se comporta como un coach humano con memoria perfecta de macros. Sistema multi-agente LangGraph, app iOS nativa en SwiftUI — en vivo en el App Store.",
+      "lede": "Un nutricionista IA 24/7 que se comporta como un coach humano con memoria perfecta de macros. Sistema multi-agente LangGraph, app iOS nativa en SwiftUI - en vivo en el App Store.",
       "sections": {
         "problem": {
           "label": "El problema",
-          "body": "Las apps de nutrición tradicionales fracasan porque son rígidas. Le dan al usuario un plan de comidas, el usuario lo rompe al tercer día (\"Salí a comer pizza\") y toda la estructura colapsa en culpa y abandono. El mercado está lleno de contadores de calorías que castigan la desviación y apps de plan de comidas que asumen cumplimiento robótico. La necesidad real: software que absorba el caos de la vida real — un almuerzo tardío, un pastel de cumpleaños, un desayuno saltado — y recalibre el resto del día alrededor."
+          "body": "Las apps de nutrición tradicionales fracasan porque son rígidas. Le dan al usuario un plan de comidas, el usuario lo rompe al tercer día (\"Salí a comer pizza\") y toda la estructura colapsa en culpa y abandono. El mercado está lleno de contadores de calorías que castigan la desviación y apps de plan de comidas que asumen cumplimiento robótico. La necesidad real: software que absorba el caos de la vida real - un almuerzo tardío, un pastel de cumpleaños, un desayuno saltado - y recalibre el resto del día alrededor."
         },
         "build": {
           "label": "Lo que construí",
@@ -127,7 +127,7 @@
         },
         "outcome": {
           "label": "Resultado",
-          "body": "En vivo en el App Store. El pipeline del agente corre contra datos reales de macros en producción, y una capa de refuerzo basada en anillos — el anillo es el premio — ahora cierra el loop sobre el agente original de ajuste de comidas: micros enriquecidos con USDA, una tarjeta diaria de anillo foco y proyecciones de coaching fundamentadas."
+          "body": "En vivo en el App Store. El pipeline del agente corre contra datos reales de macros en producción, y una capa de refuerzo basada en anillos - el anillo es el premio - ahora cierra el loop sobre el agente original de ajuste de comidas: micros enriquecidos con USDA, una tarjeta diaria de anillo foco y proyecciones de coaching fundamentadas."
         }
       },
       "decisions": {
@@ -135,11 +135,11 @@
         "items": [
           {
             "title": "LangGraph sobre cadena de prompts",
-            "body": "El loop de ajuste de comidas genuinamente necesita estado y branching condicional — un solo mega-prompt no podía alcanzar objetivos de macros dentro de tolerancia de forma confiable. El agente funciona porque puede iterar de forma determinista, no porque acierte la primera."
+            "body": "El loop de ajuste de comidas genuinamente necesita estado y branching condicional - un solo mega-prompt no podía alcanzar objetivos de macros dentro de tolerancia de forma confiable. El agente funciona porque puede iterar de forma determinista, no porque acierte la primera."
           },
           {
             "title": "Agentes basados en herramientas, no freeform",
-            "body": "Herramientas hechas a medida restringen el modelo a operaciones legibles — buscar comida, registrar consumo, ajustar receta. El agente no puede alucinar una escritura a base de datos. Las herramientas son la diferencia entre un chatbot y un sistema en el que puedes confiar la nutrición de alguien."
+            "body": "Herramientas hechas a medida restringen el modelo a operaciones legibles - buscar comida, registrar consumo, ajustar receta. El agente no puede alucinar una escritura a base de datos. Las herramientas son la diferencia entre un chatbot y un sistema en el que puedes confiar la nutrición de alguien."
           },
           {
             "title": "iOS nativo sobre cross-platform",
@@ -151,21 +151,21 @@
     "ledger": {
       "name": "Ledger",
       "meta": "Proyecto personal · 2026",
-      "description": "Un sistema de finanzas personales USD-first para una economía de tarjeta BNC. Auto-captura desde el correo del banco y Plaid, sigue el flotante en USD, y responde a través de un servidor MCP en vez de un formulario.",
+      "description": "Un sistema de finanzas personales USD-first para una economía de tarjeta BNC. Captura cada transacción automáticamente, sigue el flotante en USD, y responde a través de un servidor MCP en vez de un formulario.",
       "status": "En vivo",
       "lede": "Tracker de finanzas personales construido alrededor de una realidad de moneda: el gasto ocurre en bolívares, la meta de ahorro es en USD. La auto-captura mata la fricción de entrada manual que mató cada hoja de cálculo anterior; una interfaz MCP chat-first hace que \"registra esto\" sea tan rápido como escribir un mensaje.",
       "sections": {
         "problem": {
           "label": "El problema",
-          "body": "Un sistema de finanzas previo — una hoja de cálculo compartida — murió como muere todo sistema de entrada manual: fricción más abandono. Ningún agregador cubre cuentas bancarias venezolanas, así que el gasto con tarjeta BNC se tipea a mano o no se registra. Los dos trabajos reales eran más acotados que \"registrar cada dólar\": no exceder el límite de la tarjeta BNC, y enrutar el ingreso hacia ahorro en USD, vigilado mensualmente en vez de por total acumulado."
+          "body": "Un sistema de finanzas previo - una hoja de cálculo compartida - murió como muere todo sistema de entrada manual: fricción más abandono. Ningún agregador cubre cuentas bancarias venezolanas, así que el gasto con tarjeta BNC se tipea a mano o no se registra. Los dos trabajos reales eran más acotados que \"registrar cada dólar\": no exceder el límite de la tarjeta BNC, y enrutar el ingreso hacia ahorro en USD, vigilado mensualmente en vez de por total acumulado."
         },
         "build": {
           "label": "Lo que construí",
-          "body": "Auto-captura desde dos direcciones: un cron de Gmail parsea los correos de transacciones BNC, Plaid sincroniza la cuenta bancaria del lado USD. Todo llega como movimientos multi-moneda con signo — doble entrada para transferencias, entrada simple para gasto — registrado al tipo de cambio de ese día, con idempotencia anclada a la referencia propia de cada fuente para que una re-ejecución nunca cuente dos veces. Una API en Hono es el único camino de escritura; un cockpit en Next.js y un servidor MCP son dos puertas de entrada al mismo motor, así que registrar una transacción funciona igual sea un tap en la UI o una frase escrita a Claude."
+          "body": "Cada transacción, gasto con tarjeta, transferencia bancaria o ingreso, se captura automáticamente en el momento en que ocurre, en la moneda que sea - nada que tipear, nada que recordar registrar. El mismo sistema responde por chat, así que consultar un número o registrar un gasto puntual es tan rápido como enviar un mensaje. Un cockpit en vivo muestra todo el panorama de un vistazo: el flotante, el gasto mensual, la tasa de ahorro."
         },
         "outcome": {
           "label": "Resultado",
-          "body": "En vivo y en uso diario. El servidor MCP se conecta directamente a Claude.ai por OAuth — sin headers, sin tokens manuales — así que las transacciones se registran y consultan por chat. Un digest diario envía por correo lo que quedó sin reconciliar; el cockpit muestra de un vistazo el flotante USD-si-se-paga-hoy, el gasto mensual y la tasa de ahorro."
+          "body": "En vivo y en uso diario. El servidor MCP se conecta directamente a Claude.ai por OAuth - sin headers, sin tokens manuales - así que las transacciones se registran y consultan por chat. Un digest diario envía por correo lo que quedó sin reconciliar; el cockpit muestra de un vistazo el flotante USD-si-se-paga-hoy, el gasto mensual y la tasa de ahorro."
         }
       },
       "decisions": {
@@ -173,11 +173,11 @@
         "items": [
           {
             "title": "Un motor, dos puertas de entrada",
-            "body": "El cockpit web y el servidor MCP llaman a la misma API — nada escribe a la base de datos excepto el paquete core compartido. Traer una interfaz nueva, chat, cron o UI, nunca significa reimplementar la matemática del dinero."
+            "body": "El cockpit web y el servidor MCP llaman a la misma API - nada escribe a la base de datos excepto el paquete core compartido. Traer una interfaz nueva, chat, cron o UI, nunca significa reimplementar la matemática del dinero."
           },
           {
             "title": "Idempotencia sobre reconciliación manual",
-            "body": "Cada transacción capturada se ancla a una referencia externa estable — el message-id del correo fuente, el id de transacción del feed bancario. Una re-ejecución de cron o un retry de webhook salta el conflicto en vez de duplicar el registro. El sistema confía en la automatización porque el doble conteo es estructuralmente imposible, no solo improbable."
+            "body": "Cada transacción capturada se ancla a un ID estable, sin importar de dónde venga. Un reintento o una re-ejecución salta el conflicto en vez de duplicar el registro. El sistema confía en la automatización porque el doble conteo es estructuralmente imposible, no solo improbable."
           },
           {
             "title": "Gestionado mensualmente, no por total acumulado",
@@ -195,7 +195,7 @@
       "sections": {
         "problem": {
           "label": "El problema",
-          "body": "Los propietarios de vehículos en Venezuela no tienen una forma confiable de encontrar un mecánico de confianza. El mercado es fragmentado, informal y opaco — sin credenciales verificadas, sin transparencia de precios, sin historial de servicio, sin garantías, sin rendición de cuentas después del trabajo. Los mecánicos con habilidad real no tienen huella digital y dependen del boca a boca."
+          "body": "Los propietarios de vehículos en Venezuela no tienen una forma confiable de encontrar un mecánico de confianza. El mercado es fragmentado, informal y opaco - sin credenciales verificadas, sin transparencia de precios, sin historial de servicio, sin garantías, sin rendición de cuentas después del trabajo. Los mecánicos con habilidad real no tienen huella digital y dependen del boca a boca."
         },
         "build": {
           "label": "Lo que estoy construyendo",
@@ -203,7 +203,7 @@
         },
         "outcome": {
           "label": "Estado actual",
-          "body": "En desarrollo activo. Auth core, marketplace y flujos de booking están implementados; el rol de coordinador y el tier de suscripción PRO son lo siguiente. Construido deliberadamente para el contexto venezolano/LATAM — moneda, ponderación de marcas de vehículos, UX en español primero."
+          "body": "En desarrollo activo. Auth core, marketplace y flujos de booking están implementados; el rol de coordinador y el tier de suscripción PRO son lo siguiente. Construido deliberadamente para el contexto venezolano/LATAM - moneda, ponderación de marcas de vehículos, UX en español primero."
         }
       },
       "decisions": {
@@ -211,7 +211,7 @@
         "items": [
           {
             "title": "Un solo backend para web y móvil",
-            "body": "La app Next.js es tanto el frontend como la API. El móvil nunca toca Supabase directamente — pasa por las mismas rutas que usa el web. Una fuente de verdad para cada endpoint, sin lógica paralela que mantener."
+            "body": "La app Next.js es tanto el frontend como la API. El móvil nunca toca Supabase directamente - pasa por las mismas rutas que usa el web. Una fuente de verdad para cada endpoint, sin lógica paralela que mantener."
           },
           {
             "title": "Dual auth sin dos codepaths",
@@ -219,7 +219,7 @@
           },
           {
             "title": "RLS-first en acceso a datos",
-            "body": "Supabase Row-Level Security es el límite primario de autorización. El JWT identifica al usuario de la misma forma haya venido de una cookie o un header — las policies simplemente funcionan entre superficies. El código de aplicación no puede accidentalmente filtrar datos que la policy dice prohibidos."
+            "body": "Supabase Row-Level Security es el límite primario de autorización. El JWT identifica al usuario de la misma forma haya venido de una cookie o un header - las policies simplemente funcionan entre superficies. El código de aplicación no puede accidentalmente filtrar datos que la policy dice prohibidos."
           }
         ]
       }
@@ -235,10 +235,10 @@
   },
   "about": {
     "sectionLabel": "Sobre mí",
-    "sectionEyebrow": "§ 02 — Trayectoria",
+    "sectionEyebrow": "§ 02 - Trayectoria",
     "sectionTitle": "Sobre mí",
-    "sectionAside": "Tres años construyendo entre producto, ingeniería e IA — hoy más interesado en cerrar la brecha entre IA y oficio.",
-    "bio1": "Soy AI Product Engineer — defino qué construir, diseño cómo funciona y lo llevo a producción. Mi dominio son los sistemas multi-agente de IA, y mi ventaja es manejar el ciclo completo desde el alcance hasta el despliegue sin pases de testigo.",
+    "sectionAside": "Tres años construyendo entre producto, ingeniería e IA - hoy más interesado en cerrar la brecha entre IA y oficio.",
+    "bio1": "Soy AI Product Engineer - defino qué construir, diseño cómo funciona y lo llevo a producción. Mi dominio son los sistemas multi-agente de IA, y mi ventaja es manejar el ciclo completo desde el alcance hasta el despliegue sin pases de testigo.",
     "bio2": "He llevado IA conversacional para telecom, apps full-stack de nutrición, herramientas de análisis comercial y demos prototipo. Escribo los prompts, diseño los flujos de agentes, manejo los despliegues en Vercel y me mantengo cerca de la métrica que importa.",
     "bio3": "Ingeniería Industrial de base por la UCAB. AI builder autodidacta formado en Maven, Coursera y los certificados profesionales de Google. Trabajo sin depender de supervisión constante y me adapto rápido a nuevos contextos.",
     "stackLabels": {
@@ -251,18 +251,18 @@
     "pageTitle": "Sobre mí",
     "back": "Inicio",
     "chapters": {
-      "backgroundEyebrow": "§ 02 — Trayectoria",
+      "backgroundEyebrow": "§ 02 - Trayectoria",
       "backgroundTitle": "Trayectoria",
-      "experimentsEyebrow": "§ 03 — Experimentos",
+      "experimentsEyebrow": "§ 03 - Experimentos",
       "experimentsTitle": "Experimentos",
-      "recommendationsEyebrow": "§ 04 — Recomendaciones",
+      "recommendationsEyebrow": "§ 04 - Recomendaciones",
       "recommendationsTitle": "Lo que dicen"
     },
     "currentlyLabel": "Actualmente",
     "openToLabel": "Abierto a",
     "openTo": "Startups AI-native y equipos fundadores. Roles donde la IA es el producto.",
     "buildingTowardLabel": "Construyendo hacia",
-    "buildingToward": "Usar IA para mejorar silenciosamente la vida de las personas — productos que defino, construyo y lanzo por mi cuenta.",
+    "buildingToward": "Usar IA para mejorar silenciosamente la vida de las personas - productos que defino, construyo y lanzo por mi cuenta.",
     "languagesLabel": "Idiomas",
     "languages": {
       "english": "Inglés · C2 (Certificado EF)",
@@ -306,13 +306,13 @@
       "uxui": {
         "name": "UX / UI",
         "level": 4,
-        "detail": "Figma — de wireframes a flujos refinados. Vibecoding para validación rápida de prototipos."
+        "detail": "Figma - de wireframes a flujos refinados. Vibecoding para validación rápida de prototipos."
       }
     },
     "certsLabel": "Certificaciones",
     "certs": {
       "maven1": "Master Market-Ready Agentic AI Workflows · Maven",
-      "maven2": "How to Scale a Business with AI & Agentic Workflows — Foundations · Maven",
+      "maven2": "How to Scale a Business with AI & Agentic Workflows - Foundations · Maven",
       "coursera": "Data Analysis Professional Certificate · Coursera",
       "googleUx": "Professional UX Certificate · Google"
     },
@@ -325,7 +325,7 @@
         "letter": "/letters/jcp.pdf"
       },
       "luis": {
-        "quote": "La habilidad de Rodrigo para mantener una actitud positiva y mantener la moral del equipo en alto bajo presión fue clave — incluso en los momentos más desafiantes.",
+        "quote": "La habilidad de Rodrigo para mantener una actitud positiva y mantener la moral del equipo en alto bajo presión fue clave - incluso en los momentos más desafiantes.",
         "name": "Luis Fermin",
         "role": "Head of Banking Ops, Seis",
         "letter": "/letters/luis.pdf"
@@ -333,15 +333,15 @@
     },
     "readLetter": "Leer carta completa",
     "experimentsLabel": "Experimentos",
-    "experimentsIntro": "Cosas más pequeñas que he construido — para aprender, ganar contratos, probar ideas.",
+    "experimentsIntro": "Cosas más pequeñas que he construido - para aprender, ganar contratos, probar ideas.",
     "experiments": {
       "farmatodo": {
-        "name": "Farmatodo — Demo Comercial",
+        "name": "Farmatodo - Demo Comercial",
         "description": "Demo construido aplicando principios de ingeniería agentic como parte de un proceso de selección para Farmatodo, una de las cadenas farmacéuticas más grandes de Venezuela.",
         "linkLabel": "Abrir demo"
       },
       "veraSite": {
-        "name": "Vera — Sitio Promocional",
+        "name": "Vera - Sitio Promocional",
         "description": "Landing page de marketing para la app de coaching nutricional Vera, construida y desplegada junto al producto principal.",
         "linkLabel": "Visitar sitio"
       }
@@ -351,8 +351,8 @@
     "fabLabel": "Pregúntale a mi agente",
     "panelTitle": "Agente IA de Rodrigo",
     "placeholder": "¿Qué te trae por aquí?",
-    "greeting": "Hola — soy Rodrigo hablando a través de un agente de IA. ¿Qué te trae por aquí?",
-    "intro": "Puedo responder preguntas sobre mi trabajo y trayectoria, abrir proyectos específicos, compartir mi CV o ayudarte a escribirme — solo pregunta con naturalidad.",
+    "greeting": "Hola - soy Rodrigo hablando a través de un agente de IA. ¿Qué te trae por aquí?",
+    "intro": "Puedo responder preguntas sobre mi trabajo y trayectoria, abrir proyectos específicos, compartir mi CV o ayudarte a escribirme - solo pregunta con naturalidad.",
     "privacyLabel": "Privacidad",
     "privacyText": "Las conversaciones se registran para que Rodrigo pueda revisar lo que preguntan los visitantes. No compartas nada que no quieras que él lea.",
     "newConversation": "Nueva conversación",
@@ -369,7 +369,7 @@
     "toggleLabel": "Cambiar tema"
   },
   "testimonial": {
-    "sectionEyebrow": "§ 03 — Recomendaciones",
+    "sectionEyebrow": "§ 03 - Recomendaciones",
     "sectionTitle": "Lo que dicen",
     "more": "Más recomendaciones"
   }

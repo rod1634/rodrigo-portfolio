@@ -37,7 +37,7 @@ export async function Testimonial({ locale }: Props) {
             className="text-[13px] font-medium"
             style={{ color: "var(--text-primary)" }}
           >
-            — {rec.name}
+            - {rec.name}
           </span>
           <span
             className="font-mono text-[11px]"

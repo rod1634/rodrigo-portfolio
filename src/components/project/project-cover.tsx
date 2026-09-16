@@ -41,7 +41,7 @@ export function ProjectCover({ src, alt, slug, iframeSrc }: Props) {
         className="font-mono text-[10px] uppercase tracking-[0.08em]"
         style={{ color: "var(--text-tertiary)" }}
       >
-        {slug} — cover image
+        {slug} - cover image
       </span>
     </div>
   )

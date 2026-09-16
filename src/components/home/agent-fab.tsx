@@ -89,7 +89,7 @@ export function AgentFab() {
     try {
       localStorage.setItem(HISTORY_KEY, JSON.stringify(messages))
     } catch {
-      // Storage full or disabled — fail silently
+      // Storage full or disabled - fail silently
     }
   }, [messages, hydrated])
 
@@ -117,7 +117,7 @@ export function AgentFab() {
       localStorage.setItem(SESSION_KEY, sid)
       localStorage.removeItem(HISTORY_KEY)
     } catch {
-      // Storage disabled — proceed in-memory only
+      // Storage disabled - proceed in-memory only
     }
     setSessionId(sid)
     setMessages([])
@@ -203,7 +203,7 @@ export function AgentFab() {
             borderColor: "var(--border)",
           }}
         >
-          {/* Accessibility — visually hidden, required by Radix Dialog */}
+          {/* Accessibility - visually hidden, required by Radix Dialog */}
           <SheetTitle className="sr-only">{t("panelTitle")}</SheetTitle>
           <SheetDescription className="sr-only">{t("privacyText")}</SheetDescription>
 

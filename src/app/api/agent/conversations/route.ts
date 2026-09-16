@@ -6,8 +6,8 @@ export const runtime = "nodejs"
 // GET /api/agent/conversations
 // Requires Authorization: Bearer <AGENT_ADMIN_TOKEN>
 // Query params:
-//   limit  — number of conversations to return (default 20, max 100)
-//   offset — pagination offset
+//   limit  - number of conversations to return (default 20, max 100)
+//   offset - pagination offset
 
 export async function GET(request: NextRequest) {
   const token = request.headers.get("authorization")?.replace(/^Bearer\s+/i, "")

@@ -28,7 +28,7 @@ export async function AboutPage({ locale }: Props) {
 
   return (
     <div>
-      {/* ─── Profile chapter — no band, sits below the page title ─── */}
+      {/* ─── Profile chapter - no band, sits below the page title ─── */}
       <div className={`${NARROW} pt-28 md:pt-32 pb-16`}>
         <a
           href={`/${locale}`}
@@ -406,7 +406,7 @@ function Recommendation({
           className="text-[13px] font-medium"
           style={{ color: "var(--text-primary)" }}
         >
-          — {name}
+          - {name}
         </span>
         <span
           className="font-mono text-[11px]"

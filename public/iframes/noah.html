@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Noah — Multi-agent routing</title>
+  <title>Noah - Multi-agent routing</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -208,7 +208,7 @@
       box-shadow: 0 0 0 3px var(--accent-soft);
     }
 
-    /* Device panel — only shows during technical scenarios */
+    /* Device panel - only shows during technical scenarios */
     .device {
       opacity: 0;
       transform: translateY(6px);
@@ -234,7 +234,7 @@
 </head>
 <body>
   <div class="eyebrow">Multi-agent routing</div>
-  <div class="subtitle">A supervisor classifies every inbound message and routes to a specialist. For technical issues, the specialist queries the device directly — no triage step.</div>
+  <div class="subtitle">A supervisor classifies every inbound message and routes to a specialist. For technical issues, the specialist queries the device directly - no triage step.</div>
 
   <div class="stage">
     <div class="chat">
@@ -251,7 +251,7 @@
 
       <div class="bubble agent" id="bubble-agent">
         <div class="bubble-meta">Noah</div>
-        <div class="bubble-text" id="agent-text">Your line is searching for signal — strength is -78 dBm in your area. Try toggling airplane mode for 10s.</div>
+        <div class="bubble-text" id="agent-text">Your line is searching for signal - strength is -78 dBm in your area. Try toggling airplane mode for 10s.</div>
       </div>
     </div>
 
@@ -289,7 +289,7 @@
         customer: "My calls keep dropping",
         route: "technical",
         chip: "→ Technical specialist",
-        agent: "Your line is searching for signal — strength is -78 dBm. Try toggling airplane mode for 10s.",
+        agent: "Your line is searching for signal - strength is -78 dBm. Try toggling airplane mode for 10s.",
         device: { signal: "-78 dBm", state: "searching", cell: "LTE B28" }
       },
       {
@@ -302,19 +302,19 @@
         customer: "I want to activate a new SIM",
         route: "service",
         chip: "→ Service specialist",
-        agent: "Sure — I'll walk you through it. What's the ICCID on the back of the new SIM card?"
+        agent: "Sure - I'll walk you through it. What's the ICCID on the back of the new SIM card?"
       },
       {
         customer: "How do I cancel my plan?",
         route: "escalation",
         chip: "→ Escalation · Human",
-        agent: "Cancellation goes to a human agent. I've flagged your conversation — someone will reach out within 2 hours."
+        agent: "Cancellation goes to a human agent. I've flagged your conversation - someone will reach out within 2 hours."
       },
       {
         customer: "I have no service at home",
         route: "technical",
         chip: "→ Technical specialist",
-        agent: "I checked your line — it's registered but on a weak cell (-91 dBm). Move closer to a window and I'll re-check.",
+        agent: "I checked your line - it's registered but on a weak cell (-91 dBm). Move closer to a window and I'll re-check.",
         device: { signal: "-91 dBm", state: "registered", cell: "LTE B7" }
       },
     ];

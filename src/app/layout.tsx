@@ -25,7 +25,7 @@ const dmMono = DM_Mono({
 })
 
 export const metadata: Metadata = {
-  title: "Rodrigo Alvarez Dal Mas — Product Manager",
+  title: "Rodrigo Alvarez Dal Mas - Product Manager",
   description:
     "Product Manager with engineering depth. Multi-agent AI systems, scope to production.",
   openGraph: {

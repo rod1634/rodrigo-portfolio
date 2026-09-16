@@ -1,7 +1,7 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js"
 
 // Server-only Supabase client using the service_role key.
-// NEVER import this from client-side code — service_role bypasses RLS.
+// NEVER import this from client-side code - service_role bypasses RLS.
 
 let cached: SupabaseClient | null = null
 

@@ -112,7 +112,7 @@ export async function POST(request: NextRequest) {
 
   const payload: AgentResponse = { reply, toolCalls }
 
-  // Fire-and-forget logging — failure shouldn't break the response
+  // Fire-and-forget logging - failure shouldn't break the response
   logTurn({
     sessionId: sessionId!,
     locale,

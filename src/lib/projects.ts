@@ -37,7 +37,7 @@ export const projects: Project[] = [
     icon: Leaf,
     tags: ["Next.js", "Vercel", "AI API", "Full-stack", "TypeScript"],
     coverImage: undefined,
-    liveUrl: "https://vera-ai-coach.vercel.app/",
+    liveUrl: "https://apps.apple.com/us/app/v%C4%93ra/id6770655147",
     iframeSrc: "/iframes/vera.html",
   },
   {
