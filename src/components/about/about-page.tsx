@@ -3,6 +3,8 @@ import Image from "next/image"
 import { ArrowLeft, ArrowUpRight, Download } from "lucide-react"
 import { experiments } from "@/lib/experiments"
 import { SectionHeader } from "@/components/home/section-header"
+import { EmployerLink } from "@/components/home/employer-link"
+import { homeProjects, projects } from "@/lib/projects"
 
 type Props = { locale: string }
 
@@ -12,6 +14,8 @@ export async function AboutPage({ locale }: Props) {
   const t = await getTranslations("aboutPage")
   const tHero = await getTranslations("hero")
   const tAbout = await getTranslations("about")
+  const tProjects = await getTranslations("projects")
+  const earlier = projects.find((project) => !project.onHome)
   const skills = t.raw("skills") as Record<
     string,
     { name: string; level: number; detail: string }
@@ -88,7 +92,9 @@ export async function AboutPage({ locale }: Props) {
         >
           <StatusRow
             label={t("currentlyLabel")}
-            value={tHero("currently")}
+            value={tHero.rich("currently", {
+              a: (chunks) => <EmployerLink>{chunks}</EmployerLink>,
+            })}
             showDot
           />
           <StatusRow
@@ -96,6 +102,44 @@ export async function AboutPage({ locale }: Props) {
             value={t("buildingToward")}
           />
           <StatusRow label={t("openToLabel")} value={t("openTo")} />
+        </section>
+
+        <section className="mt-12 flex flex-col gap-4">
+          <SectionLabel label={t("workLabel")} />
+          <ul className="flex flex-col">
+            {homeProjects.map((project) => (
+              <li key={project.slug} className="border-b" style={{ borderColor: "var(--border)" }}>
+                <a
+                  href={`/${locale}/${project.slug}`}
+                  className="group flex items-baseline justify-between gap-4 py-3 transition-colors hover:bg-[var(--bg-surface)] -mx-3 px-3 rounded-md"
+                >
+                  <span className="text-[14px] font-medium" style={{ color: "var(--text-primary)" }}>
+                    {tProjects(`${project.slug}.name`)}
+                  </span>
+                  <span className="text-[12px] text-right" style={{ color: "var(--text-tertiary)" }}>
+                    {tProjects(`${project.slug}.meta`)}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          {earlier && (
+            <p className="text-[13px]" style={{ color: "var(--text-tertiary)" }}>
+              <span className="font-mono text-[10px] uppercase tracking-[0.12em] mr-2">
+                {t("earlierLabel")}
+              </span>
+              {t.rich("earlier", {
+                a: (chunks) => (
+                  <a
+                    href={`/${locale}/${earlier.slug}`}
+                    className="underline underline-offset-2 transition-colors hover:text-[var(--text-primary)]"
+                  >
+                    {chunks}
+                  </a>
+                ),
+              })}
+            </p>
+          )}
         </section>
       </div>
 
@@ -300,7 +344,7 @@ function StatusRow({
   showDot,
 }: {
   label: string
-  value: string
+  value: React.ReactNode
   showDot?: boolean
 }) {
   return (

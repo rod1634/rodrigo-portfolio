@@ -10,14 +10,16 @@
     "cvEs": "ES",
     "email": "Email",
     "linkedin": "LinkedIn",
-    "github": "GitHub"
+    "github": "GitHub",
+    "work": "Work",
+    "about": "About"
   },
   "hero": {
     "eyebrow": "AI Product Engineer",
     "descriptor": "Multi-agent systems,",
     "descriptorSub": "end to end.",
     "currentlyLabel": "Currently",
-    "currently": "AI Engineer building production agentic systems for US clients - under wraps until launch.",
+    "currently": "AI Engineer at <a>Ampersand</a> since April 2026, shipping production agentic systems and custom enterprise software for US clients.",
     "ctaWork": "See my work",
     "ctaCv": "Download CV",
     "askAgent": "Or ask my AI agent"
@@ -26,7 +28,7 @@
     "sectionLabel": "Work",
     "sectionEyebrow": "§ 01 - Selected Work",
     "sectionTitle": "Work",
-    "sectionAside": "A handful of products shipped between 2024 and 2026 - AI agents, voice, and the quiet kind of UI.",
+    "sectionAside": "Four products shipped since 2024, from a telecom support agent to a second brain that thinks overnight.",
     "askAgentAboutWork": "Curious? Ask my AI agent about any of these",
     "askAgent": "Ask about this",
     "askAgentPrefill": "Tell me about {project}.",
@@ -39,15 +41,15 @@
       "sections": {
         "problem": {
           "label": "The problem",
-          "body": "Every \"second brain\" tool promises AI that actually knows your notes, then ships something that can't be trusted to read them. Vague \"related to your other notes\" suggestions and silent processing nobody trusts are the norm. The real need: a companion that only speaks up when it has something grounded to say, and never touches what you wrote without asking first."
+          "body": "Every \"second brain\" tool promises AI that knows your notes, then delivers something you wouldn't trust to read them. The norm is vague \"related to your other notes\" suggestions and silent processing nobody trusts. The real need is a companion that speaks up only when it has something grounded to say. It never touches what you wrote without asking first."
         },
         "build": {
           "label": "What I built",
-          "body": "Every capture becomes a living note that keeps working long after it's filed. Every night, while I sleep, Matteo quietly re-reads what I kept, follows the connections between ideas, and surfaces the ones I'd never think to look for myself, always as a suggestion I approve, never a silent edit. A multi-agent AI system with its own private, searchable knowledge graph underneath."
+          "body": "Every capture becomes a living note that keeps working long after it's filed. Every night, while I sleep, Matteo quietly re-reads what I kept and follows the connections between ideas. It surfaces the ones I'd never think to look for. Each one arrives as a suggestion I approve, never a silent edit. Underneath is a multi-agent AI system with its own private, searchable knowledge graph."
         },
         "outcome": {
           "label": "Outcome",
-          "body": "In daily personal use as my own second brain. Every capture - a voice memo, a clipped article, a half-formed idea - becomes a note; every night the Dream cycle finds what connects them. The chat surface, the connection graph, and the accept/dismiss review queue are all live and in active iteration."
+          "body": "In daily personal use as my own second brain. Every capture - a voice memo, a clipped article, a half-formed idea - becomes a note; every night the Dream cycle finds what connects them. The chat surface, the connection graph and the accept/dismiss review queue are all live, and I'm still iterating on them."
         }
       },
       "decisions": {
@@ -81,7 +83,7 @@
         },
         "build": {
           "label": "What I built",
-          "body": "A multi-agent conversational AI system deployed on messaging. A supervisor agent classifies every inbound message and routes it to a specialized sub-agent - billing, service requests, technical issues, or escalation. Each sub-agent has its own context window and toolset. For technical issues, the agent communicates directly with the customer's phone to pull live diagnostics - line state, connection health, hardware identifiers - instead of asking the customer to read them out."
+          "body": "A multi-agent conversational AI system that customers reach through messaging. A supervisor agent classifies every inbound message and routes it to a specialized sub-agent - billing, service requests, technical issues, or escalation. Each sub-agent has its own context window and toolset. For technical issues, the agent talks directly to the customer's phone and pulls live diagnostics: line state, connection health, hardware identifiers. The customer never has to read them out."
         },
         "outcome": {
           "label": "Outcome",
@@ -97,14 +99,14 @@
           },
           {
             "title": "Define what the agent should not handle",
-            "body": "The most important product decision was the refusal boundary. I scoped out edge cases that generate liability - legal disputes, account terminations, payment disputes - and routed them directly to human agents. This drove a meaningful reduction in escalation rate."
+            "body": "The most important product decision was the refusal boundary. I scoped out edge cases that carry liability - legal disputes, account terminations, payment disputes - and routed them directly to human agents. This drove a meaningful reduction in escalation rate."
           },
           {
             "title": "Persistent state across sessions",
             "body": "Using LangGraph's native state management, each conversation maintains context across messages. The agent remembers prior interactions within a session window - returning users don't re-explain their issue."
           },
           {
-            "title": "Direct device interrogation for technical issues",
+            "title": "Direct device queries for technical issues",
             "body": "Rather than asking the customer to describe their network state, the agent pulls diagnostics from the device itself - signal strength, connection state, hardware identifiers. The customer talks to the agent in plain language; the agent talks to the phone in protocol. The triage step disappears."
           }
         ]
@@ -119,15 +121,15 @@
       "sections": {
         "problem": {
           "label": "The problem",
-          "body": "Traditional nutrition apps fail because they're rigid. They give users a meal plan, the user breaks it on day three (\"I went out for pizza\"), and the whole structure collapses into guilt and abandonment. The market is full of calorie trackers that punish deviation and meal-plan apps that assume robotic compliance. The real need: software that absorbs the chaos of real life - a late lunch, a birthday cake, a skipped breakfast - and intelligently recalibrates the rest of the day around it."
+          "body": "Traditional nutrition apps fail because they're rigid. They hand users a meal plan. The user breaks it on day three (\"I went out for pizza\"), and the whole structure collapses into guilt and abandonment. The market is full of calorie trackers that punish deviation and meal-plan apps that assume robotic compliance. The real need is software that absorbs the chaos of real life and recalibrates the rest of the day around it. A late lunch, a birthday cake, a skipped breakfast."
         },
         "build": {
           "label": "What I built",
-          "body": "A multi-agent LangGraph system coordinated through a state machine, with specialized agents for planning, safety, and conversation. A multi-step tool chain turns a vague request into precise grams: identify the open meal slot, generate a recipe, fit ingredients to the macro target, validate, propose the meal to the user. Hono.js backend, Prisma + Supabase Postgres, native SwiftUI iOS app with SSE-streamed chat. Macro data sourced from public nutrition databases."
+          "body": "A multi-agent LangGraph system coordinated through a state machine, with specialized agents for planning, safety, and conversation. A multi-step tool chain turns a vague request into precise grams. It identifies the open meal slot, generates a recipe, fits ingredients to the macro target, validates, and proposes the meal to the user. Hono.js backend, Prisma + Supabase Postgres, native SwiftUI iOS app with SSE-streamed chat. The macro data comes from public nutrition databases."
         },
         "outcome": {
           "label": "Outcome",
-          "body": "Live on the App Store. The agent pipeline runs against real macro data in production, and a ring-based reinforcement layer - the ring is the reward - now closes the loop on top of the original meal-fitting agent: USDA-enriched micros, a daily focus-ring card, and grounded coaching projections."
+          "body": "Live on the App Store. The agent pipeline runs against real macro data in production. A ring-based reinforcement layer now closes the loop on top of the original meal-fitting agent: the ring is the reward. It adds USDA-enriched micros, a daily focus-ring card, and grounded coaching projections."
         }
       },
       "decisions": {
@@ -135,7 +137,7 @@
         "items": [
           {
             "title": "LangGraph over chain-of-prompts",
-            "body": "The meal-fitting loop genuinely needs state and conditional branching - a single mega-prompt couldn't reliably hit macro targets within tolerance. The agent works because it can deterministically iterate, not because it gets the answer right on the first shot."
+            "body": "The meal-fitting loop needs state and conditional branching - a single mega-prompt couldn't reliably hit macro targets within tolerance. The agent works because it can iterate deterministically, not because it gets the answer right on the first shot."
           },
           {
             "title": "Tool-based agents, not freeform",
@@ -143,7 +145,7 @@
           },
           {
             "title": "Native iOS over cross-platform",
-            "body": "The chat surface is the product. Full control over keyboard behavior, voice input, and the WhatsApp-style recording bar with live waveform mattered. Cross-platform tradeoffs would have shown up exactly where users feel the product most."
+            "body": "The chat surface is the product. I needed full control over keyboard behavior, voice input, and the WhatsApp-style recording bar with its live waveform. Cross-platform tradeoffs would have shown up exactly where users feel the product most."
           }
         ]
       }
@@ -153,19 +155,19 @@
       "meta": "Personal project · 2026",
       "description": "A USD-first personal finance system for a BNC-card economy. Captures every transaction automatically, tracks the float in USD, and talks back through an MCP server instead of a form.",
       "status": "Live",
-      "lede": "Personal finance tracker built around one currency reality: spend happens in bolívares, savings target USD. Auto-capture kills the data-entry friction that killed every spreadsheet before it; a chat-first MCP interface makes \"log this\" as fast as typing a message.",
+      "lede": "Personal finance tracker built around one currency reality: spending happens in bolívares, savings goals are in USD. Auto-capture removes the data-entry friction that killed every spreadsheet before it. A chat-first MCP interface makes \"log this\" as fast as typing a message.",
       "sections": {
         "problem": {
           "label": "The problem",
-          "body": "A prior finance system - a shared spreadsheet - died the way every manual-entry system dies: friction plus neglect. No aggregator covers Venezuelan bank accounts, so BNC card spend either gets typed in by hand or goes untracked. The two real jobs were narrower than \"track every dollar\": don't blow through the BNC card limit, and route income toward USD savings, watched monthly rather than by lifetime total."
+          "body": "A prior finance system - a shared spreadsheet - died the way every manual-entry system dies: friction plus neglect. No aggregator covers Venezuelan bank accounts, so BNC card spend either gets typed in by hand or goes untracked. The two real jobs were narrower than \"track every dollar\". The first was to stay under the BNC card limit. The second was to route income toward USD savings, watched monthly rather than by lifetime total."
         },
         "build": {
           "label": "What I built",
-          "body": "Every transaction, card spend, bank transfer, or income, gets captured automatically the moment it happens, in whatever currency it lands in - nothing to type, nothing to remember to log. The same system talks back through chat, so checking a number or logging a one-off expense is as fast as sending a message. A live cockpit keeps the whole picture at a glance: the float, the monthly spend, the savings rate."
+          "body": "The system captures every transaction automatically the moment it happens: card spend, bank transfer or income, in whatever currency it lands in. There is nothing to type and nothing to remember to log. The same system talks back through chat, so checking a number or logging a one-off expense is as fast as sending a message. A live cockpit shows the whole picture at a glance: the float, the monthly spend, the savings rate."
         },
         "outcome": {
           "label": "Outcome",
-          "body": "Live and in daily use. The MCP server connects directly to Claude.ai over OAuth - no headers, no manual tokens - so transactions get logged and queried by chat. A daily digest emails anything left unreconciled; the cockpit shows the USD-if-paid-today float, the monthly spend, and the savings rate at a glance."
+          "body": "Live and in daily use. The MCP server connects directly to Claude.ai over OAuth - no headers, no manual tokens - so I log and query transactions by chat. A daily digest emails anything left unreconciled; the cockpit shows the USD-if-paid-today float, the monthly spend, and the savings rate at a glance."
         }
       },
       "decisions": {
@@ -173,7 +175,7 @@
         "items": [
           {
             "title": "One engine, two front doors",
-            "body": "The web cockpit and the MCP server both call the same API - nothing writes to the database except the shared core package. Bringing a new interface online, chat, cron, or UI, never means re-implementing the money math."
+            "body": "The web cockpit and the MCP server both call the same API - nothing writes to the database except the shared core package. Adding a new interface - chat, cron, or UI - never means re-implementing the money math."
           },
           {
             "title": "Idempotency over manual reconciliation",
@@ -190,20 +192,20 @@
       "name": "Redii",
       "meta": "Personal project · 2025",
       "description": "Two-sided marketplace for Venezuelan vehicle owners and verified mechanics. Standardizes trust, transparency, and workflow in a fragmented market.",
-      "status": "Building",
-      "lede": "Two-sided marketplace connecting Venezuelan vehicle owners with verified mechanics. Web + mobile, single Next.js backend, RLS-first authorization, currently in active development.",
+      "status": "Paused",
+      "lede": "Two-sided marketplace connecting Venezuelan vehicle owners with verified mechanics. Web and mobile on a single Next.js backend, with RLS-first authorization. Paused for now.",
       "sections": {
         "problem": {
           "label": "The problem",
-          "body": "Vehicle owners in Venezuela have no reliable way to find a trustworthy mechanic. The market is fragmented, informal, and opaque - no verified credentials, no price transparency, no service history, no guarantees, no accountability after the job is done. Mechanics with real skill have no digital footprint and depend on word of mouth."
+          "body": "Vehicle owners in Venezuela have no reliable way to find a trustworthy mechanic. The market is fragmented, informal, and opaque. There are no verified credentials, no price transparency, no service history, no guarantees, and no accountability after the job is done. Mechanics with real skill have no digital footprint and depend on word of mouth."
         },
         "build": {
-          "label": "What I'm building",
+          "label": "What I built",
           "body": "A two-sided marketplace with a coordinator triage layer. Built as a Turborepo monorepo: Next.js 14 web app plus an Expo SDK 54 mobile app, sharing types and validation through five internal packages. Supabase RLS as the primary authorization boundary, Prisma for typed admin paths. Vehicle catalog with VIN decode proxied through a server route to keep the NHTSA API key off the client. Upstash Redis-backed rate limiting and Zod input validation are codified as endpoint templates."
         },
         "outcome": {
-          "label": "Current status",
-          "body": "In active development. Core auth, marketplace, and booking flows are implemented; the coordinator role and PRO subscription tier are next. Built deliberately for the Venezuelan/LATAM context - currency, vehicle make weighting, Spanish-first UX."
+          "label": "Status",
+          "body": "Paused. Core auth, marketplace and booking flows are implemented. The coordinator role and the PRO subscription tier were next. I built it on purpose for the Venezuelan and LATAM context: currency, vehicle make weighting, Spanish-first UX."
         }
       },
       "decisions": {
@@ -211,7 +213,7 @@
         "items": [
           {
             "title": "Single backend for web and mobile",
-            "body": "The Next.js app is both the frontend and the API. Mobile never touches Supabase write paths directly - it goes through the same routes the web uses. One source of truth for every endpoint, no parallel logic to maintain."
+            "body": "The Next.js app is both the frontend and the API. Mobile never touches Supabase write paths directly - it goes through the same routes the web app uses. One source of truth for every endpoint, no parallel logic to maintain."
           },
           {
             "title": "Dual auth without two codepaths",
@@ -231,16 +233,17 @@
     "viewLive": "View live",
     "askAgentPrompt": "Want to go deeper on {project}?",
     "askAgentLabel": "Ask my agent",
-    "askAgentMessage": "I have a question about {project}."
+    "askAgentMessage": "I have a question about {project}.",
+    "next": "Next project"
   },
   "about": {
     "sectionLabel": "About",
     "sectionEyebrow": "§ 02 - Background",
     "sectionTitle": "About",
-    "sectionAside": "Three years building across product, engineering and AI - currently most interested in the gap between AI and craft.",
-    "bio1": "I'm an AI Product Engineer - I define what to build, architect how it works, and ship it to production. My domain is multi-agent AI systems, and my unfair advantage is owning the full cycle from scope to deployment without handoffs.",
-    "bio2": "I've shipped conversational AI for telecom, full-stack nutrition coaching apps, commercial analytics tools, and prototype demos. I write the prompts, design the agent flows, handle the Vercel deployments, and stay close to the metric that matters.",
-    "bio3": "Industrial Engineering background from UCAB. Self-taught AI builder trained through Maven, Coursera, and Google's professional certificates. I work without hand-holding and pick up new contexts fast.",
+    "sectionAside": "Three years building across product, engineering and AI. Right now I care most about the gap between AI and craft.",
+    "bio1": "I'm an AI Product Engineer. I decide what to build, design how it works, and ship it to production. My focus is multi-agent systems. My edge is owning the whole cycle, from scope to deployment, without handoffs.",
+    "bio2": "I've shipped conversational AI for telecom and a nutrition coach on the App Store. I've also shipped a second brain that thinks overnight and a personal finance system you run by chat. I write the prompts, design the agent flows, handle the deployments, and stay close to the metric that matters.",
+    "bio3": "I studied Industrial Engineering at UCAB, then taught myself to build with AI through Maven, Coursera and Google's professional certificates. I work without hand-holding and get up to speed on new contexts fast.",
     "stackLabels": {
       "ai": "AI & Agents",
       "technical": "Technical",
@@ -339,20 +342,18 @@
         "name": "Farmatodo - Commercial Demo",
         "description": "Demo built using agentic engineering principles as part of a recruitment process for Farmatodo, one of Venezuela's largest pharmacy chains.",
         "linkLabel": "Open demo"
-      },
-      "veraSite": {
-        "name": "Vera - Promotional Site",
-        "description": "Marketing landing page for the Vera nutrition coaching app, built and deployed alongside the main product.",
-        "linkLabel": "Visit site"
       }
-    }
+    },
+    "workLabel": "Selected work",
+    "earlierLabel": "Earlier work",
+    "earlier": "<a>Redii</a>, a marketplace for Venezuelan vehicle owners and verified mechanics. Paused."
   },
   "agent": {
     "fabLabel": "Ask my AI agent",
     "panelTitle": "Rodrigo's AI agent",
     "placeholder": "What brings you here?",
     "greeting": "Hi - I'm Rodrigo speaking through an AI agent. What brings you here?",
-    "intro": "I can answer questions about my work and background, pull up specific projects, share my CV, or help you reach out - just ask in plain language.",
+    "intro": "I can answer questions about my work and background, pull up specific projects, share my CV, or help you reach out. Just ask in plain language.",
     "privacyLabel": "Privacy",
     "privacyText": "Conversations are logged so Rodrigo can review what visitors ask. Don't share anything you wouldn't want him to read.",
     "newConversation": "New conversation",
@@ -372,5 +373,78 @@
     "sectionEyebrow": "§ 03 - Recommendations",
     "sectionTitle": "What people say",
     "more": "More recommendations"
+  },
+  "metadata": {
+    "siteName": "Rodrigo Alvarez Dal Mas",
+    "home": {
+      "title": "Rodrigo Alvarez Dal Mas - AI Product Engineer",
+      "description": "AI Product Engineer building multi-agent systems end to end. Matteo, Noah, Vera and Ledger, shipped to production."
+    },
+    "about": {
+      "title": "About",
+      "description": "Background, skills, languages and recommendations of Rodrigo Alvarez Dal Mas, an AI Product Engineer and industrial engineer from Caracas."
+    },
+    "caseStudyTitle": "{name} case study"
+  },
+  "scene": {
+    "scroll": "Scroll",
+    "chapters": "Chapters",
+    "matteo": {
+      "line1": "A second brain",
+      "line2": "that thinks while you sleep.",
+      "lede": "Every capture becomes a living note. Overnight, Matteo re-reads the graph and surfaces connections I would never think to look for. It only proposes. I decide.",
+      "cta": "Open the Matteo case study",
+      "chips": [
+        "Voice memo",
+        "Article",
+        "Idea",
+        "Note",
+        "Graph",
+        "Dream cycle",
+        "You decide"
+      ]
+    },
+    "noah": {
+      "line1": "One supervisor.",
+      "line2": "Many specialists.",
+      "lede": "Every inbound message is classified and routed to a sub-agent with its own tools. Zero to production in about four months.",
+      "cta": "Open the Noah case study",
+      "chips": [
+        "Supervisor",
+        "Billing",
+        "Service",
+        "Technical",
+        "Human handoff"
+      ]
+    },
+    "vera": {
+      "line1": "An agent that can",
+      "line2": "iterate, not just answer.",
+      "lede": "A LangGraph state machine plans, fits recipes to macros, validates and proposes. Native iOS, live on the App Store.",
+      "cta": "Open the Vera case study",
+      "chips": [
+        "Plan",
+        "Recipe",
+        "Fit macros",
+        "Validate",
+        "Propose",
+        "Log"
+      ]
+    },
+    "ledger": {
+      "line1": "One engine.",
+      "line2": "Two front doors.",
+      "lede": "Every card spend, transfer and income is captured the moment it happens. The cockpit and the chat interface call the same core, so the money math lives in one place.",
+      "cta": "Open the Ledger case study",
+      "chips": [
+        "Card spend",
+        "Transfers",
+        "Income",
+        "Core engine",
+        "Cockpit",
+        "Chat via MCP",
+        "Daily digest"
+      ]
+    }
   }
 }

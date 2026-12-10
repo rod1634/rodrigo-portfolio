@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server"
-import { ArrowLeft, ExternalLink } from "lucide-react"
-import { projects, statusBadgeClass, type Project } from "@/lib/projects"
+import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react"
+import { nextHomeProject, projects, statusBadgeClass, type Project } from "@/lib/projects"
 import { ProjectCover } from "./project-cover"
 import { AskAgentLink } from "@/components/home/ask-agent-link"
 import { cn } from "@/lib/utils"
@@ -19,12 +19,14 @@ export async function ProjectPage({ slug, locale }: Props) {
   const decisions = t.raw("decisions.items") as Decision[]
 
   const isLive = project.status === "live"
+  const next = nextHomeProject(slug)
+  const tNext = next ? await getTranslations(`projects.${next.slug}`) : null
 
   return (
     <div className="max-w-[720px] mx-auto px-6 md:px-8 pt-28 md:pt-32 pb-32">
       {/* Back link */}
       <a
-        href={`/${locale}`}
+        href={`/${locale}#work`}
         className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.1em] mb-12 transition-colors hover:text-[var(--text-secondary)]"
         style={{ color: "var(--text-tertiary)" }}
       >
@@ -185,6 +187,38 @@ export async function ProjectPage({ slug, locale }: Props) {
           </a>
         )}
       </footer>
+
+      {/* Next project: keeps the reader moving through the case studies */}
+      {next && tNext && (
+        <a
+          href={`/${locale}/${next.slug}`}
+          className="group mt-10 pt-8 border-t flex items-center justify-between gap-4 transition-colors"
+          style={{ borderColor: "var(--border)" }}
+        >
+          <span className="flex flex-col gap-1">
+            <span
+              className="font-mono text-[9px] uppercase tracking-[0.12em]"
+              style={{ color: "var(--text-tertiary)" }}
+            >
+              {tPage("next")}
+            </span>
+            <span
+              className="text-[18px] font-semibold tracking-[-0.01em]"
+              style={{ fontFamily: "var(--font-display)", color: "var(--text-primary)" }}
+            >
+              {tNext("name")}
+            </span>
+            <span className="text-[13px]" style={{ color: "var(--text-secondary)" }}>
+              {tNext("meta")}
+            </span>
+          </span>
+          <ArrowRight
+            size={18}
+            className="transition-transform group-hover:translate-x-1"
+            style={{ color: "var(--text-tertiary)" }}
+          />
+        </a>
+      )}
 
       {/* Ask my agent about this project */}
       <div

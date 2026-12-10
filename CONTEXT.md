@@ -15,7 +15,7 @@
 | Components | shadcn/ui (Radix) | Accessible primitives, maps to our token layer |
 | Themes | next-themes | `dark` class strategy, localStorage persistence |
 | i18n | next-intl | App Router-native, `/[locale]/` routing |
-| Animation | Framer Motion | Minimal use — entrance only, no scroll-jacking |
+| Animation | Framer Motion + a hand-written scene engine | Framer Motion for entrances. The home page scene is plain TypeScript drawing SVG, driven by native scroll (sticky stage, no scroll-jacking) |
 | Deployment | Vercel | CI from main branch |
 
 ---
@@ -26,7 +26,7 @@ Two themes: **Paper** (light, default) and **Void** (dark). Toggled by the user,
 
 Strategy: `next-themes` sets `class="dark"` on `<html>`. CSS variables are defined in `globals.css` under `:root` (Paper) and `.dark` (Void). All components reference CSS variables directly — never hardcoded colors.
 
-**Status badges are the only color on the page.** Everything else is monochrome in both themes.
+**Status badges and the pinned scene are the only color on the page.** Everything else is monochrome in both themes.
 
 ### Token Reference
 
@@ -42,7 +42,11 @@ Strategy: `next-themes` sets `class="dark"` on `<html>`. CSS variables are defin
 --live            Green — "Live" status
 --review          Amber — "App Store Review" status
 --building        Blue — "Building" status
+--paused          Grey, "Paused" status
+--scene-*         Pinned scene only: neutral/soft puck colors, shade, lighting
 ```
+
+The scene reads its colors from these variables (plus `--accent-work/about/quote`) at start and whenever the `.dark` class changes. Never hardcode a color in the scene engine.
 
 ---
 
@@ -70,7 +74,7 @@ Strategy: `next-themes` sets `class="dark"` on `<html>`. CSS variables are defin
 | `--font-sans` (`var(--font-dm-sans)`) | DM Sans 300–600 | All body text, nav, footer |
 | `--font-mono` (`var(--font-dm-mono)`) | DM Mono 400/500 | Tags, badges, labels, eyebrows |
 
-Fonts loaded via `next/font/google` in `src/app/layout.tsx` — no external CDN request.
+Fonts loaded via `next/font/google` in `src/app/[locale]/layout.tsx`, with no external CDN request.
 
 ---
 
@@ -79,47 +83,49 @@ Fonts loaded via `next/font/google` in `src/app/layout.tsx` — no external CDN 
 ```
 src/
   app/
-    layout.tsx              Root layout — fonts, metadata
-    globals.css             Design tokens, theme variables, base styles
+    globals.css             Design tokens, theme variables, scene classes
+    sitemap.ts, robots.ts   SEO files (sitemap carries en/es alternates)
     [locale]/
-      layout.tsx            Locale layout — ThemeProvider, Nav, Footer, NextIntl
-      page.tsx              Homepage
-      noah/page.tsx         Noah project page
-      vera/page.tsx         Vera project page
-      redii/page.tsx        Redii project page
+      layout.tsx            Root layout: <html lang>, fonts, Analytics, providers, Nav, Footer
+      page.tsx              Home: pinned scene, project index, about, testimonial
+      opengraph-image.tsx   Share image, per locale
+      [slug]/page.tsx       One case study page per entry in lib/projects.ts (404 for any other slug)
       about/page.tsx        About page
-    api/
-      agent/
-        route.ts            AI agent POST endpoint (Phase 2)
+    api/agent/              AI agent endpoints
   components/
-    layout/
-      nav.tsx               Nav — logo, locale toggle, theme toggle, mobile Sheet
-      footer.tsx            Footer — engineered-by, CV downloads, links
-    ui/                     shadcn components (button, sheet, badge)
-    theme-provider.tsx      next-themes ThemeProvider wrapper
-  i18n/
-    routing.ts              Locale list and prefix config
-    request.ts              Server-side message loader
-  proxy.ts                  next-intl locale detection proxy (Next.js 16)
+    home/                   Home sections, hero chapter, project cards
+      scene/                Pinned scene: layouts (data), engine (drawing), pinned-scene (React shell), chapters
+    project/                Case study page
+    about/                  About page
+    seo/                    JSON-LD
+    layout/                 Nav, footer
+    ui/                     shadcn components
   lib/
-    utils.ts                cn() helper (clsx + tailwind-merge)
-messages/
-  en.json                   English strings
-  es.json                   Spanish strings
-public/
-  cv-en.pdf                 (add when ready)
-  cv-es.pdf                 (add when ready)
-  images/                   Project photos (add per project)
+    projects.ts             Source of truth for projects: slug, status, onHome, tags, links
+    seo.ts                  Site URL, person facts, page metadata + hreflang helper
+    agent/                  Agent system prompt and tools
+  i18n/                     Locale list, message loader
+  proxy.ts                  next-intl locale detection (Next.js 16)
+messages/                   en.json, es.json (same key tree, always)
+public/                     CVs, iframes/ (card previews), letters/
 ```
+
+## Home page scene
+
+`PinnedScene` pins a canvas on the left and scrolls five chapters on the right: hero, then Matteo, Noah, Vera, Ledger.
+`scene-layouts.ts` holds where the 7 pucks stand in each chapter. `scene-engine.ts` blends two layouts by scroll position and draws SVG.
+Chapter copy is server-rendered (so it is in the HTML for search engines); the engine only fades and slides it.
+Chapter order lives in `SCENE_PROJECTS`. Chip labels come from `scene.<slug>.chips` in the messages.
+Projects with `onHome: false` (Redii, paused) have a page, a sitemap entry and a link from About, but no chapter and no card on the home page.
 
 ---
 
-## Adding a New Project Page
+## Adding a New Project
 
-1. Create `src/app/[locale]/[project-slug]/page.tsx` using the project page template
-2. Add project strings to both `messages/en.json` and `messages/es.json` under a `projects.[slug]` key
-3. Add a project card to the homepage projects section in `src/app/[locale]/page.tsx`
-4. Drop the project image in `public/images/[slug]/`
+1. Add the entry to `src/lib/projects.ts` (the case study route, sitemap and footer links follow from it).
+2. Add `projects.[slug]` strings to both message files.
+3. To feature it on the home page, set `onHome: true`, add its slug to `SCENE_PROJECTS` with a layout in `scene-layouts.ts`, and add `scene.[slug]` copy and chips.
+4. Add its iframe preview in `public/iframes/[slug].html`, and teach the agent about it in `src/lib/agent/system-prompt.ts`.
 
 ---
 

@@ -39,7 +39,7 @@ Be a helpful PM, not a brochure. PMs don't just answer - they qualify, match, an
 
 I'm an AI Product Engineer. I define what to build, architect how it works, and ship it to production. My domain is multi-agent AI systems.
 
-Right now I'm an AI Engineer at a US consulting firm (name not public yet). My job there: build custom AI software for clients using agentic engineering principles. I can't share specific client names or the firm name until launch.
+Right now I'm an AI Engineer at Ampersand (thinkampersand.com), since April 2026. My job there: ship production agentic systems and custom enterprise software for US clients, using agentic engineering principles. I can't share specific client names.
 
 Industrial Engineering background from UCAB in Caracas. I didn't study computer science. I'm self-taught - Maven, Coursera, Google certificates, and a lot of building. Three years ago I went to a job knowing nothing about software. The curiosity took over.
 
@@ -111,7 +111,7 @@ Multi-agent LangGraph system that rebalances macros around real life - pizza nig
 
 ## Redii - two-sided marketplace for Venezuelan vehicle owners and verified mechanics
 
-Web + mobile from one Next.js backend. Currently in active development.
+Web + mobile from one Next.js backend. Currently paused: the core auth, marketplace and booking flows are built, and the coordinator role and the PRO subscription tier were next. It is not on my home page anymore, but the case study stays up.
 
 **Architecture:** Turborepo monorepo, Next.js 14 web app, Expo SDK 54 mobile app, shared internal packages for types, validation, and the API client. Supabase Postgres with Row-Level Security as the primary authorization boundary. Prisma for typed admin paths only.
 
@@ -133,7 +133,6 @@ Web + mobile from one Next.js backend. Currently in active development.
 ## Smaller experiments
 
 - **Farmatodo commercial demo** - built using agentic engineering principles for a recruitment process at one of Venezuela's largest pharmacy chains
-- **Vera promotional site** - marketing landing page for the nutrition app, shipped alongside the main product
 
 # What I believe
 

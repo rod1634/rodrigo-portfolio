@@ -39,6 +39,16 @@
   --building:        #1D4ED8;
   --building-bg:     rgba(29, 78, 216, 0.07);
   --building-border: rgba(29, 78, 216, 0.2);
+  --paused:          #6B6860;
+  --paused-bg:       rgba(107, 104, 96, 0.08);
+  --paused-border:   rgba(107, 104, 96, 0.22);
+
+  /* pinned scene: puck colors that are not section accents, plus lighting */
+  --scene-neutral:   #BDB7AA;
+  --scene-work-soft: #C8A766;
+  --scene-shade:     rgba(40, 30, 10, 0.16);
+  --scene-light:     #FFFFFF;
+  --scene-dark:      #000000;
 
   /* per-section soft tints + accents (paper) */
   --tint-work:    #F1ECDF;
@@ -81,6 +91,13 @@
   --building:        #60A5FA;
   --building-bg:     rgba(96, 165, 250, 0.07);
   --building-border: rgba(96, 165, 250, 0.18);
+  --paused:          #888888;
+  --paused-bg:       rgba(136, 136, 136, 0.07);
+  --paused-border:   rgba(136, 136, 136, 0.18);
+
+  --scene-neutral:   #4E4E4E;
+  --scene-work-soft: #8A7646;
+  --scene-shade:     rgba(0, 0, 0, 0.55);
 
   /* per-section soft tints + accents (void) */
   --tint-work:    #14110B;
@@ -193,7 +210,7 @@
   color: var(--text-secondary);
 }
 
-/* Compact variant — narrow columns (e.g. /about page) */
+/* Compact variant - narrow columns (e.g. /about page) */
 .section-header--compact {
   padding: 24px 0 26px;
 }
@@ -236,4 +253,52 @@
   color: var(--building);
   background: var(--building-bg);
   border: 1px solid var(--building-border);
+}
+.badge-paused {
+  color: var(--paused);
+  background: var(--paused-bg);
+  border: 1px solid var(--paused-border);
+}
+
+/* ─── PINNED SCENE ─── */
+.scene-canvas {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 640px;
+  height: 520px;
+  transform-origin: 50% 50%;
+}
+.scene-canvas svg {
+  position: absolute;
+  inset: 0;
+  width: 640px;
+  height: 520px;
+  overflow: visible;
+}
+.scene-chip {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  font-family: var(--font-mono);
+  font-size: var(--scene-chip-size, 9.5px);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  padding: 0.3em 0.9em;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--border-hover);
+  color: var(--text-primary);
+  box-shadow: 0 2px 8px var(--scene-shade);
+  opacity: 0;
+  will-change: opacity, left, top;
+}
+
+/* Hero name: fluid on desktop, smaller on short phones so the buttons clear the agent button. */
+.hero-title {
+  font-size: clamp(34px, 4.9vw, 62px);
+}
+@media (max-width: 767px) and (max-height: 700px) {
+  .hero-title {
+    font-size: 29px;
+  }
 }

@@ -1,8 +1,9 @@
 "use client"
 
-import { useTranslations } from "next-intl"
+import { useLocale, useTranslations } from "next-intl"
 import { Mail } from "lucide-react"
 import { TrackedLink } from "@/components/analytics/tracked-link"
+import { homeProjects } from "@/lib/projects"
 
 function LinkedinIcon({ size = 16 }: { size?: number }) {
   return (
@@ -36,12 +37,42 @@ function GithubIcon({ size = 16 }: { size?: number }) {
 
 export function Footer() {
   const t = useTranslations("footer")
+  const tProjects = useTranslations("projects")
+  const locale = useLocale()
 
   return (
     <footer
       className="border-t mt-auto"
       style={{ borderColor: "var(--border)" }}
     >
+      <nav
+        aria-label={t("work")}
+        className="max-w-[1060px] mx-auto px-6 md:px-8 pt-7 flex flex-wrap items-center gap-x-5 gap-y-2"
+      >
+        <span
+          className="font-mono text-[9px] uppercase tracking-widest"
+          style={{ color: "var(--text-tertiary)" }}
+        >
+          {t("work")}
+        </span>
+        {homeProjects.map((project) => (
+          <a
+            key={project.slug}
+            href={`/${locale}/${project.slug}`}
+            className="text-[13px] transition-colors hover:text-[var(--text-primary)]"
+            style={{ color: "var(--text-secondary)" }}
+          >
+            {tProjects(`${project.slug}.name`)}
+          </a>
+        ))}
+        <a
+          href={`/${locale}/about`}
+          className="text-[13px] transition-colors hover:text-[var(--text-primary)]"
+          style={{ color: "var(--text-secondary)" }}
+        >
+          {t("about")}
+        </a>
+      </nav>
       <div className="max-w-[1060px] mx-auto px-6 md:px-8 py-7 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <p
           className="font-mono text-[11px] tracking-wide"
